@@ -4991,10 +4991,10 @@
        style="fill:none;stroke:#479279;stroke-width:2.32019;stroke-linejoin:round;stroke-dasharray:6.96056, 2.32019;stroke-dashoffset:0"
        d="M -0.33043567,379.5445 V 271.53201 L -26.74524,220.22607 -63.626288,218.20084"
        id="path22" /></g><!-- DOSAGGIO pH --><!-- DOSAGGIO REDOX --><!-- TUBAZIONE PRINCIPALE --><g
-     id="smart_plug_ec_temp_1"
+     id="smart_plug_2"
      class="component"
      transform="translate(862.55279,268.5654)"
-     inkscape:label="smartplugtemp"><rect
+     inkscape:label="smartplug"><rect
        class="hit"
        x="210.10782"
        y="247.91513"
@@ -5118,9 +5118,9 @@
          id="path16-8-13"
          inkscape:label="plug" /></g></g><g
      id="g4-0"
-     inkscape:label="smartsensectemp"
+     inkscape:label="smartsens"
      transform="translate(233.69409,-179.6072)"><g
-       id="smart_sens_ec_temp_1"
+       id="smart_sens_2"
        class="component"
        transform="translate(-61.315104,490.2399)"><rect
          class="hit"
@@ -5277,9 +5277,9 @@
              y="-56.354511"
              style="stroke-width:1.99936" /></text></g></g></g><g
      id="g4-0-9"
-     inkscape:label="smartsensecphorp"
+     inkscape:label="smartsens"
      transform="translate(-56.6849,-231.91326)"><g
-       id="smart_sens_ph_orp_1"
+       id="smart_sens_1"
        class="component"
        transform="translate(-61.315104,490.2399)"><rect
          class="hit"
@@ -5589,7 +5589,7 @@
        id="path30-4-4-6-5-2-9-5-4-3"
        inkscape:label="lineplug"
        sodipodi:nodetypes="cc" /></g><g
-     id="smart_plug_ph_orp_1"
+     id="smart_plug_1"
      class="component"
      transform="translate(24.113335,56.889746)"
      inkscape:label="dosingplugsmart"><rect

@@ -254,66 +254,32 @@ const products = {
         }
     },
 
-    'Smart Plug pH/ORP': {
-        shortDescription: '💧 pH / ⚗️ ORP  · 🔌 Relay Output · 📡 Wi-Fi',
-        shortDescription_en: 'pH / ORP · Relay Output · Wi-Fi',
-        shortDescription_it: 'pH / ORP · Uscita relè · Wi-Fi',
-        shortDescription_esp: 'pH / ORP · Salida de relé · Wi-Fi',
-        shortDescription_de: 'pH / ORP · Relaisausgang · Wi-Fi',
-        shortDescription_fr: 'pH / ORP · Sortie relais · Wi-Fi',
-        shortDescription_pt: 'pH / ORP · Saída de relé · Wi-Fi',
-        shortDescription_zh: 'pH / ORP · 继电器输出 · Wi-Fi',
-        description: 'An independent Wi-Fi device for measuring pH and ORP values. It can be controlled through its integrated web server, connected to a PLC, or integrated into Smart Home systems for water quality monitoring and control.',
-        description_en: 'An independent Wi-Fi device for measuring pH and ORP values. It can be controlled through its integrated web server, connected to a PLC, or integrated into Smart Home systems for water quality monitoring and control.',
-        description_it: 'Una presa connessa per monitorare i valori di pH e ORP e mantenere sotto controllo la chimica dell’acqua.',
-        description_esp: 'Un enchufe conectado para controlar los valores de pH y ORP y mantener bajo control la química del agua.',
-        description_de: 'Ein vernetzter Stecker zur Überwachung von pH- und ORP-Werten und zur Kontrolle der Wasserchemie.',
-        description_fr: 'Une prise connectée pour surveiller les valeurs de pH et d’ORP et contrôler la chimie de l’eau.',
-        description_pt: 'Dispositivo Wi-Fi independente para medir valores de pH e ORP, com controlo através do servidor web integrado, PLC ou sistemas Smart Home.',
-        description_zh: '独立式 Wi-Fi 设备，可测量 pH 和 ORP 数值，并通过内置 Web 服务器、PLC 或智能家居系统进行控制。',
-        cardImage: 'smart-plug-ph-orp.jpg',
+    'Smart Plug': {
+        shortDescription: '💧 pH / ⚗️ ORP · EC · TDS · Salinity · Temperature · 🔌 Relay Output · 📡 Wi-Fi',
+        shortDescription_en: 'pH / ORP · EC · TDS · Salinity · Temperature · Relay Output · Wi-Fi',
+        shortDescription_it: 'pH / ORP · EC · TDS · Salinità · Temperatura · Uscita relè · Wi-Fi',
+        shortDescription_esp: 'pH / ORP · EC · TDS · Salinidad · Temperatura · Salida de relé · Wi-Fi',
+        shortDescription_de: 'pH / ORP · EC · TDS · Salzgehalt · Temperatur · Relaisausgang · Wi-Fi',
+        shortDescription_fr: 'pH / ORP · EC · TDS · Salinité · Température · Sortie relais · Wi-Fi',
+        shortDescription_pt: 'pH / ORP · EC · TDS · Salinidade · Temperatura · Saída de relé · Wi-Fi',
+        shortDescription_zh: 'pH / ORP · EC · TDS · 盐度 · 温度 · 继电器输出 · Wi-Fi',
+        description: 'An independent Wi-Fi device for monitoring pH and ORP, plus electrical conductivity (EC, with TDS and salinity readings) and analog temperature (0–150°C), depending on the connected probes. Its relay output can control a connected load using ON-OFF control with hysteresis, positive or negative logic, and an associated timer. It can be managed through its integrated web server, connected to a PLC, or integrated into Smart Home systems for water quality monitoring and control.',
+        description_en: 'An independent Wi-Fi device for monitoring pH and ORP, plus electrical conductivity (EC, with TDS and salinity readings) and analog temperature (0–150°C), depending on the connected probes. Its relay output can control a connected load using ON-OFF control with hysteresis, positive or negative logic, and an associated timer. It can be managed through its integrated web server, connected to a PLC, or integrated into Smart Home systems for water quality monitoring and control.',
+        description_it: 'Una presa Wi-Fi indipendente per monitorare pH e ORP, oltre alla conducibilità elettrica (EC, con valori di TDS e salinità) e alla temperatura analogica (0–150°C), in base alle sonde collegate. L’uscita relè può comandare un carico collegato con controllo ON-OFF a isteresi, logica positiva o negativa e timer associato. Può essere gestita tramite il server web integrato, collegata a un PLC o integrata in sistemi Smart Home per il monitoraggio e il controllo della qualità dell’acqua.',
+        description_esp: 'Un enchufe Wi-Fi independiente para monitorizar pH y ORP, además de la conductividad eléctrica (EC, con valores de TDS y salinidad) y la temperatura analógica (0–150°C), según las sondas conectadas. Su salida de relé puede controlar una carga conectada mediante control ON-OFF con histéresis, lógica positiva o negativa y temporizador asociado. Puede gestionarse a través de su servidor web integrado, conectarse a un PLC o integrarse en sistemas Smart Home para supervisar y controlar la calidad del agua.',
+        description_de: 'Ein unabhängiger WLAN-Stecker zur Überwachung von pH und ORP sowie der elektrischen Leitfähigkeit (EC mit TDS- und Salzgehaltswerten) und der analogen Temperatur (0–150°C), abhängig von den angeschlossenen Sensoren. Sein Relaisausgang kann eine angeschlossene Last mit EIN-AUS-Regelung und Hysterese, positiver oder negativer Logik sowie zugeordnetem Timer steuern. Er lässt sich über den integrierten Webserver verwalten, mit einer SPS verbinden oder in Smart-Home-Systeme zur Überwachung und Regelung der Wasserqualität integrieren.',
+        description_fr: 'Une prise Wi-Fi autonome pour surveiller le pH et l’ORP, ainsi que la conductivité électrique (EC, avec valeurs de TDS et de salinité) et la température analogique (0–150°C), selon les sondes connectées. Sa sortie relais peut commander une charge connectée avec une régulation tout-ou-rien à hystérésis, une logique positive ou négative et une minuterie associée. Elle peut être gérée via son serveur web intégré, connectée à un automate (PLC) ou intégrée à des systèmes Smart Home pour surveiller et contrôler la qualité de l’eau.',
+        description_pt: 'Uma tomada Wi-Fi independente para monitorizar pH e ORP, bem como a condutividade elétrica (EC, com valores de TDS e salinidade) e a temperatura analógica (0–150°C), dependendo das sondas ligadas. A saída de relé pode controlar uma carga ligada através de controlo ON-OFF com histerese, lógica positiva ou negativa e temporizador associado. Pode ser gerida através do servidor web integrado, ligada a um PLC ou integrada em sistemas Smart Home para monitorizar e controlar a qualidade da água.',
+        description_zh: '独立式 Wi-Fi 插座，可监测 pH 和 ORP，以及电导率（EC，并显示 TDS 和盐度）和模拟温度（0–150°C），具体取决于所连接的探头。其继电器输出可通过带迟滞的开关控制、正/反逻辑和关联定时器控制连接的负载。设备可通过内置 Web 服务器管理，也可连接 PLC 或集成到智能家居系统中，用于监测和控制水质。',
+        cardImage: 'smart-plug.jpg',
         price: 55,
-        detailImages: [ '../assets/products/smart-plug-ph-orp-detail-1.jpg', '../assets/products/smart-plug-ph-orp-detail-2.jpg'],
+        detailImages: [ '../assets/products/smart-plug-detail-1.jpg', '../assets/products/smart-plug-detail-2.jpg'],
         manual: 'https://github.com/fabianodaq/EdulcoWaterDocs/blob/main/Manuals/EDULCOWATER_MODULAR.pdf',
         specs: {
             'Power supply': ['Power supply ⚡', '230V AC'],
             'Outputs': ['Outputs 🌊', 'Power Plug 250Vac 3A'],
             'pH': ['pH 💧', '0.01 – 14.00'],
             'ORP': ['ORP ⚗️', '-1800 – +1800 mV'],
-            'Control type': ['Control Type ⚙️', 'ON-OFF with Hysteresis, logic Positive/negative, Timer associated'],
-            'Mounting': ['Mounting 🛠️', 'Power Plug'],
-            'Dimensions': ['Dimensions 📐', '66 × 93 × 93 mm'],
-            'Connectivity': ['Connectivity 📡', 'WiFi in 🔗Access Point (No Router) and in 🌐 Station (with router)'],
-            'Smart functions': ['Smart Functions 🌐', '🏠 Home Assistant, 🏭 PLC / SCADA, HTTP Commands'],
-            'Advanced Functions': ['Advanced Functions ⚙️', '🛡️ Sentinel, 📊 Reporter, 📧 Email Notification, 🤖 Copilot'],
-            'Manual': ['Manual 📖', 'View Manual']
-        }
-    },
-
-    'Smart Plug EC/Temp': {
-        shortDescription: '⚡ EC · 💎 TDS · 🧂 Salinity · 🌡️ Temperature · 📡 Wi-Fi',
-        shortDescription_en: 'EC · TDS · Salinity · Temperature · Wi-Fi',
-        shortDescription_it: 'EC · TDS · Salinità · Temperatura · Wi-Fi',
-        shortDescription_esp: 'EC · TDS · Salinidad · Temperatura · Wi-Fi',
-        shortDescription_de: 'EC · TDS · Salzgehalt · Temperatur · Wi-Fi',
-        shortDescription_fr: 'EC · TDS · Salinité · Température · Wi-Fi',
-        shortDescription_pt: 'EC · TDS · Salinidade · Temperatura · Wi-Fi',
-        shortDescription_zh: 'EC · TDS · 盐度 · 温度 · Wi-Fi',
-        description: 'An independent Wi-Fi device for measuring electrical conductivity (EC) or temperature through an NTC probe, depending on the connected sensor. It can be controlled through its integrated web server, connected to a PLC, or integrated into Smart Home systems for water quality monitoring and control.',
-        description_en: 'An independent Wi-Fi device for measuring electrical conductivity (EC) or temperature through an NTC probe, depending on the connected sensor. It can be controlled through its integrated web server, connected to a PLC, or integrated into Smart Home systems for water quality monitoring and control.',
-        description_it: 'Una presa connessa per misurare conducibilità e temperatura in una soluzione compatta di monitoraggio.',
-        description_esp: 'Un enchufe conectado para medir la conductividad y la temperatura en una solución compacta de monitorización.',
-        description_de: 'Ein vernetzter Stecker zur Messung von Leitfähigkeit und Temperatur in einer kompakten Überwachungslösung.',
-        description_fr: 'Une prise connectée pour mesurer la conductivité et la température dans une solution compacte de surveillance.',
-        description_pt: 'Dispositivo Wi-Fi independente para medir a condutividade elétrica ou a temperatura através de uma sonda NTC, conforme o sensor ligado.',
-        description_zh: '独立式 Wi-Fi 设备，可根据连接的传感器，通过 NTC 探头测量电导率或温度。',
-        cardImage: 'smart-plug-ec-temp.jpg',
-        price: 55,
-        detailImages: [ '../assets/products/smart-plug-ec-temp-detail-1.jpg', '../assets/products/smart-plug-ec-temp-detail-2.jpg'],
-        manual: 'https://github.com/fabianodaq/EdulcoWaterDocs/blob/main/Manuals/EDULCOWATER_MODULAR.pdf',
-        specs: {
-            'Power supply': ['Power supply ⚡', '230V AC'],
-            'Outputs': ['Outputs 🌊', 'Power Plug 250Vac 3A'],
             'EC': ['EC ⚡', '10 – 20,000 µS/cm'],
             'TDS': ['TDS 💎', '6 – 12,800 ppm'],
             'Salinity': ['Salinity 🧂', '6 – 11,000 ppm'],
@@ -421,54 +387,31 @@ const products = {
         }
     },
 
-    'Smart Sens pH/ORP': {
-        shortDescription: '2c 💧 pH/⚗️ ORP ·  ♾️ Arduino Access · 📡 Wi-Fi',
-        shortDescription_en: 'pH / ORP · Arduino Access · Wi-Fi',
-        shortDescription_it: 'pH / ORP · Accesso Arduino · Wi-Fi',
-        shortDescription_esp: 'pH / ORP · Acceso Arduino · Wi-Fi',
-        shortDescription_de: 'pH / ORP · Arduino-Zugriff · Wi-Fi',
-        shortDescription_fr: 'pH / ORP · Accès Arduino · Wi-Fi',
-        shortDescription_pt: 'pH / ORP · Acesso Arduino · Wi-Fi',
-        shortDescription_zh: 'pH / ORP · Arduino 接口 · Wi-Fi',
-        description: 'A smart sensor module without relays or electrical contacts, designed for distributed pH and ORP measurement systems. It provides live water quality data through Wi-Fi for monitoring and integration into Smart Home or automation systems.',
-        description_pt: 'Módulo sensor inteligente sem relés nem contactos elétricos, concebido para sistemas distribuídos de medição de pH e ORP.',
-        description_zh: '无继电器和电气触点的智能传感器模块，适用于分布式 pH 和 ORP 测量系统。',
-        cardImage: 'smart-sens-ph-orp.jpg',
+    'Smart Sens': {
+        shortDescription: '💧 pH / ⚗️ ORP · ⚡ EC · 💎 TDS · 🧂 Salinity · 2× 🌡️ Temperature ·  📡 Wi-Fi',
+        shortDescription_en: 'pH / ORP · EC · TDS · Salinity · 2× Temperature · Arduino Access · Wi-Fi',
+        shortDescription_it: 'pH / ORP · EC · TDS · Salinità · 2× Temperatura · Accesso Arduino · Wi-Fi',
+        shortDescription_esp: 'pH / ORP · EC · TDS · Salinidad · 2× Temperatura · Acceso Arduino · Wi-Fi',
+        shortDescription_de: 'pH / ORP · EC · TDS · Salzgehalt · 2× Temperatur · Arduino-Zugriff · Wi-Fi',
+        shortDescription_fr: 'pH / ORP · EC · TDS · Salinité · 2× Température · Accès Arduino · Wi-Fi',
+        shortDescription_pt: 'pH / ORP · EC · TDS · Salinidade · 2× Temperatura · Acesso Arduino · Wi-Fi',
+        shortDescription_zh: 'pH / ORP · EC · TDS · 盐度 · 2× 温度 · Arduino 接口 · Wi-Fi',
+        description: 'A smart Wi-Fi sensor module without relays or electrical contacts, designed to monitor pH, ORP, electrical conductivity (EC, with TDS and salinity readings), digital temperature (0–80°C), and analog temperature (0–150°C). It provides live water quality data through Arduino access, Wi-Fi, and integration with Smart Home or automation systems.',
+        description_en: 'A smart Wi-Fi sensor module without relays or electrical contacts, designed to monitor pH, ORP, electrical conductivity (EC, with TDS and salinity readings), digital temperature (0–80°C), and analog temperature (0–150°C). It provides live water quality data through Arduino access, Wi-Fi, and integration with Smart Home or automation systems.',
+        description_it: 'Un modulo sensore Wi-Fi intelligente senza relè né contatti elettrici, progettato per monitorare pH, ORP, conducibilità elettrica (EC, con valori di TDS e salinità), temperatura digitale (0–80°C) e temperatura analogica (0–150°C). Fornisce dati aggiornati sulla qualità dell’acqua tramite accesso Arduino, Wi-Fi e integrazione con sistemi Smart Home o di automazione.',
+        description_esp: 'Un módulo sensor Wi-Fi inteligente sin relés ni contactos eléctricos, diseñado para monitorizar pH, ORP, conductividad eléctrica (EC, con valores de TDS y salinidad), temperatura digital (0–80°C) y temperatura analógica (0–150°C). Proporciona datos actualizados sobre la calidad del agua mediante acceso Arduino, Wi-Fi e integración con sistemas Smart Home o de automatización.',
+        description_de: 'Ein intelligentes WLAN-Sensormodul ohne Relais oder elektrische Kontakte zur Überwachung von pH, ORP, elektrischer Leitfähigkeit (EC mit TDS- und Salzgehaltswerten), digitaler Temperatur (0–80°C) und analoger Temperatur (0–150°C). Es liefert aktuelle Wasserqualitätsdaten über Arduino-Zugriff und WLAN und lässt sich in Smart-Home- und Automatisierungssysteme integrieren.',
+        description_fr: 'Un module capteur Wi-Fi intelligent sans relais ni contacts électriques, conçu pour surveiller le pH, l’ORP, la conductivité électrique (EC, avec valeurs de TDS et de salinité), la température numérique (0–80°C) et la température analogique (0–150°C). Il fournit des données actualisées sur la qualité de l’eau via Arduino, Wi-Fi et l’intégration à des systèmes Smart Home ou d’automatisation.',
+        description_pt: 'Módulo sensor Wi-Fi inteligente sem relés nem contactos elétricos, concebido para monitorizar pH, ORP, condutividade elétrica (EC, com valores de TDS e salinidade), temperatura digital (0–80°C) e temperatura analógica (0–150°C). Fornece dados atualizados sobre a qualidade da água através de acesso Arduino, Wi-Fi e integração com sistemas Smart Home ou de automação.',
+        description_zh: '智能 Wi-Fi 传感器模块，不带继电器或电气触点，可监测 pH、ORP、电导率（EC，含 TDS 和盐度读数）、数字温度（0–80°C）和模拟温度（0–150°C）。通过 Arduino 接口和 Wi-Fi 提供实时水质数据，并可集成到智能家居或自动化系统中。',
+        cardImage: 'smart-sens.jpg',
         price: 45,
-        detailImages: [ '../assets/products/smart-sens-ph-orp-detail-1.jpg', '../assets/products/smart-sens-ph-orp-detail-2.jpg'],
+        detailImages: [ '../assets/products/smart-sens-detail-1.jpg', '../assets/products/smart-sens-detail-2.jpg'],
         manual: 'https://github.com/fabianodaq/EdulcoWaterDocs/blob/main/Manuals/EDULCOWATER_SMART_SENS.pdf',
         specs: {
             'Power supply': ['Power supply ⚡', '5V DC'],
             'pH': ['pH 💧', '0.01 – 14.00'],
             'ORP': ['ORP ⚗️', '-1800 – +1800 mV'],
-            'Control type': ['Control Type ⚙️', 'ON-OFF with Hysteresis, logic Positive/negative, Timer associated'],
-            'Mounting': ['Mounting 🛠️', 'Power Plug'],
-            'Dimensions': ['Dimensions 📐', '90 × 65 × 40 mm'],
-            'Connectivity': ['Connectivity 📡', 'WiFi in 🔗Access Point (No Router) and in 🌐 Station (with router)'],
-            'Smart functions': ['Smart Functions 🌐', '🏠 Home Assistant, 🏭 PLC / SCADA, HTTP Commands'],
-            'Advanced Functions': ['Advanced Functions ⚙️', '🛡️ Sentinel, 📊 Reporter, 📧 Email Notification, 🤖 Copilot'],
-            'Manual': ['Manual 📖', 'View Manual']
-        }
-    },
-
-    'Smart Sens EC/Temp': {
-        shortDescription: '1x⚡EC/ 💎 TDS/🧂 Salinity 2x🌡️ Temperature ·  ♾️ Arduino Access · 📡 Wi-Fi',
-        shortDescription_en: 'EC / TDS / Salinity · 2× Temperature · Arduino Access · Wi-Fi',
-        shortDescription_it: 'EC / TDS / Salinità · 2× Temperatura · Accesso Arduino · Wi-Fi',
-        shortDescription_esp: 'EC / TDS / Salinidad · 2× Temperatura · Acceso Arduino · Wi-Fi',
-        shortDescription_de: 'EC / TDS / Salzgehalt · 2× Temperatur · Arduino-Zugriff · Wi-Fi',
-        shortDescription_fr: 'EC / TDS / Salinité · 2× Température · Accès Arduino · Wi-Fi',
-        shortDescription_pt: 'EC / TDS / Salinidade · 2× Temperatura · Acesso Arduino · Wi-Fi',
-        shortDescription_zh: 'EC / TDS / 盐度 · 2× 温度 · Arduino 接口 · Wi-Fi',
-        description: 'A smart sensor module without relays or electrical contacts, designed for distributed electrical conductivity and temperature measurement systems. It provides live water quality data through Wi-Fi for monitoring and integration into Smart Home or automation systems.',
-        description_pt: 'Módulo sensor inteligente sem relés nem contactos elétricos, concebido para sistemas distribuídos de medição de condutividade elétrica e temperatura.',
-        description_zh: '无继电器和电气触点的智能传感器模块，适用于分布式电导率和温度测量系统。',
-        cardImage: 'smart-sens-ec-temp.jpg',
-        price: 45,
-        detailImages: [ '../assets/products/smart-sens-ec-temp-detail-1.jpg', '../assets/products/smart-sens-ec-temp-detail-2.jpg'],
-        manual: 'https://github.com/fabianodaq/EdulcoWaterDocs/blob/main/Manuals/EDULCOWATER_SMART_SENS.pdf',
-        specs: {
-            'Power supply': ['Power supply ⚡', '5V DC'],
             'EC': ['EC ⚡', '10 – 20,000 µS/cm'],
             'TDS': ['TDS 💎', '6 – 12,800 ppm'],
             'Salinity': ['Salinity 🧂', '6 – 11,000 ppm'],
@@ -786,13 +729,6 @@ const configuratorComponents = {
             'For configuration and integration details, refer to the PLC Functions section of the Instruction Manual.',
         options: []
     },
-    control_unit_ec_temp: {
-        title: 'EC and temperature control unit',
-        title_en: 'EC and temperature control unit', title_it: 'Unità di controllo EC e temperatura', title_esp: 'Unidad de control de EC y temperatura', title_de: 'EC- und Temperatur-Steuereinheit', title_fr: 'Unité de contrôle EC et température', title_zh: 'EC 和温度控制单元',
-        description_en: 'Choose the smart EC and temperature control option.', description_it: 'Scegli l’opzione smart per il controllo di EC e temperatura.', description_esp: 'Elige la opción smart de control de EC y temperatura.', description_de: 'Wähle die Smart-Option zur EC- und Temperaturregelung.', description_fr: 'Choisissez l’option smart de contrôle EC et température.', description_zh: '选择智能 EC 和温度控制选项。',
-        description: 'Choose the smart EC and temperature control option.',
-        options: ['Smart Plug EC/Temp']
-    },
     control_unit_industrial: {
         title: 'DIN Rail Industrial Controller',
         title_en: 'DIN Rail Industrial Controller', title_it: 'Controller industriale su guida DIN', title_esp: 'Controlador industrial para carril DIN', title_de: 'Industriecontroller für DIN-Schiene', title_fr: 'Contrôleur industriel sur rail DIN', title_zh: 'DIN 导轨工业控制器',
@@ -820,23 +756,14 @@ const configuratorComponents = {
         'Built-in Wi-Fi and web server provide direct, local network or remote access via router Port Forwarding, with configurable control logic, timers, integrated AI features such as Copilot, and additional advanced functions. See product details for more information.',
         options: ['Premium']
     },
-    smart_plug_ec_temp: {
-        title: 'Smart EC and Temperature Plug',
-        title_en: 'Smart EC and Temperature Plug', title_it: 'Smart Plug EC e temperatura', title_esp: 'Smart Plug de EC y temperatura', title_de: 'Smart-Stecker für EC und Temperatur', title_fr: 'Smart Plug EC et température', title_zh: '智能 EC 和温度插座',
-        description_en: 'Compact Wi-Fi plug for EC or analog temperature monitoring and control.', description_it: 'Presa Wi-Fi compatta per il monitoraggio e controllo di EC o temperatura analogica.', description_esp: 'Enchufe Wi-Fi compacto para monitorizar y controlar EC o temperatura analógica.', description_de: 'Kompakter Wi-Fi-Stecker zur Überwachung und Steuerung von EC oder analoger Temperatur.', description_fr: 'Prise Wi-Fi compacte pour surveiller et contrôler l’EC ou la température analogique.', description_zh: '紧凑型 Wi-Fi 插座，用于监测和控制 EC 或模拟温度。',
-        description: 'Compact display-free controller designed for EC or analog temperature monitoring and control, with an extremely simple plug-and-play installation directly into a standard electrical outlet. ' +
+    smart_plug: {
+        title: 'Smart Plug',
+        title_en: 'Smart Plug', title_it: 'Smart Plug', title_esp: 'Smart Plug', title_de: 'Smart Plug', title_fr: 'Smart Plug', title_zh: 'Smart Plug',
+        description_en: 'Compact Wi-Fi plug for pH, ORP, EC (with TDS and salinity readings), or analog temperature monitoring and control.', description_it: 'Presa Wi-Fi compatta per il monitoraggio e il controllo di pH, ORP, EC (con valori di TDS e salinità) o temperatura analogica.', description_esp: 'Enchufe Wi-Fi compacto para monitorizar y controlar pH, ORP, EC (con valores de TDS y salinidad) o temperatura analógica.', description_de: 'Kompakter WLAN-Stecker zur Überwachung und Steuerung von pH, ORP, EC (mit TDS- und Salzgehaltswerten) oder analoger Temperatur.', description_fr: 'Prise Wi-Fi compacte pour surveiller et contrôler le pH, l’ORP, l’EC (avec les valeurs TDS et de salinité) ou la température analogique.', description_zh: '紧凑型 Wi-Fi 插座，用于监测和控制 pH、ORP、电导率（EC，含 TDS 和盐度读数）或模拟温度。',
+        description: 'Compact display-free controller designed for pH, ORP, EC (with TDS and salinity readings), or analog temperature monitoring and control, depending on the connected probe, with an extremely simple plug-and-play installation directly into a standard electrical outlet. ' +
         'It provides a controlled power outlet for connecting and automatically managing the desired electrical load according to the measured value. ' +
         'Built-in Wi-Fi and web server provide direct, local network or remote access via router Port Forwarding, with configurable control logic, timers, integrated AI features such as Copilot, and additional advanced functions.',
-        options: ['Smart Plug EC/Temp']
-    },
-    smart_plug_ph_orp: {
-        title: 'Smart pH and ORP Plug',
-        title_en: 'Smart pH and ORP Plug', title_it: 'Smart Plug pH e ORP', title_esp: 'Smart Plug de pH y ORP', title_de: 'Smart-Stecker für pH und ORP', title_fr: 'Smart Plug pH et ORP', title_zh: '智能 pH 和 ORP 插座',
-        description_en: 'Compact Wi-Fi plug for pH or ORP monitoring and control.', description_it: 'Presa Wi-Fi compatta per il monitoraggio e controllo di pH o ORP.', description_esp: 'Enchufe Wi-Fi compacto para monitorizar y controlar pH u ORP.', description_de: 'Kompakter Wi-Fi-Stecker zur Überwachung und Steuerung von pH oder ORP.', description_fr: 'Prise Wi-Fi compacte pour surveiller et contrôler le pH ou l’ORP.', description_zh: '紧凑型 Wi-Fi 插座，用于监测和控制 pH 或 ORP。',
-        description: 'Compact display-free controller designed for pH or ORP monitoring and control, with an extremely simple plug-and-play installation directly into a standard electrical outlet. ' +
-        'It provides a controlled power outlet for connecting and automatically managing the desired electrical load according to the measured value. ' +
-        'Built-in Wi-Fi and web server provide direct, local network or remote access via router Port Forwarding, with configurable control logic, timers, integrated AI features such as Copilot, and additional advanced functions.',
-        options: ['Smart Plug pH/ORP']
+        options: ['Smart Plug']
     },
     smart_pump_ph_orp: {
         title: 'Smart pH and ORP Pump',
@@ -847,23 +774,17 @@ const configuratorComponents = {
         'Built-in Wi-Fi and web server provide direct, local network or remote access via router Port Forwarding, with configurable control logic, timers, integrated AI features such as Copilot, and additional advanced functions.',
         options: ['Smart Pump 60', 'Smart Pump 180', 'Smart Pump 500']
     },
-    smart_sens_ec_temp: {
-        title: 'Smart EC and Temperature Sensor',
-        title_en: 'Smart EC and Temperature Sensor', title_it: 'Smart Sensore EC e temperatura', title_esp: 'Smart Sensor de EC y temperatura', title_de: 'Smart-Sensor für EC und Temperatur', title_fr: 'Smart Capteur EC et température', title_zh: '智能 EC 和温度传感器',
-        description_en: 'Compact Wi-Fi sensor for distributed EC and temperature monitoring.', description_it: 'Sensore Wi-Fi compatto per il monitoraggio distribuito di EC e temperatura.', description_esp: 'Sensor Wi-Fi compacto para monitorizar EC y temperatura de forma distribuida.', description_de: 'Kompakter Wi-Fi-Sensor zur verteilten Überwachung von EC und Temperatur.', description_fr: 'Capteur Wi-Fi compact pour la surveillance distribuée de l’EC et de la température.', description_zh: '用于分布式 EC 和温度监测的紧凑型 Wi-Fi 传感器。',
-        description: 'Compact display-free sensor designed for EC and temperature monitoring, ideal for distributed installations and Smart Home systems. ' +
-        'Its compact and modular design allows multiple sensing points to be easily distributed throughout the installation for flexible and scalable monitoring. ' +
-        'Built-in Wi-Fi and web server provide direct, local network or remote access via router Port Forwarding, with easy integration into Home Automation systems and additional advanced functions.',
-        options: ['Smart Sens EC/Temp']
-    },
-    smart_sens_ph_orp: {
-        title: 'Smart pH and ORP Sensor',
-        title_en: 'Smart pH and ORP Sensor', title_it: 'Smart Sensore pH e ORP', title_esp: 'Smart Sensor de pH y ORP', title_de: 'Smart-Sensor für pH und ORP', title_fr: 'Smart Capteur pH et ORP', title_zh: '智能 pH 和 ORP 传感器',
-        description_en: 'Compact Wi-Fi sensor for distributed pH and ORP monitoring.', description_it: 'Sensore Wi-Fi compatto per il monitoraggio distribuito di pH e ORP.', description_esp: 'Sensor Wi-Fi compacto para monitorizar pH y ORP de forma distribuida.', description_de: 'Kompakter Wi-Fi-Sensor zur verteilten Überwachung von pH und ORP.', description_fr: 'Capteur Wi-Fi compact pour la surveillance distribuée du pH et de l’ORP.', description_zh: '用于分布式 pH 和 ORP 监测的紧凑型 Wi-Fi 传感器。',
-        description: 'Compact display-free sensor designed for pH and ORP monitoring, ideal for distributed installations and Smart Home systems. ' +
-        'Its compact and modular design allows multiple sensing points to be easily distributed throughout the installation for flexible and scalable monitoring. ' +
-        'Built-in Wi-Fi and web server provide direct, local network or remote access via router Port Forwarding, with easy integration into Home Automation systems and additional advanced functions.',
-        options: ['Smart Sens pH/ORP']
+    smart_sens: {
+        title: 'Smart Sens',
+        title_en: 'Smart Sens', title_it: 'Smart Sens', title_esp: 'Smart Sens', title_de: 'Smart Sens', title_fr: 'Smart Sens', title_zh: 'Smart Sens',
+        description_en: 'Compact display-free Wi-Fi sensor for pH, ORP, EC (with TDS and salinity readings), digital temperature (0–80°C), and analog temperature (0–150°C). It provides Arduino access and live water-quality data without relays or electrical contacts.',
+        description_it: 'Sensore Wi-Fi compatto senza display per pH, ORP, EC (con valori di TDS e salinità), temperatura digitale (0–80°C) e analogica (0–150°C). Offre accesso Arduino e dati aggiornati sulla qualità dell’acqua, senza relè né contatti elettrici.',
+        description_esp: 'Sensor Wi-Fi compacto sin pantalla para pH, ORP, EC (con valores de TDS y salinidad), temperatura digital (0–80°C) y analógica (0–150°C). Ofrece acceso Arduino y datos actualizados sobre la calidad del agua, sin relés ni contactos eléctricos.',
+        description_de: 'Kompakter WLAN-Sensor ohne Display für pH, ORP, EC (mit TDS- und Salzgehaltswerten), digitale Temperatur (0–80°C) und analoge Temperatur (0–150°C). Er bietet Arduino-Zugriff und aktuelle Wasserqualitätsdaten, ohne Relais oder elektrische Kontakte.',
+        description_fr: 'Capteur Wi-Fi compact sans écran pour le pH, l’ORP, l’EC (avec valeurs de TDS et de salinité), la température numérique (0–80°C) et analogique (0–150°C). Il fournit un accès Arduino et des données actualisées sur la qualité de l’eau, sans relais ni contacts électriques.',
+        description_zh: '紧凑型无显示屏 Wi-Fi 传感器，可监测 pH、ORP、EC（含 TDS 和盐度读数）、数字温度（0–80°C）和模拟温度（0–150°C）。提供 Arduino 接口和实时水质数据，不带继电器或电气触点。',
+        description: 'Compact display-free Wi-Fi sensor for pH, ORP, EC (with TDS and salinity readings), digital temperature (0–80°C), and analog temperature (0–150°C). It provides Arduino access and live water-quality data without relays or electrical contacts.',
+        options: ['Smart Sens']
     },
     modular_plug: {
         title: 'Modular plug',

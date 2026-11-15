@@ -1371,10 +1371,10 @@
            id="path9" /><path
            d="m 40.401611,138.24653 c 6,-10 14,-10 20,0 6,10 14,10 20,0 6,-10 14,-10 19.999999,0"
            id="path10-3" /></g></g></g><g
-     id="smart_plug_ec_temp_1"
+     id="smart_plug_2"
      class="component"
      transform="translate(642.3142,201.39025)"
-     inkscape:label="smartplugtemp"><rect
+     inkscape:label="smartplug"><rect
        class="hit"
        x="210.70432"
        y="249.10751"
@@ -1498,9 +1498,9 @@
          id="path16-8-13"
          inkscape:label="plug" /></g></g><g
      id="g4-0"
-     inkscape:label="smartsensectemp"
+     inkscape:label="smartsens"
      transform="translate(475.1407,-285.52899)"><g
-      id="smart_sens_ec_temp_1"
+      id="smart_sens_2"
        class="component"
        transform="translate(-61.315104,490.2399)"><rect
          class="hit"
@@ -1657,9 +1657,9 @@
              y="-56.354515"
              style="stroke-width:1.99936" /></text></g></g></g><g
      id="g4-0-9"
-     inkscape:label="smartsensecphorp"
+     inkscape:label="smartsens"
      transform="translate(-56.6849,-231.91326)"><g
-       id="smart_sens_ph_orp_1"
+       id="smart_sens_1"
        class="component"
        transform="translate(-61.315104,490.2399)"><rect
          class="hit"
@@ -1821,7 +1821,7 @@
              x="15.32261"
              y="7.2782154"
              style="stroke-width:1.99936" /></text></g></g></g><g
-     id="smart_plug_ph_orp_1"
+     id="smart_plug_1"
      class="component"
      transform="translate(28.386091,58.022562)"
      inkscape:label="dosingplugsmart"><rect
