@@ -23,6 +23,8 @@
     "NTC DCJack": 10,
     "Temp DS18 TB": 10,
     "Temp DS18 DCJack": 10,
+    "Hum DCJack": 10,
+    "Hum TB": 10,
     "NTC HT TB": 10,
     "NTC HT DCJack": 10
 }

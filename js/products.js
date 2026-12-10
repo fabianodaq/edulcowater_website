@@ -665,6 +665,62 @@ const products = {
             'CableLength': ['Cable Length 📏', '1 m'],
             'Rating': ['Electrical Rating ⚡', 'DS18B20 1-Wire Digital Temperature Sensor'],
         }
+    },
+
+    'Hum DCJack': {
+        shortDescription: '☁️ Digital Humidity probe with DC Jack connector',
+        shortDescription_en: '☁️ Digital Humidity probe with DC Jack connector',
+        shortDescription_it: '☁️ Sonda digitale di umidità con connettore DC Jack',
+        shortDescription_esp: '☁️ Sonda digital de humedad con conector DC Jack',
+        shortDescription_de: '☁️ Digitale Feuchtigkeitssonde mit DC-Jack-Anschluss',
+        shortDescription_fr: '☁️ Sonde numérique d’humidité avec connecteur DC Jack',
+        shortDescription_pt: '☁️ Sonda digital de humidade com conector DC Jack',
+        shortDescription_zh: '☁️ 带 DC Jack 接头的数字湿度探头',
+        description: 'Digital Humidity probe with DC Jack connector',
+        description_it: 'Sonda digitale di umidità con connettore DC Jack',
+        description_esp: 'Sonda digital de humedad con conector DC Jack',
+        description_de: 'Digitale Feuchtigkeitssonde mit DC-Jack-Anschluss',
+        description_fr: 'Sonde numérique d’humidité avec connecteur DC Jack',
+        description_pt: 'Sonda digital de humidade com conector DC Jack',
+        description_zh: '带 DC Jack 接头的数字湿度探头',
+        cardImage: 'probe-hum-DC.png',
+        price: 10,
+        detailImages: [ '../assets/products/probe-hum-DC-detail-1.png', '../assets/products/probe-hum-DC-detail-2.png'],
+        manual: null,
+        specs: {
+            'Connector': ['Connector 🔌', 'DC Jack 3.6 mm'],
+            'Range': ['Range ☁️', '0.0% ~ 99.0%'],
+            'CableLength': ['Cable Length 📏', '1 m'],
+            'Rating': ['Electrical Rating ⚡', 'DHT11 1-Wire Digital Humidity Sensor'],
+        }
+    },
+
+    'Hum TB': {
+        shortDescription: '☁️ Digital Humidity probe with Terminal Block connector',
+        shortDescription_en: '☁️ Digital Humidity probe with Terminal Block connector',
+        shortDescription_it: '☁️ Sonda digitale di umidità con morsettiera',
+        shortDescription_esp: '☁️ Sonda digital de humedad con terminales',
+        shortDescription_de: '☁️ Digitale Feuchtigkeitssonde mit Klemmenanschluss',
+        shortDescription_fr: '☁️ Sonde numérique d’humidité avec bornier',
+        shortDescription_pt: '☁️ Sonda digital de humidade com bloco de terminais',
+        shortDescription_zh: '☁️ 带端子排的数字湿度探头',
+        description: 'Digital Humidity probe with Terminal Block connector',
+        description_it: 'Sonda digitale di umidità con morsettiera',
+        description_esp: 'Sonda digital de humedad con terminales',
+        description_de: 'Digitale Feuchtigkeitssonde mit Klemmenanschluss',
+        description_fr: 'Sonde numérique d’humidité avec bornier',
+        description_pt: 'Sonda digital de humidade com bloco de terminais',
+        description_zh: '带端子排的数字湿度探头',
+        cardImage: 'probe-hum-TB.png',
+        price: 10,
+        detailImages: [ '../assets/products/probe-hum-TB-detail-1.png', '../assets/products/probe-hum-TB-detail-2.png'],
+        manual: null,
+        specs: {
+            'Connector': ['Connector 🔌', 'Terminal Block'],
+            'Range': ['Range ☁️', '0.0% ~ 99.0%'],
+            'CableLength': ['Cable Length 📏', '1 m'],
+            'Rating': ['Electrical Rating ⚡', 'DHT11 1-Wire Digital Humidity Sensor'],
+        }
     }
 
 
