@@ -726,6 +726,13 @@ const products = {
 
 };
 
+const humidityProbeConfiguration = {
+    title: 'Digital humidity probe',
+    title_it: 'Sonda digitale di umidità',
+    description_en: 'Digital humidity probe for measuring air humidity. Install the sensor in the air, above the water.',
+    description_it: 'Sonda digitale per misurare l’umidità dell’aria. Installare il sensore in aria, sopra l’acqua.'
+};
+
 const configuratorComponents = {
     default: {
         title: 'Configuration component',
@@ -913,6 +920,14 @@ const configuratorComponents = {
         'Suitable for continuous monitoring in applications with temperatures up to 60°C. ' +
         'Supplied with terminal block for simple and secure connection.',
         options: ['Temp DS18 TB']
+    },
+    probe_humidity: {
+        ...humidityProbeConfiguration,
+        options: ['Hum TB']
+    },
+    probe_humidity_jack: {
+        ...humidityProbeConfiguration,
+        options: ['Hum DCJack']
     }
 };
 
