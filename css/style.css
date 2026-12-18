@@ -223,28 +223,6 @@ button, a { font: inherit; }
   margin-top: 40px;
 }
 
-.bypool-subtitle {
-  font-size: 28px;
-  color: #526979;
-  margin: 0 0 40px;
-  line-height: 1.6;
-  max-width: 800px;
-}
-
-.bypool-subtitle span {
-  display: block;
-}
-
-.bypool-title {
-  width: 100%;
-  font-size: 36px;
-  font-weight: 700;
-  color: #12263a;
-  margin: 0;
-  letter-spacing: -0.5px;
-  text-align: center;
-}
-
 .bypool-svg-full {
   width: 100%;
   margin-bottom: 30px;

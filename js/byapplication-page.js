@@ -1,85 +1,71 @@
 const BYAPPLICATION_TRANSLATIONS = {
     EN: {
-        application: { byaquarium: 'AQUARIUM', byhydro: 'HYDROPONICS', bysolar: 'SOLAR' },
-        stepOne: '1. Select control type',
-        stepTwo: '2. Click on blinking elements',
-        stepThree: '3. Review your selection and checkout',
-        dinRail: 'Din Rail',
-        compact: 'Compact',
-        expandable: 'Expandable',
-        smart: 'Smart',
+        application: {
+            byaquarium: { sectionLabel: 'BUILD YOUR AQUARIUM...', industrialAria: 'Din Rail Aquarium System', premiumAria: 'Compact Aquarium System', modularAria: 'Expandable Aquarium System', smartAria: 'Smart Aquarium System' },
+            byhydro: { sectionLabel: 'BUILD YOUR HYDROPONICS...', industrialAria: 'Din Rail Hydroponics System', premiumAria: 'Compact Hydroponics System', modularAria: 'Expandable Hydroponics System', smartAria: 'Smart Hydroponics System' },
+            bysolar: { sectionLabel: 'BUILD YOUR SOLAR...', industrialAria: 'Din Rail Solar System', premiumAria: 'Compact Solar System', modularAria: 'Expandable Solar System', smartAria: 'Smart Solar System' },
+            bypool: { sectionLabel: 'BUILD YOUR POOL...', industrialAria: 'Industrial Pool System', premiumAria: 'Premium Pool System', modularAria: 'Modular Pool System', smartAria: 'Smart Pool System' }
+        },
         addedToCart: 'Added to cart!',
         price: 'Price'
     },
     IT: {
-        application: { byaquarium: 'ACQUARIO', byhydro: 'IDROPONICA', bysolar: 'SOLARE' },
-        stepOne: '1. Seleziona il tipo di controllo',
-        stepTwo: '2. Clicca sugli elementi lampeggianti',
-        stepThree: '3. Controlla la selezione e completa l’ordine',
-        dinRail: 'Guida DIN',
-        compact: 'Compatto',
-        expandable: 'Espandibile',
-        smart: 'Smart',
+        application: {
+            byaquarium: { sectionLabel: 'COSTRUISCI IL TUO ACQUARIO...', industrialAria: 'Sistema acquario con guida DIN', premiumAria: 'Sistema acquario compatto', modularAria: 'Sistema acquario espandibile', smartAria: 'Sistema acquario Smart' },
+            byhydro: { sectionLabel: 'COSTRUISCI IL TUO IDROPONICA...', industrialAria: 'Sistema idroponico con guida DIN', premiumAria: 'Sistema idroponico compatto', modularAria: 'Sistema idroponico espandibile', smartAria: 'Sistema idroponico Smart' },
+            bysolar: { sectionLabel: 'COSTRUISCI IL TUO SOLARE...', industrialAria: 'Sistema solare con guida DIN', premiumAria: 'Sistema solare compatto', modularAria: 'Sistema solare espandibile', smartAria: 'Sistema solare Smart' },
+            bypool: { sectionLabel: 'COSTRUISCI LA TUA PISCINA...', industrialAria: 'Sistema piscina industriale', premiumAria: 'Sistema piscina Premium', modularAria: 'Sistema piscina modulare', smartAria: 'Sistema piscina Smart' }
+        },
         addedToCart: 'Aggiunto al carrello!',
         price: 'Prezzo'
     },
     ESP: {
-        application: { byaquarium: 'ACUARIO', byhydro: 'HIDROPONÍA', bysolar: 'SOLAR' },
-        stepOne: '1. Selecciona el tipo de control',
-        stepTwo: '2. Haz clic en los elementos parpadeantes',
-        stepThree: '3. Revisa tu selección y finaliza el pedido',
-        dinRail: 'Carril DIN',
-        compact: 'Compacto',
-        expandable: 'Ampliable',
-        smart: 'Smart',
+        application: {
+            byaquarium: { sectionLabel: 'CONSTRUYE TU ACUARIO...', industrialAria: 'Sistema para acuario con carril DIN', premiumAria: 'Sistema compacto para acuario', modularAria: 'Sistema ampliable para acuario', smartAria: 'Sistema Smart para acuario' },
+            byhydro: { sectionLabel: 'CONSTRUYE TU HIDROPONÍA...', industrialAria: 'Sistema hidropónico con carril DIN', premiumAria: 'Sistema hidropónico compacto', modularAria: 'Sistema hidropónico ampliable', smartAria: 'Sistema hidropónico Smart' },
+            bysolar: { sectionLabel: 'CONSTRUYE TU SOLAR...', industrialAria: 'Sistema solar con carril DIN', premiumAria: 'Sistema solar compacto', modularAria: 'Sistema solar ampliable', smartAria: 'Sistema solar Smart' },
+            bypool: { sectionLabel: 'CONSTRUYE TU PISCINA...', industrialAria: 'Sistema industrial para piscina', premiumAria: 'Sistema Premium para piscina', modularAria: 'Sistema modular para piscina', smartAria: 'Sistema Smart para piscina' }
+        },
         addedToCart: 'Añadido al carrito.',
         price: 'Precio'
     },
     DE: {
-        application: { byaquarium: 'AQUARIUM', byhydro: 'HYDROPONIK', bysolar: 'SOLAR' },
-        stepOne: '1. Wähle den Steuerungstyp',
-        stepTwo: '2. Klicke auf die blinkenden Elemente',
-        stepThree: '3. Prüfe deine Auswahl und schließe die Bestellung ab',
-        dinRail: 'DIN-Schiene',
-        compact: 'Kompakt',
-        expandable: 'Erweiterbar',
-        smart: 'Smart',
+        application: {
+            byaquarium: { sectionLabel: 'STELLE DEIN AQUARIUMSYSTEM ZUSAMMEN...', industrialAria: 'Aquariumsystem für DIN-Schiene', premiumAria: 'Kompaktes Aquariumsystem', modularAria: 'Erweiterbares Aquariumsystem', smartAria: 'Smart-Aquariumsystem' },
+            byhydro: { sectionLabel: 'STELLE DEIN HYDROPONIKSYSTEM ZUSAMMEN...', industrialAria: 'Hydroponiksystem für DIN-Schiene', premiumAria: 'Kompaktes Hydroponiksystem', modularAria: 'Erweiterbares Hydroponiksystem', smartAria: 'Smart-Hydroponiksystem' },
+            bysolar: { sectionLabel: 'STELLE DEIN SOLARSYSTEM ZUSAMMEN...', industrialAria: 'Solarsystem für DIN-Schiene', premiumAria: 'Kompaktes Solarsystem', modularAria: 'Erweiterbares Solarsystem', smartAria: 'Smart-Solarsystem' },
+            bypool: { sectionLabel: 'STELLE DEIN POOLSYSTEM ZUSAMMEN...', industrialAria: 'Industrielles Poolsystem', premiumAria: 'Premium-Poolsystem', modularAria: 'Modulares Poolsystem', smartAria: 'Smart-Poolsystem' }
+        },
         addedToCart: 'Zum Warenkorb hinzugefügt.',
         price: 'Preis'
     },
     FR: {
-        application: { byaquarium: 'AQUARIUM', byhydro: 'HYDROPONIE', bysolar: 'SOLAIRE' },
-        stepOne: '1. Sélectionnez le type de contrôle',
-        stepTwo: '2. Cliquez sur les éléments clignotants',
-        stepThree: '3. Vérifiez votre sélection et finalisez la commande',
-        dinRail: 'Rail DIN',
-        compact: 'Compact',
-        expandable: 'Extensible',
-        smart: 'Smart',
+        application: {
+            byaquarium: { sectionLabel: 'CONSTRUISEZ VOTRE AQUARIUM...', industrialAria: 'Système pour aquarium sur rail DIN', premiumAria: 'Système compact pour aquarium', modularAria: 'Système extensible pour aquarium', smartAria: 'Système Smart pour aquarium' },
+            byhydro: { sectionLabel: 'CONSTRUISEZ VOTRE HYDROPONIE...', industrialAria: 'Système hydroponique sur rail DIN', premiumAria: 'Système hydroponique compact', modularAria: 'Système hydroponique extensible', smartAria: 'Système hydroponique Smart' },
+            bysolar: { sectionLabel: 'CONSTRUISEZ VOTRE SOLAIRE...', industrialAria: 'Système solaire sur rail DIN', premiumAria: 'Système solaire compact', modularAria: 'Système solaire extensible', smartAria: 'Système solaire Smart' },
+            bypool: { sectionLabel: 'CONSTRUISEZ VOTRE PISCINE...', industrialAria: 'Système de piscine industriel', premiumAria: 'Système de piscine Premium', modularAria: 'Système de piscine modulaire', smartAria: 'Système de piscine Smart' }
+        },
         addedToCart: 'Ajouté au panier.',
         price: 'Prix'
     },
     PT: {
-        application: { byaquarium: 'AQUÁRIO', byhydro: 'HIDROPONIA', bysolar: 'SOLAR' },
-        stepOne: '1. Selecione o tipo de controlo',
-        stepTwo: '2. Clique nos elementos intermitentes',
-        stepThree: '3. Reveja a seleção e conclua a encomenda',
-        dinRail: 'Calha DIN',
-        compact: 'Compacto',
-        expandable: 'Expansível',
-        smart: 'Smart',
+        application: {
+            byaquarium: { sectionLabel: 'CONSTRUA O SEU AQUÁRIO...', industrialAria: 'Sistema para aquário com calha DIN', premiumAria: 'Sistema compacto para aquário', modularAria: 'Sistema expansível para aquário', smartAria: 'Sistema Smart para aquário' },
+            byhydro: { sectionLabel: 'CONSTRUA O SEU HIDROPONIA...', industrialAria: 'Sistema hidropónico com calha DIN', premiumAria: 'Sistema hidropónico compacto', modularAria: 'Sistema hidropónico expansível', smartAria: 'Sistema hidropónico Smart' },
+            bysolar: { sectionLabel: 'CONSTRUA O SEU SOLAR...', industrialAria: 'Sistema solar com calha DIN', premiumAria: 'Sistema solar compacto', modularAria: 'Sistema solar expansível', smartAria: 'Sistema solar Smart' },
+            bypool: { sectionLabel: 'CONSTRUA A SUA PISCINA...', industrialAria: 'Sistema industrial para piscina', premiumAria: 'Sistema Premium para piscina', modularAria: 'Sistema modular para piscina', smartAria: 'Sistema Smart para piscina' }
+        },
         addedToCart: 'Adicionado ao carrinho!',
         price: 'Preço'
     },
     ZH: {
-        application: { byaquarium: '水族箱', byhydro: '水培', bysolar: '太阳能' },
-        stepOne: '1. 选择控制类型',
-        stepTwo: '2. 点击闪烁的元素',
-        stepThree: '3. 查看选择并完成结算',
-        dinRail: 'DIN 导轨',
-        compact: '紧凑型',
-        expandable: '可扩展',
-        smart: '智能型',
+        application: {
+            byaquarium: { sectionLabel: '构建您的水族箱系统...', industrialAria: 'DIN 导轨水族箱系统', premiumAria: '紧凑型水族箱系统', modularAria: '可扩展水族箱系统', smartAria: '智能水族箱系统' },
+            byhydro: { sectionLabel: '构建您的水培系统...', industrialAria: 'DIN 导轨水培系统', premiumAria: '紧凑型水培系统', modularAria: '可扩展水培系统', smartAria: '智能水培系统' },
+            bysolar: { sectionLabel: '构建您的太阳能系统...', industrialAria: 'DIN 导轨太阳能系统', premiumAria: '紧凑型太阳能系统', modularAria: '可扩展太阳能系统', smartAria: '智能太阳能系统' },
+            bypool: { sectionLabel: '构建您的泳池系统...', industrialAria: '工业泳池系统', premiumAria: 'Premium 泳池系统', modularAria: '模块化泳池系统', smartAria: '智能泳池系统' }
+        },
         addedToCart: '已加入购物车！',
         price: '价格'
     }
@@ -89,37 +75,17 @@ const applyByApplicationLanguage = () => {
     const page = document.body.dataset.page;
     const language = localStorage.getItem('edulco_language') || 'EN';
     const translation = BYAPPLICATION_TRANSLATIONS[language] || BYAPPLICATION_TRANSLATIONS.EN;
-    const applicationName = translation.application[page] || translation.application.byaquarium;
+    const application = translation.application[page] || translation.application.byaquarium;
     document.documentElement.lang = language.toLowerCase();
 
-    const sectionLabel = document.querySelector('.section-label');
-    if (sectionLabel) sectionLabel.textContent = language === 'EN'
-        ? `BUILD YOUR ${applicationName}`
-        : language === 'IT'
-            ? `COSTRUISCI IL TUO ${applicationName}`
-            : language === 'ESP'
-                ? `CONSTRUYE TU ${applicationName}`
-                : language === 'DE'
-                    ? `STELLE DEIN ${applicationName}SYSTEM ZUSAMMEN`
-                    : language === 'FR'
-                        ? `CONSTRUISEZ VOTRE ${applicationName}`
-                        : language === 'PT'
-                            ? `CONSTRUA O SEU ${applicationName}`
-                            : `构建您的${applicationName}系统`;
-
     document.querySelectorAll('[data-i18n]').forEach((element) => {
-        const text = translation[element.dataset.i18n];
+        const text = application[element.dataset.i18n] || translation[element.dataset.i18n];
         if (text) element.textContent = text;
     });
 
     document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => {
-        const labelKey = element.dataset.i18nAriaLabel;
-        const label = element.getAttribute('aria-label');
-        if (labelKey === 'industrialAria') element.setAttribute('aria-label', `${translation.dinRail} ${applicationName} System`);
-        if (labelKey === 'premiumAria') element.setAttribute('aria-label', `${translation.compact} ${applicationName} System`);
-        if (labelKey === 'modularAria') element.setAttribute('aria-label', `${translation.expandable} ${applicationName} System`);
-        if (labelKey === 'smartAria') element.setAttribute('aria-label', `${translation.smart} ${applicationName} System`);
-        void label;
+        const label = application[element.dataset.i18nAriaLabel];
+        if (label) element.setAttribute('aria-label', label);
     });
 
     window.BYAPPLICATION_PAGE_TEXT = translation;

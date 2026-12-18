@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <svg
-   viewBox="0 0 1200 900"
+   viewBox="0 0 1163 872.25"
    role="img"
    aria-labelledby="title desc"
    version="1.1"
@@ -14,7 +14,8 @@
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns:xlink="http://www.w3.org/1999/xlink"
    xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg"><sodipodi:namedview
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+   id="defs1" /><sodipodi:namedview
    id="namedview51"
    pagecolor="#ffffff"
    bordercolor="#000000"
@@ -25,13 +26,13 @@
    inkscape:deskcolor="#d1d1d1"
    inkscape:zoom="0.70710678"
    inkscape:cx="309.00566"
-   inkscape:cy="596.09102"
+   inkscape:cy="597.50523"
    inkscape:window-width="1920"
    inkscape:window-height="1129"
    inkscape:window-x="-8"
    inkscape:window-y="-8"
    inkscape:window-maximized="1"
-   inkscape:current-layer="svg51" /><title
+   inkscape:current-layer="g1" /><title
    id="title">Impianto piscina configurabile</title><desc
    id="desc">Schema SVG modulare con centralina pH/ORP/temperatura, dosaggio, vasca, sonde, pompa, filtro e riscaldatore.</desc>  
      <style
@@ -64,11 +65,13 @@
    height="900"
    preserveAspectRatio="xMidYMid meet"
    pointer-events="none"
-   xlink:href="bypool_premium_background.webp" /><g transform="translate(0,50) scale(1.0592964824,0.8888888889)"><!-- BACKGROUND / TITLE --><!-- CENTRALINA --><!-- LINEE SEGNALE -->
+   xlink:href="bypool_premium_background.webp" /><g
+   transform="translate(0,50) scale(1.0592964824,0.8888888889)"
+   id="g1"><!-- BACKGROUND / TITLE --><!-- CENTRALINA --><!-- LINEE SEGNALE -->
   <!-- DOSAGGIO pH --><!-- DOSAGGIO REDOX --><!-- TUBAZIONE PRINCIPALE --><!-- VASCA --><!-- SONDE --><g
    id="modular_plug_1"
    class="component"
-   transform="matrix(0.73606863,0,0,0.75542366,848.3142,493.11762)"
+   transform="matrix(0.73606863,0,0,0.75542366,808.20374,468.44666)"
    inkscape:label="socketplug"
    inkscape:transform-center-x="872.32296"
    inkscape:transform-center-y="-235.03269"><rect
@@ -82,7 +85,7 @@
      inkscape:label="pumphighlight" /></g><g
    id="probe_temp_analog_tb_1"
    class="component"
-   transform="rotate(-90,1073.349,372.9864)"
+   transform="rotate(-90,1042.1012,385.73085)"
    inkscape:label="probetemp1"><rect
      class="hit"
      x="891.92755"
@@ -127,7 +130,7 @@
        y="-805.9837">🌡️Temp</tspan></text></g><g
    id="probe_temp_digital_tb_1"
    class="component"
-   transform="rotate(-90,1006.5543,485.77005)"
+   transform="rotate(-90,975.05858,495.67868)"
    inkscape:label="probetemp2"><rect
      class="hit"
      x="896.4436"
@@ -172,7 +175,7 @@
        y="-809.6474">🌡️Temp</tspan></text></g><g
    id="probe_ph_orp_1"
    class="component"
-   transform="rotate(-90,1147.4374,799.77399)"
+   transform="rotate(-90,1123.581,800.5014)"
    inkscape:label="probephorp"><rect
      class="hit"
      x="1235.6025"
@@ -220,7 +223,7 @@
            style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:10.6667px;font-family:Arial, sans-serif;-inkscape-font-specification:'Arial, sans-serif, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1.11803">💧pH/⚗️Orp</tspan></text></g></g></g><g
    id="probe_ph_orp_2"
    class="component"
-   transform="rotate(-90,1120.9085,781.84184)"
+   transform="rotate(-90,1098.9929,780.62842)"
    inkscape:label="probephorp"><rect
      class="hit"
      x="1251.5088"
@@ -268,7 +271,7 @@
            id="tspan19-0-1"
            style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:10.6667px;font-family:Arial, sans-serif;-inkscape-font-specification:'Arial, sans-serif, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1.11803">💧pH/⚗️Orp</tspan></text></g></g></g><!-- POMPA --><!-- FILTRO --><!-- RISCALDATORE OPTIONAL --><!-- PUNTI DI INIEZIONE --><!-- CONNETTIVITÀ OPTIONAL: gruppo indipendente, facilmente spostabile/nascondibile in Inkscape --><g
    id="connectivity"
-   transform="matrix(1,0,0,1.0777194,-2386.1447,-291.31046)">
+   transform="matrix(1,0,0,1.0777194,-2386.1447,-302.104)">
     
     <!-- collegamento diretto locale --><g
    id="connectivity_station_1"
@@ -360,16 +363,18 @@
 </g><!-- linee logiche di connettività; volutamente separate dall'impianto idraulico --></g><g
    id="connectivity_station_3"
    class="component"
-   inkscape:label="conn_station_phone"><rect
-   class="hit"
-   x="20"
-   y="360"
-   width="35"
-   height="73"
-   rx="6" /></g><g
+   inkscape:label="conn_station_phone"
+   transform="translate(0,-10.793543)"><rect
+     class="hit"
+     x="20"
+     y="360"
+     width="35"
+     height="73"
+     rx="6"
+     id="rect1" /></g><g
    id="control_unit_premium_1"
    class="component"
-   transform="matrix(0.4909925,0,0,1.0041719,-40.34905,529.6042)"><rect
+   transform="matrix(0.4909925,0,0,1.0041719,-46.818479,511.10098)"><rect
    class="hit"
    x="371.25989"
    y="-0.13116418"

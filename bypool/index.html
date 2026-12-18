@@ -16,10 +16,7 @@
         <nav class="menu-panel" id="site-menu" aria-label="Main navigation"><div class="container" data-menu-panel></div></nav>
     </header>
     <main class="default-page container">
-        <p class="section-label" data-i18n="sectionLabel">BUILD YOUR POOL</p>
-        <p class="bypool-subtitle"><span data-i18n="stepOne">1. Select control type</span>
-                <span data-i18n="stepTwo">2. Click on blinking elements</span>
-                <span data-i18n="stepThree">3. Review your selection and checkout</span></p>
+        <p class="section-label" data-i18n="sectionLabel">BUILD YOUR POOL...</p>
         <section class="bypool-section" aria-label="Industrial Pool System" data-i18n-aria-label="industrialAria">
             <div class="bypool-svg-full">
             <object data="../assets/bypool/bypool_industrial.svg?v=configurator-popup-2" type="image/svg+xml" class="bypool-svg"></object>
@@ -28,7 +25,7 @@
 
         <section class="bypool-section" aria-label="Premium Pool System" data-i18n-aria-label="premiumAria">
             <div class="bypool-svg-full">
-                <object data="../assets/bypool/bypool_premium.svg?v=configurator-popup-2" type="image/svg+xml" class="bypool-svg"></object>
+                <object data="../assets/bypool/bypool_premium.svg?v=wall-mount-size-1" type="image/svg+xml" class="bypool-svg"></object>
             </div>
         </section>
 
@@ -47,7 +44,7 @@
     <script src="../js/products.js?v=configurator-popup-2"></script>
     <script src="../js/common.js?v=configurator-popup-2"></script>
     <script src="../js/cart.js"></script>
-    <script src="../js/bypool-page.js?v=20260907"></script>
+    <script src="../js/byapplication-page.js?v=shared-applications-6"></script>
     <script>
         document.querySelectorAll('.add-button-full').forEach((addButton) => {
             addButton.addEventListener('click', function() {
@@ -77,7 +74,7 @@
             cartCount.textContent = totalItems;
             
             // Show feedback
-            alert(`${window.BYPOOL_PAGE_TEXT.addedToCart} ${window.BYPOOL_PAGE_TEXT.price}: EUR ${cartItem.price.toLocaleString('it-IT')}`);
+            alert(`${window.BYAPPLICATION_PAGE_TEXT.addedToCart} ${window.BYAPPLICATION_PAGE_TEXT.price}: EUR ${cartItem.price.toLocaleString('it-IT')}`);
         });
         });
     </script>
