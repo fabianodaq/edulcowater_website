@@ -62,9 +62,9 @@
    y="0"
    width="1200"
    height="900"
-   preserveAspectRatio="none"
+   preserveAspectRatio="xMidYMid meet"
    pointer-events="none"
-   xlink:href="bypool_modular_background.webp" /><!-- BACKGROUND / TITLE --><!-- CENTRALINA --><!-- LINEE SEGNALE -->
+   xlink:href="bypool_modular_background.webp" /><g transform="translate(0,50) scale(1.0592964824,0.8888888889)"><!-- BACKGROUND / TITLE --><!-- CENTRALINA --><!-- LINEE SEGNALE -->
   <!-- DOSAGGIO pH --><!-- DOSAGGIO REDOX --><!-- TUBAZIONE PRINCIPALE --><g
    id="modular_plug_1"
    class="component"
@@ -403,7 +403,7 @@
      height="232.13116"
      rx="11.535432"
      id="rect2"
-     inkscape:label="control_unit_highlight" /></g><!-- PANNELLO INFO INTERNO -->
+     inkscape:label="control_unit_highlight" /></g></g><!-- PANNELLO INFO INTERNO -->
          <script
    id="script51"><![CDATA[
   (function(){

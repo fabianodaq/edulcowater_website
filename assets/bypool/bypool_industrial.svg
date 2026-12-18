@@ -62,9 +62,10 @@
    y="0"
    width="1200"
    height="900"
-   preserveAspectRatio="none"
+   preserveAspectRatio="xMidYMid meet"
    pointer-events="none"
    xlink:href="bypool_industrial_background.webp" />
+  <g transform="translate(0,50) scale(1,0.8888888889)">
   <!-- BACKGROUND / TITLE --><!-- CENTRALINA --><!-- LINEE SEGNALE --><!-- DOSAGGIO pH --><!-- DOSAGGIO REDOX --><!-- TUBAZIONE PRINCIPALE --><!-- VASCA --><!-- SONDE --><g
    id="probe_temp_analog_tb_1"
    class="component"
@@ -399,7 +400,7 @@
   
   
   
-</g><!-- PANNELLO INFO INTERNO -->
+</g></g><!-- PANNELLO INFO INTERNO -->
 
 <script
    id="script51"><![CDATA[
