@@ -912,6 +912,13 @@ const configuratorComponents = {
         'Both versions are designed for immersion applications and are supplied with a terminal block for easy connection.',
         options: ['NTC TB', 'NTC HT TB']
     },
+    probe_temp_digital_jack: {
+        title: 'Digital temperature probe DS18 with Jack connector',
+        title_en: 'Digital temperature probe DS18 with Jack connector', title_it: 'Sonda digitale di temperatura DS18 con connettore Jack', title_esp: 'Sonda digital de temperatura DS18 con conector Jack', title_de: 'Digitale DS18-Temperatursonde mit Jack-Anschluss', title_fr: 'Sonde de température numérique DS18 avec connecteur Jack', title_pt: 'Sonda digital de temperatura DS18 com conector Jack', title_zh: '带 Jack 接头的 DS18 数字温度探头',
+        description_en: 'Waterproof digital DS18 temperature probe with DC Jack connector.', description_it: 'Sonda digitale di temperatura DS18 impermeabile con connettore DC Jack.', description_esp: 'Sonda digital de temperatura DS18 impermeable con conector DC Jack.', description_de: 'Wasserdichte digitale DS18-Temperatursonde mit DC-Jack-Anschluss.', description_fr: 'Sonde numérique de température DS18 étanche avec connecteur DC Jack.', description_pt: 'Sonda digital de temperatura DS18 à prova de água com conector DC Jack.', description_zh: '带 DC Jack 接头的防水 DS18 数字温度探头。',
+        description: 'Waterproof digital DS18 temperature probe with DC Jack connector.',
+        options: ['Temp DS18 DCJack']
+    },
     probe_temp_digital_tb: {
         title: 'Digital temperature probe DS18 with terminal block',
         title_en: 'Digital temperature probe DS18 with terminal block', title_it: 'Sonda digitale di temperatura DS18 con morsettiera', title_esp: 'Sonda digital de temperatura DS18 con terminales', title_de: 'Digitale DS18-Temperatursonde mit Klemmenanschluss', title_fr: 'Sonde de température numérique DS18 avec bornier', title_zh: '带端子排的 DS18 数字温度探头',
