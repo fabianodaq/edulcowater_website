@@ -32,7 +32,7 @@
    inkscape:window-x="-8"
    inkscape:window-y="-8"
    inkscape:window-maximized="1"
-   inkscape:current-layer="g1" /><title
+   inkscape:current-layer="connectivity" /><title
    id="title">Impianto piscina configurabile</title><desc
    id="desc">Schema SVG modulare con centralina pH/ORP/temperatura, dosaggio, vasca, sonde, pompa, filtro e riscaldatore.</desc>  
      <style
@@ -46,12 +46,13 @@
     .small{font:13px Arial,sans-serif;fill:#6c7b88}
     .tiny{font:11px Arial,sans-serif;fill:#6c7b88}
     .component{cursor:pointer}
-   @keyframes component-hover-pulse{0%,100%{opacity:.25;stroke-width:2}50%{opacity:1;stroke-width:4}}
-    .component .hit,.component.is-available .hit{stroke:#697780 !important;animation:component-hover-pulse 1.8s ease-in-out infinite}
-    .component:hover .hit,.component:focus .hit,.component.is-focused .hit{animation:none;opacity:1;stroke-width:4 !important}
+   @keyframes component-hover-pulse{0%,100%{opacity:.65}50%{opacity:1}}
+    .component .hit,.component.is-available .hit{stroke:#fff !important;stroke-width:6 !important;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px #172532);animation:component-hover-pulse 1.8s ease-in-out infinite}
+    .component rect.hit{rx:6px;ry:6px}
+    .component:hover .hit,.component:focus .hit,.component.is-focused .hit{animation:none;opacity:1}
     .component.is-selected .hit{stroke:#157bb8 !important;animation:none;opacity:1;stroke-width:8 !important}
     .hit{fill:transparent;stroke:transparent;stroke-width:8}
-   @media (prefers-reduced-motion:reduce){.component .hit{animation:none;opacity:.55;stroke-width:2 !important}}
+   @media (prefers-reduced-motion:reduce){.component .hit{animation:none;opacity:1}}
     .pipe{fill:none;stroke:#59798f;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
     .signal{fill:none;stroke:#9aa7b2;stroke-width:2;stroke-dasharray:6 5}
     .device{fill:white;stroke:#526778;stroke-width:2}
@@ -327,7 +328,7 @@
 </g><!-- telefono vicino --><!-- telefono remoto --><g
    id="connectivity_access_point_1"
    class="component"
-   transform="matrix(0.5695525,0,0,0.78952065,1988.8718,516.99297)"
+   transform="matrix(0.48944861,0,0,0.7927248,2076.6059,516.46551)"
    inkscape:label="conn_ap"><rect
    class="hit"
    x="1095.0066"
@@ -360,18 +361,18 @@
 
 
 
-</g><!-- linee logiche di connettività; volutamente separate dall'impianto idraulico --></g><g
+</g><!-- linee logiche di connettività; volutamente separate dall'impianto idraulico --><g
    id="connectivity_station_3"
    class="component"
    inkscape:label="conn_station_phone"
-   transform="translate(0,-10.793543)"><rect
+   transform="matrix(0.99999997,0,0,0.92788531,2386.1447,270.30269)"><rect
      class="hit"
      x="20"
      y="360"
      width="35"
      height="73"
      rx="6"
-     id="rect1" /></g><g
+     id="rect1" /></g></g><g
    id="control_unit_premium_1"
    class="component"
    transform="matrix(0.4909925,0,0,1.0041719,-46.818479,511.10098)"><rect

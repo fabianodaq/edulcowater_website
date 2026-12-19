@@ -14,7 +14,8 @@
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns:xlink="http://www.w3.org/1999/xlink"
    xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg"><sodipodi:namedview
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+   id="defs1" /><sodipodi:namedview
    id="namedview51"
    pagecolor="#ffffff"
    bordercolor="#000000"
@@ -23,15 +24,15 @@
    inkscape:pageopacity="0.0"
    inkscape:pagecheckerboard="0"
    inkscape:deskcolor="#d1d1d1"
-   inkscape:zoom="0.70710678"
-   inkscape:cx="528.91588"
-   inkscape:cy="740.34081"
+   inkscape:zoom="1"
+   inkscape:cx="310.5"
+   inkscape:cy="527.5"
    inkscape:window-width="1920"
    inkscape:window-height="1129"
    inkscape:window-x="-8"
    inkscape:window-y="-8"
    inkscape:window-maximized="1"
-   inkscape:current-layer="svg51" /><title
+   inkscape:current-layer="g1" /><title
    id="title">Impianto piscina configurabile</title><desc
    id="desc">Schema SVG modulare con centralina pH/ORP/temperatura, dosaggio, vasca, sonde, pompa, filtro e riscaldatore.</desc>
   <style
@@ -45,12 +46,13 @@
     .small{font:13px Arial,sans-serif;fill:#6c7b88}
     .tiny{font:11px Arial,sans-serif;fill:#6c7b88}
     .component{cursor:pointer}
-   @keyframes component-hover-pulse{0%,100%{opacity:.25;stroke-width:2}50%{opacity:1;stroke-width:4}}
-    .component .hit,.component.is-available .hit{stroke:#697780 !important;animation:component-hover-pulse 1.8s ease-in-out infinite}
-    .component:hover .hit,.component:focus .hit,.component.is-focused .hit{animation:none;opacity:1;stroke-width:4 !important}
+   @keyframes component-hover-pulse{0%,100%{opacity:.65}50%{opacity:1}}
+    .component .hit,.component.is-available .hit{stroke:#fff !important;stroke-width:6 !important;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px #172532);animation:component-hover-pulse 1.8s ease-in-out infinite}
+    .component rect.hit{rx:6px;ry:6px}
+    .component:hover .hit,.component:focus .hit,.component.is-focused .hit{animation:none;opacity:1}
     .component.is-selected .hit{stroke:#157bb8 !important;animation:none;opacity:1;stroke-width:8 !important}
     .hit{fill:transparent;stroke:transparent;stroke-width:8}
-   @media (prefers-reduced-motion:reduce){.component .hit{animation:none;opacity:.55;stroke-width:2 !important}}
+   @media (prefers-reduced-motion:reduce){.component .hit{animation:none;opacity:1}}
     .pipe{fill:none;stroke:#59798f;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
     .signal{fill:none;stroke:#9aa7b2;stroke-width:2;stroke-dasharray:6 5}
     .device{fill:white;stroke:#526778;stroke-width:2}
@@ -64,11 +66,13 @@
    height="900"
    preserveAspectRatio="xMidYMid meet"
    pointer-events="none"
-   xlink:href="bypool_modular_background.webp" /><g transform="translate(0,50) scale(1.0592964824,0.8888888889)"><!-- BACKGROUND / TITLE --><!-- CENTRALINA --><!-- LINEE SEGNALE -->
+   xlink:href="bypool_modular_background.webp" /><g
+   transform="translate(0,50) scale(1.0592964824,0.8888888889)"
+   id="g1"><!-- BACKGROUND / TITLE --><!-- CENTRALINA --><!-- LINEE SEGNALE -->
   <!-- DOSAGGIO pH --><!-- DOSAGGIO REDOX --><!-- TUBAZIONE PRINCIPALE --><g
    id="modular_plug_1"
    class="component"
-   transform="matrix(0.6390665,0,0,0.65952437,871.76976,524.66932)"
+   transform="matrix(0.6390665,0,0,0.65952437,863.27356,503.29432)"
    inkscape:label="plugusb"><rect
      class="hit"
      x="209.70432"
@@ -106,7 +110,7 @@
      style="stroke-width:2.88318" /></g><!-- VASCA --><!-- SONDE --><g
    id="probe_temp_analog_tb_1"
    class="component"
-   transform="rotate(-90,1078.2988,365.91532)"
+   transform="rotate(-90,1070.4043,363.68489)"
    inkscape:label="probetemp1"><rect
      class="hit"
      x="894.1272"
@@ -151,7 +155,7 @@
        y="-806.88354">🌡️Temp</tspan></text></g><g
    id="probe_temp_digital_tb_1"
    class="component"
-   transform="rotate(-90,1005.6705,485.59329)"
+   transform="rotate(-90,991.18138,485.26445)"
    inkscape:label="probetemp2"><rect
      class="hit"
      x="891.8504"
@@ -196,7 +200,7 @@
        y="-805.98907">🌡️Temp</tspan></text></g><g
    id="probe_ph_orp_1"
    class="component"
-   transform="rotate(-90,1160.5189,824.16917)"
+   transform="rotate(-90,1146.7989,819.88929)"
    inkscape:label="probephorp"><rect
      class="hit"
      x="1266.4546"
@@ -245,7 +249,7 @@
            style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:10.6667px;font-family:Arial, sans-serif;-inkscape-font-specification:'Arial, sans-serif, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1.11803">💧pH/⚗️Orp</tspan></text></g></g></g><g
    id="probe_ph_orp_2"
    class="component"
-   transform="rotate(-90,1120.2015,786.79159)"
+   transform="matrix(0,-1.001372,0.97728201,0,327.31586,1894.1198)"
    inkscape:label="probephorp"><rect
      class="hit"
      x="1249.7655"
@@ -294,7 +298,7 @@
            id="tspan19-0-1"
            style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:10.6667px;font-family:Arial, sans-serif;-inkscape-font-specification:'Arial, sans-serif, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1.11803">💧pH/⚗️Orp</tspan></text></g></g></g><!-- POMPA --><!-- FILTRO --><!-- RISCALDATORE OPTIONAL --><!-- PUNTI DI INIEZIONE --><!-- CONNETTIVITÀ OPTIONAL: gruppo indipendente, facilmente spostabile/nascondibile in Inkscape --><g
    id="connectivity"
-   transform="matrix(1,0,0,1.0777194,-1645.0968,-527.48412)">
+   transform="matrix(1,0,0,1.0777194,-1641.3207,-534.23412)">
     
     <!-- collegamento diretto locale --><g
    id="connectivity_station_1"
@@ -315,7 +319,7 @@
 </g><!-- router / internet --><g
    id="connectivity_station_2"
    class="component"
-   transform="matrix(0.72350632,0,0,0.98225434,1097.7023,686.79231)"
+   transform="matrix(0.72350632,0,0,0.98225434,1090.1501,686.79231)"
    inkscape:label="conn_router"><rect
    class="hit"
    x="893.04395"
@@ -350,7 +354,7 @@
 </g><!-- telefono vicino --><!-- telefono remoto --><g
    id="connectivity_access_point_1"
    class="component"
-   transform="matrix(0.56739023,0,0,0.88229088,1251.785,721.53873)"
+   transform="matrix(0.37424543,0,0,0.89099001,1465.2255,715.93121)"
    inkscape:label="conn_ap"><rect
    class="hit"
    x="1095.0066"
@@ -383,19 +387,21 @@
 
 
 
-</g><!-- linee logiche di connettività; volutamente separate dall'impianto idraulico --></g><g
+</g><!-- linee logiche di connettività; volutamente separate dall'impianto idraulico --><g
    id="connectivity_station_3"
    class="component"
-   inkscape:label="conn_station_phone"><rect
-   class="hit"
-   x="20"
-   y="360"
-   width="35"
-   height="73"
-   rx="6" /></g><g
+   inkscape:label="conn_station_phone"
+   transform="matrix(1,0,0,0.92788531,1645.0968,489.44477)"><rect
+     class="hit"
+     x="20"
+     y="360"
+     width="35"
+     height="73"
+     rx="6"
+     id="rect1" /></g></g><g
    id="control_unit_modular_1"
    class="component"
-   transform="matrix(0.62905061,0,0,0.62897037,-90.482908,594.31619)"><rect
+   transform="matrix(0.62905061,0,0,0.62897037,-86.477759,579.69119)"><rect
      class="hit"
      x="371.25989"
      y="-0.13116418"

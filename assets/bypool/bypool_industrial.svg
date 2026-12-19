@@ -14,7 +14,8 @@
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns:xlink="http://www.w3.org/1999/xlink"
    xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg"><sodipodi:namedview
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+   id="defs1" /><sodipodi:namedview
    id="namedview51"
    pagecolor="#ffffff"
    bordercolor="#000000"
@@ -23,15 +24,15 @@
    inkscape:pageopacity="0.0"
    inkscape:pagecheckerboard="0"
    inkscape:deskcolor="#d1d1d1"
-   inkscape:zoom="2.8284271"
-   inkscape:cx="624.55206"
-   inkscape:cy="657.43253"
+   inkscape:zoom="0.99999999"
+   inkscape:cx="104.5"
+   inkscape:cy="607.5"
    inkscape:window-width="1920"
    inkscape:window-height="1129"
    inkscape:window-x="-8"
    inkscape:window-y="-8"
    inkscape:window-maximized="1"
-   inkscape:current-layer="svg51" /><title
+   inkscape:current-layer="g1" /><title
    id="title">Impianto piscina configurabile</title><desc
    id="desc">Schema SVG modulare con centralina pH/ORP/temperatura, dosaggio, vasca, sonde, pompa, filtro e riscaldatore.</desc>
   <style
@@ -45,12 +46,13 @@
     .small{font:13px Arial,sans-serif;fill:#6c7b88}
     .tiny{font:11px Arial,sans-serif;fill:#6c7b88}
     .component{cursor:pointer}
-   @keyframes component-hover-pulse{0%,100%{opacity:.25;stroke-width:2}50%{opacity:1;stroke-width:4}}
-    .component .hit,.component.is-available .hit{stroke:#697780 !important;animation:component-hover-pulse 1.8s ease-in-out infinite}
-    .component:hover .hit,.component:focus .hit,.component.is-focused .hit{animation:none;opacity:1;stroke-width:4 !important}
+   @keyframes component-hover-pulse{0%,100%{opacity:.65}50%{opacity:1}}
+    .component .hit,.component.is-available .hit{stroke:#fff !important;stroke-width:6 !important;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px #172532);animation:component-hover-pulse 1.8s ease-in-out infinite}
+    .component rect.hit{rx:6px;ry:6px}
+    .component:hover .hit,.component:focus .hit,.component.is-focused .hit{animation:none;opacity:1}
     .component.is-selected .hit{stroke:#157bb8 !important;animation:none;opacity:1;stroke-width:8 !important}
     .hit{fill:transparent;stroke:transparent;stroke-width:8}
-   @media (prefers-reduced-motion:reduce){.component .hit{animation:none;opacity:.55;stroke-width:2 !important}}
+   @media (prefers-reduced-motion:reduce){.component .hit{animation:none;opacity:1}}
     .pipe{fill:none;stroke:#59798f;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
     .signal{fill:none;stroke:#9aa7b2;stroke-width:2;stroke-dasharray:6 5}
     .device{fill:white;stroke:#526778;stroke-width:2}
@@ -65,11 +67,13 @@
    preserveAspectRatio="xMidYMid meet"
    pointer-events="none"
    xlink:href="bypool_industrial_background.webp" />
-  <g transform="translate(0,50) scale(1,0.8888888889)">
+  <g
+   transform="translate(0,50) scale(1,0.8888888889)"
+   id="g1">
   <!-- BACKGROUND / TITLE --><!-- CENTRALINA --><!-- LINEE SEGNALE --><!-- DOSAGGIO pH --><!-- DOSAGGIO REDOX --><!-- TUBAZIONE PRINCIPALE --><!-- VASCA --><!-- SONDE --><g
    id="probe_temp_analog_tb_1"
    class="component"
-   transform="translate(194.1523,208.75326)"
+   transform="translate(188.49544,196.02534)"
    inkscape:label="probetemp1"><rect
    class="hit"
    x="-349.61206"
@@ -119,7 +123,7 @@
 </g><g
    id="probe_temp_digital_tb_1"
    class="component"
-   transform="translate(-4.3426541,195.68525)"
+   transform="translate(-18.48479,176.59337)"
    inkscape:label="probetemp2"><rect
    class="hit"
    x="352.02502"
@@ -169,7 +173,7 @@
 </g><g
    id="probe_ph_orp_1"
    class="component"
-   transform="matrix(1.1280635,0,0,0.90836669,-870.82078,533.59699)"
+   transform="matrix(1.1280635,0,0,0.90836669,-899.43349,511.13011)"
    inkscape:label="probephorp"><rect
    class="hit"
    x="154.25435"
@@ -225,7 +229,7 @@
 </g><g
    id="probe_ph_orp_2"
    class="component"
-   transform="matrix(1.0041079,0,0,0.84506046,-715.81501,419.75774)"
+   transform="matrix(1.0041079,0,0,0.84506046,-745.5135,402.25685)"
    inkscape:label="probephorp"><rect
    class="hit"
    x="239.31747"
@@ -281,7 +285,7 @@
 
 </g><!-- POMPA --><!-- FILTRO --><!-- RISCALDATORE OPTIONAL --><!-- PUNTI DI INIEZIONE --><!-- CONNETTIVITÀ OPTIONAL: gruppo indipendente, facilmente spostabile/nascondibile in Inkscape --><g
    id="connectivity"
-   transform="matrix(1,0,0,1.0777194,-1645.0968,-527.48412)">
+   transform="matrix(1,0,0,1.0777194,-1640.8542,-535.43907)">
     
     <!-- collegamento diretto locale --><g
    id="connectivity_station_1"
@@ -299,7 +303,18 @@
 
 
 
-</g><!-- router / internet --><g
+</g><g
+   id="connectivity_station_3"
+   class="component"
+   inkscape:label="conn_station_phone"
+   transform="matrix(1,0,0,0.92788531,1641.2684,489.44477)"><rect
+     class="hit"
+     x="20"
+     y="359"
+     width="39"
+     height="73"
+     rx="6"
+     id="rect1" /></g><!-- router / internet --><g
    id="connectivity_station_2"
    class="component"
    transform="translate(1583.4138,489.77915)"
@@ -321,7 +336,7 @@
 </g><g
    id="connectivity_sps_1"
    class="component"
-   transform="translate(1415.8911,391.18723)"
+   transform="matrix(0.89100682,0,0,1.0034452,1441.4589,389.92093)"
    inkscape:label="conn_sps"><rect
    class="hit"
    x="235.81804"
@@ -337,7 +352,7 @@
 </g><!-- telefono vicino --><!-- telefono remoto --><g
    id="connectivity_access_point_1"
    class="component"
-   transform="translate(893.48621,580.09706)"
+   transform="matrix(0.86461534,0,0,0.89867793,1027.5095,601.98144)"
    inkscape:label="conn_ap"><rect
    class="hit"
    x="979.29053"
@@ -354,7 +369,7 @@
 </g><g
    id="connectivity_remote_1"
    class="component"
-   transform="translate(1448.2563,338.71871)"
+   transform="matrix(0.89259586,0,0,0.91427631,1486.0399,369.96287)"
    inkscape:label="conn_remote"><rect
    class="hit"
    x="244.86134"
@@ -372,19 +387,9 @@
 
 
 </g><!-- linee logiche di connettività; volutamente separate dall'impianto idraulico --></g><g
-   id="connectivity_station_3"
-   class="component"
-   inkscape:label="conn_station_phone"><rect
-     class="hit"
-     x="20"
-     y="359"
-     width="39"
-     height="73"
-     rx="6"
-     id="rect1" /></g><g
    id="control_unit_industrial_1"
    class="component"
-   transform="matrix(0.75740078,0,0,0.86440048,-167.36768,528.03573)"><rect
+   transform="matrix(0.75740078,0,0,0.86440048,-172.50981,529.4337)"><rect
    class="hit"
    x="425"
    y="62.094231"

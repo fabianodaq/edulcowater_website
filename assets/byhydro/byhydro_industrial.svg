@@ -40,12 +40,13 @@
     .small{font:13px Arial,sans-serif;fill:#6c7b88}
     .tiny{font:11px Arial,sans-serif;fill:#6c7b88}
     .component{cursor:pointer}
-    @keyframes component-hover-pulse{0%,100%{opacity:.25;stroke-width:2}50%{opacity:1;stroke-width:4}}
-     .component .hit,.component.is-available .hit{stroke:#697780 !important;animation:component-hover-pulse 1.8s ease-in-out infinite}
-     .component:hover .hit,.component:focus .hit,.component.is-focused .hit{animation:none;opacity:1;stroke-width:4 !important}
+    @keyframes component-hover-pulse{0%,100%{opacity:.65}50%{opacity:1}}
+    .component .hit,.component.is-available .hit{stroke:#fff !important;stroke-width:6 !important;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px #172532);animation:component-hover-pulse 1.8s ease-in-out infinite}
+    .component rect.hit{rx:6px;ry:6px}
+    .component:hover .hit,.component:focus .hit,.component.is-focused .hit{animation:none;opacity:1}
     .component.is-selected .hit{stroke:#157bb8 !important;animation:none;opacity:1;stroke-width:8 !important}
     .hit{fill:transparent;stroke:transparent;stroke-width:8}
-    @media (prefers-reduced-motion:reduce){.component .hit{animation:none;opacity:.55;stroke-width:2 !important}}
+   @media (prefers-reduced-motion:reduce){.component .hit{animation:none;opacity:1}}
     .pipe{fill:none;stroke:#59798f;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
     .signal{fill:none;stroke:#9aa7b2;stroke-width:2;stroke-dasharray:6 5}
     .device{fill:white;stroke:#526778;stroke-width:2}
