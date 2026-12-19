@@ -24,9 +24,9 @@
    inkscape:pageopacity="0.0"
    inkscape:pagecheckerboard="0"
    inkscape:deskcolor="#d1d1d1"
-   inkscape:zoom="1"
-   inkscape:cx="310.5"
-   inkscape:cy="527.5"
+   inkscape:zoom="0.70710678"
+   inkscape:cx="572.04939"
+   inkscape:cy="580.53467"
    inkscape:window-width="1920"
    inkscape:window-height="1129"
    inkscape:window-x="-8"
@@ -84,7 +84,7 @@
      inkscape:label="pumphighlight" /></g><g
    id="modular_pump_2"
    class="component"
-   transform="matrix(0.46984271,0,0,0.44924845,447.72142,586.38571)"
+   transform="matrix(0.69111728,0,0,0.63147968,387.86095,503.11839)"
    inkscape:label="dosingpumpusb"><rect
      class="hit"
      x="204.89293"
@@ -93,11 +93,10 @@
      height="120.40829"
      rx="2.8885264"
      id="rect2-2-4-9"
-     inkscape:label="pumphighlight"
-     style="stroke-width:2.88318" /></g><g
+     inkscape:label="pumphighlight" /></g><g
    id="modular_pump_1"
    class="component"
-   transform="matrix(0.62179676,0,0,0.44754615,592.94548,583.79839)"
+   transform="matrix(0.69825029,0,0,0.61776018,569.41088,506.08319)"
    inkscape:label="dosingpumpusb"><rect
      class="hit"
      x="204.89293"
@@ -106,8 +105,7 @@
      height="120.40829"
      rx="2.8885264"
      id="rect2-2-4-9-1"
-     inkscape:label="pumphighlight"
-     style="stroke-width:2.88318" /></g><!-- VASCA --><!-- SONDE --><g
+     inkscape:label="pumphighlight" /></g><!-- VASCA --><!-- SONDE --><g
    id="probe_temp_analog_tb_1"
    class="component"
    transform="rotate(-90,1070.4043,363.68489)"
@@ -403,11 +401,11 @@
    class="component"
    transform="matrix(0.62905061,0,0,0.62897037,-86.477759,579.69119)"><rect
      class="hit"
-     x="371.25989"
-     y="-0.13116418"
-     width="403.74011"
-     height="232.13116"
-     rx="11.535432"
+     x="350.05069"
+     y="-0.11704785"
+     width="424.93527"
+     height="232.10294"
+     rx="12.141007"
      id="rect2"
      inkscape:label="control_unit_highlight" /></g></g><!-- PANNELLO INFO INTERNO -->
          <script
