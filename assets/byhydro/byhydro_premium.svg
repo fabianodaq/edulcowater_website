@@ -335,7 +335,7 @@
 
 
 </g><g
-   id="connectivity_station_1-8"
+   id="connectivity_station_3"
    class="component"
    transform="translate(1053.8744,721.54657)"
    inkscape:label="conn_sta"><rect
@@ -351,7 +351,7 @@
 
 
 </g><!-- router / internet --><g
-   id="connectivity_station_2"
+   id="connectivity_router"
    class="component"
    transform="translate(920.14761,729.91687)"
    inkscape:label="conn_router"><rect

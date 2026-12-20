@@ -315,7 +315,7 @@
      height="73"
      rx="6"
      id="rect1" /></g><!-- router / internet --><g
-   id="connectivity_station_2"
+   id="connectivity_router"
    class="component"
    transform="translate(1583.4138,489.77915)"
    inkscape:label="conn_router"><rect

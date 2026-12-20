@@ -326,7 +326,7 @@
      transform="matrix(1,0,0,1.0777194,-1645.0968,-527.48412)">
     
     <!-- collegamento diretto locale --><g
-   id="connectivity_access_point_1"
+   id="connectivity_station_2"
    class="component"
    transform="translate(1069.086,747.48706)"
    inkscape:label="conn_sta"><rect
@@ -342,7 +342,7 @@
 
 
 </g><g
-   id="connectivity_access_point_1-9"
+   id="connectivity_station_3"
    class="component"
    transform="translate(787.92395,871.32047)"
    inkscape:label="conn_sta"><rect
@@ -358,7 +358,7 @@
 
 
 </g><!-- router / internet --><g
-   id="connectivity_station_1"
+   id="connectivity_router"
    class="component"
    transform="translate(903.57659,725.79366)"
    inkscape:label="conn_router"><rect

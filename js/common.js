@@ -186,14 +186,12 @@ const initConfiguratorInfoPopup = () => {
         const product = window.productCatalog?.[productName];
         if (!product) return '';
         const imageSource = product.cardImage ? `../assets/products/${product.cardImage}` : '';
-        const productDescription = getLocalizedConfiguratorText(product, 'description', 'Product details coming soon.');
         const price = product.price === undefined
             ? 'Price unavailable'
             : `€ ${Number(product.price).toFixed(2).replace('.', ',')}`;
         return `
             <article class="configurator-option" data-configurator-option="${productName}">
                 <h3>${getLocalizedConfiguratorText(product, 'title', productName)}</h3>
-                <p>${productDescription}</p>
                 <img src="${imageSource}" alt="${productName}" class="is-zoomable" ${imageSource ? '' : 'hidden'}>
                 <dl class="configurator-popup-details">
                     <div><dt>${getConfiguratorLabel('price')}</dt><dd>${price}</dd></div>
@@ -284,7 +282,28 @@ const initConfiguratorInfoPopup = () => {
         activeSelection = diagram ? { diagram, id: details.id } : activeSelection;
         activeConfiguration = configuration;
         titleOutput.textContent = getLocalizedConfiguratorText(configuration, 'title', normalizedDetails.title || 'Component information');
-        descriptionOutput.textContent = getLocalizedConfiguratorText(configuration, 'description', normalizedDetails.description || '');
+        const description = getLocalizedConfiguratorText(configuration, 'description', normalizedDetails.description || '');
+        const terms = configuration.descriptionHighlights || [getLocalizedConfiguratorText(configuration, 'descriptionHighlight', '')];
+        const matches = terms.filter(Boolean)
+            .map((term) => ({ term, index: description.indexOf(term) }))
+            .filter((match) => match.index !== -1)
+            .sort((a, b) => a.index - b.index);
+        if (matches.length) {
+            const nodes = [];
+            let position = 0;
+            matches.forEach(({ term, index }) => {
+                if (index < position) return;
+                nodes.push(description.slice(position, index));
+                const emphasis = document.createElement('strong');
+                emphasis.textContent = term;
+                nodes.push(emphasis);
+                position = index + term.length;
+            });
+            nodes.push(description.slice(position));
+            descriptionOutput.replaceChildren(...nodes);
+        } else {
+            descriptionOutput.textContent = description;
+        }
         popup.querySelectorAll('[data-configurator-option]').forEach((option) => {
             option.hidden = !configuration.options.includes(option.dataset.configuratorOption);
         });

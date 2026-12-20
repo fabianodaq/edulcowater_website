@@ -169,7 +169,7 @@
 
 
 </g><g
-   id="connectivity_station_1-9"
+   id="connectivity_station_3"
    class="component"
    transform="matrix(0.5944575,0,0,1.194468,2308.6066,789.60151)"
    inkscape:label="conn_sta"><rect
@@ -185,7 +185,7 @@
 
 
 </g><g
-   id="connectivity_station_1-9-4"
+   id="connectivity_station_4"
    class="component"
    transform="matrix(0.88812761,0,0,1.1257773,2200.9566,808.34568)"
    inkscape:label="conn_sta"><rect
@@ -201,7 +201,7 @@
 
 
 </g><g
-   id="connectivity_station_1-9-4-1"
+   id="connectivity_station_5"
    class="component"
    transform="matrix(0.60243497,0,0,1.2343563,2002.1107,773.92656)"
    inkscape:label="conn_sta"><rect
@@ -217,7 +217,7 @@
 
 
 </g><g
-   id="connectivity_station_1-9-4-1-7"
+   id="connectivity_station_6"
    class="component"
    transform="matrix(0.56160951,0,0,1.2613122,1761.7159,768.58727)"
    inkscape:label="conn_sta"><rect
@@ -233,7 +233,7 @@
 
 
 </g><!-- router / internet --><g
-   id="connectivity_station_2"
+   id="connectivity_router"
    class="component"
    transform="matrix(0.92235177,0,0,1.2115732,1708.2282,367.63013)"
    inkscape:label="conn_router"><rect

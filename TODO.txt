@@ -1,2 +1,3 @@
 To-do
 1. agento online
+2. Realizzare un video esplicativo per ogni applicazione Wi-Fi e aggiungere i relativi link YouTube sul sito.
