@@ -87,6 +87,25 @@ const generateMenuPanel = (activePage, basePath) => {
     return menuHtml;
 };
 
+const setNavigationMenuOpen = (isOpen) => {
+    const menuPanel = document.querySelector('.menu-panel');
+    const menuToggle = document.querySelector('.menu-toggle');
+    if (!menuPanel || !menuToggle) return;
+
+    menuPanel.classList.toggle('menu-open', isOpen);
+    menuToggle.classList.toggle('is-open', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+};
+
+const closeLanguageMenus = () => {
+    document.querySelectorAll('.language-button').forEach((button) => {
+        const menu = document.getElementById(button.getAttribute('aria-controls'));
+        if (menu) menu.classList.remove('open');
+        button.setAttribute('aria-expanded', 'false');
+    });
+};
+
 // Loads the shared navigation menu into the current page
 const renderSharedMenuFromConstant = () => {
     const menuContainer = document.querySelector('[data-menu-panel]');
@@ -106,18 +125,14 @@ const renderSharedMenuFromConstant = () => {
         mainNav.insertBefore(menuToggle, mainNav.querySelector('.brand'));
 
         menuToggle.addEventListener('click', () => {
-            const isOpen = menuPanel.classList.toggle('menu-open');
-            menuToggle.classList.toggle('is-open', isOpen);
-            menuToggle.setAttribute('aria-expanded', String(isOpen));
-            menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+            const isOpen = !menuPanel.classList.contains('menu-open');
+            if (isOpen) closeLanguageMenus();
+            setNavigationMenuOpen(isOpen);
         });
 
         menuContainer.addEventListener('click', (event) => {
             if (!event.target.closest('a')) return;
-            menuPanel.classList.remove('menu-open');
-            menuToggle.classList.remove('is-open');
-            menuToggle.setAttribute('aria-expanded', 'false');
-            menuToggle.setAttribute('aria-label', 'Open navigation menu');
+            setNavigationMenuOpen(false);
         });
     }
 
@@ -321,8 +336,44 @@ document.querySelectorAll('.language-button').forEach((languageButton) => {
     languageButton.addEventListener('click', () => {
         const languageMenu = document.getElementById(languageButton.getAttribute('aria-controls'));
         const isOpen = languageMenu.classList.toggle('open');
+        if (isOpen) setNavigationMenuOpen(false);
         languageButton.setAttribute('aria-expanded', String(isOpen));
     });
+});
+
+document.addEventListener('click', (event) => {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const menuContainer = document.querySelector('[data-menu-panel]');
+    if (!menuToggle?.contains(event.target) && !menuContainer?.contains(event.target)) {
+        setNavigationMenuOpen(false);
+    }
+    if (!event.target.closest('.language-switcher')) closeLanguageMenus();
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const openNavigation = document.querySelector('.menu-toggle[aria-expanded="true"]');
+    const openLanguage = document.querySelector('.language-button[aria-expanded="true"]');
+    if (openNavigation) {
+        setNavigationMenuOpen(false);
+        openNavigation.focus();
+    } else if (openLanguage) {
+        closeLanguageMenus();
+        openLanguage.focus();
+    }
+});
+
+document.querySelectorAll('object.bypool-svg').forEach((diagram) => {
+    const listenForOutsideClicks = () => {
+        const svgDocument = diagram.contentDocument;
+        if (!svgDocument) return;
+        svgDocument.addEventListener('click', () => {
+            setNavigationMenuOpen(false);
+            closeLanguageMenus();
+        });
+    };
+    diagram.addEventListener('load', listenForOutsideClicks);
+    if (diagram.contentDocument?.readyState === 'complete') listenForOutsideClicks();
 });
 
 document.querySelectorAll('.language-option').forEach((languageOption) => {

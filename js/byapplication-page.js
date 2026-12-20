@@ -6,6 +6,7 @@ const BYAPPLICATION_TRANSLATIONS = {
             bysolar: { sectionLabel: 'BUILD YOUR SOLAR...', industrialAria: 'Din Rail Solar System', premiumAria: 'Compact Solar System', modularAria: 'Expandable Solar System', smartAria: 'Smart Solar System' },
             bypool: { sectionLabel: 'BUILD YOUR POOL...', industrialAria: 'Industrial Pool System', premiumAria: 'Premium Pool System', modularAria: 'Modular Pool System', smartAria: 'Smart Pool System' }
         },
+        interactionHint: 'To get started, select a flashing box in the image to view its details and available options.',
         addedToCart: 'Added to cart!',
         price: 'Price'
     },
@@ -16,6 +17,7 @@ const BYAPPLICATION_TRANSLATIONS = {
             bysolar: { sectionLabel: 'COSTRUISCI IL TUO SOLARE...', industrialAria: 'Sistema solare con guida DIN', premiumAria: 'Sistema solare compatto', modularAria: 'Sistema solare espandibile', smartAria: 'Sistema solare Smart' },
             bypool: { sectionLabel: 'COSTRUISCI LA TUA PISCINA...', industrialAria: 'Sistema piscina industriale', premiumAria: 'Sistema piscina Premium', modularAria: 'Sistema piscina modulare', smartAria: 'Sistema piscina Smart' }
         },
+        interactionHint: 'Per iniziare, seleziona un riquadro lampeggiante nell’immagine per vedere i dettagli e le opzioni disponibili.',
         addedToCart: 'Aggiunto al carrello!',
         price: 'Prezzo'
     },
@@ -26,6 +28,7 @@ const BYAPPLICATION_TRANSLATIONS = {
             bysolar: { sectionLabel: 'CONSTRUYE TU SOLAR...', industrialAria: 'Sistema solar con carril DIN', premiumAria: 'Sistema solar compacto', modularAria: 'Sistema solar ampliable', smartAria: 'Sistema solar Smart' },
             bypool: { sectionLabel: 'CONSTRUYE TU PISCINA...', industrialAria: 'Sistema industrial para piscina', premiumAria: 'Sistema Premium para piscina', modularAria: 'Sistema modular para piscina', smartAria: 'Sistema Smart para piscina' }
         },
+        interactionHint: 'Para empezar, selecciona un recuadro intermitente en la imagen para ver los detalles y las opciones disponibles.',
         addedToCart: 'Añadido al carrito.',
         price: 'Precio'
     },
@@ -36,6 +39,7 @@ const BYAPPLICATION_TRANSLATIONS = {
             bysolar: { sectionLabel: 'STELLE DEIN SOLARSYSTEM ZUSAMMEN...', industrialAria: 'Solarsystem für DIN-Schiene', premiumAria: 'Kompaktes Solarsystem', modularAria: 'Erweiterbares Solarsystem', smartAria: 'Smart-Solarsystem' },
             bypool: { sectionLabel: 'STELLE DEIN POOLSYSTEM ZUSAMMEN...', industrialAria: 'Industrielles Poolsystem', premiumAria: 'Premium-Poolsystem', modularAria: 'Modulares Poolsystem', smartAria: 'Smart-Poolsystem' }
         },
+        interactionHint: 'Wählen Sie ein blinkendes Feld im Bild aus, um Details und verfügbare Optionen anzuzeigen.',
         addedToCart: 'Zum Warenkorb hinzugefügt.',
         price: 'Preis'
     },
@@ -46,6 +50,7 @@ const BYAPPLICATION_TRANSLATIONS = {
             bysolar: { sectionLabel: 'CONSTRUISEZ VOTRE SOLAIRE...', industrialAria: 'Système solaire sur rail DIN', premiumAria: 'Système solaire compact', modularAria: 'Système solaire extensible', smartAria: 'Système solaire Smart' },
             bypool: { sectionLabel: 'CONSTRUISEZ VOTRE PISCINE...', industrialAria: 'Système de piscine industriel', premiumAria: 'Système de piscine Premium', modularAria: 'Système de piscine modulaire', smartAria: 'Système de piscine Smart' }
         },
+        interactionHint: 'Pour commencer, sélectionnez un encadré clignotant dans l’image pour voir les détails et les options disponibles.',
         addedToCart: 'Ajouté au panier.',
         price: 'Prix'
     },
@@ -56,6 +61,7 @@ const BYAPPLICATION_TRANSLATIONS = {
             bysolar: { sectionLabel: 'CONSTRUA O SEU SOLAR...', industrialAria: 'Sistema solar com calha DIN', premiumAria: 'Sistema solar compacto', modularAria: 'Sistema solar expansível', smartAria: 'Sistema solar Smart' },
             bypool: { sectionLabel: 'CONSTRUA A SUA PISCINA...', industrialAria: 'Sistema industrial para piscina', premiumAria: 'Sistema Premium para piscina', modularAria: 'Sistema modular para piscina', smartAria: 'Sistema Smart para piscina' }
         },
+        interactionHint: 'Para começar, selecione um quadro intermitente na imagem para ver os detalhes e as opções disponíveis.',
         addedToCart: 'Adicionado ao carrinho!',
         price: 'Preço'
     },
@@ -66,6 +72,7 @@ const BYAPPLICATION_TRANSLATIONS = {
             bysolar: { sectionLabel: '构建您的太阳能系统...', industrialAria: 'DIN 导轨太阳能系统', premiumAria: '紧凑型太阳能系统', modularAria: '可扩展太阳能系统', smartAria: '智能太阳能系统' },
             bypool: { sectionLabel: '构建您的泳池系统...', industrialAria: '工业泳池系统', premiumAria: 'Premium 泳池系统', modularAria: '模块化泳池系统', smartAria: '智能泳池系统' }
         },
+        interactionHint: '首先，点击图中闪烁的方框，查看组件详情和可选项。',
         addedToCart: '已加入购物车！',
         price: '价格'
     }

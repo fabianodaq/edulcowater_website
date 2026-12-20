@@ -113,6 +113,13 @@ button, a { font: inherit; }
   margin: 0;
 }
 
+.interaction-hint {
+  color: #0878b9;
+  font-size: 22px;
+  line-height: 1.45;
+  margin: 6px 0 0;
+}
+
 .solutions-title {
   color: #12263a;
   font-size: clamp(28px, 3.4vw, 44px);
