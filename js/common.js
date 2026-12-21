@@ -257,7 +257,7 @@ const initConfiguratorInfoPopup = () => {
     };
     const getConfiguration = (details) => {
         const normalizedId = normalizeConfiguratorId(details.id);
-        const baseId = normalizedId.replace(/_\d+$/, '');
+        const baseId = normalizedId.replace(/(?:-\d+)+$/, '').replace(/_\d+$/, '');
         if (details.component && configuratorData[details.component]) {
             return configuratorData[details.component];
         }
