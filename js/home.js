@@ -16,7 +16,9 @@ const HOME_TRANSLATIONS = {
         aquariumAria: 'Build your aquarium system',
         aquariums: 'Aquariums ↗',
         solarAria: 'Build your solar system',
-        solar: 'Solar ↗'
+        solar: 'Solar ↗',
+        habitatAria: 'Build your habitat system',
+        habitat: 'Habitat ↗'
     },
     IT: {
         homeTitle: 'Sistema per la qualità dell’acqua',
@@ -35,7 +37,9 @@ const HOME_TRANSLATIONS = {
         aquariumAria: 'Costruisci il tuo sistema per acquario',
         aquariums: 'Acquari ↗',
         solarAria: 'Costruisci il tuo sistema solare',
-        solar: 'Solare ↗'
+        solar: 'Solare ↗',
+        habitatAria: 'Costruisci il tuo sistema per habitat',
+        habitat: 'Habitat ↗'
     },
     ESP: {
         homeTitle: 'Sistema de calidad del agua',
@@ -54,7 +58,9 @@ const HOME_TRANSLATIONS = {
         aquariumAria: 'Construye tu sistema para acuario',
         aquariums: 'Acuarios ↗',
         solarAria: 'Construye tu sistema solar',
-        solar: 'Solar ↗'
+        solar: 'Solar ↗',
+        habitatAria: 'Construye tu sistema de hábitat',
+        habitat: 'Hábitat ↗'
     },
     DE: {
         homeTitle: 'System für Wasserqualität',
@@ -73,7 +79,9 @@ const HOME_TRANSLATIONS = {
         aquariumAria: 'Stelle dein Aquariumsystem zusammen',
         aquariums: 'Aquarien ↗',
         solarAria: 'Stelle dein Solarsystem zusammen',
-        solar: 'Solar ↗'
+        solar: 'Solar ↗',
+        habitatAria: 'Stelle dein Habitatsystem zusammen',
+        habitat: 'Habitat ↗'
     },
     FR: {
         homeTitle: 'Système de qualité de l’eau',
@@ -92,7 +100,9 @@ const HOME_TRANSLATIONS = {
         aquariumAria: 'Construisez votre système pour aquarium',
         aquariums: 'Aquariums ↗',
         solarAria: 'Construisez votre système solaire',
-        solar: 'Solaire ↗'
+        solar: 'Solaire ↗',
+        habitatAria: 'Construisez votre système d’habitat',
+        habitat: 'Habitat ↗'
     },
     PT: {
         homeTitle: 'Sistema de qualidade da água',
@@ -111,7 +121,9 @@ const HOME_TRANSLATIONS = {
         aquariumAria: 'Construa o seu sistema para aquário',
         aquariums: 'Aquários ↗',
         solarAria: 'Construa o seu sistema solar',
-        solar: 'Solar ↗'
+        solar: 'Solar ↗',
+        habitatAria: 'Construa o seu sistema de habitat',
+        habitat: 'Habitat ↗'
     },
     ZH: {
         homeTitle: '水质系统',
@@ -130,7 +142,9 @@ const HOME_TRANSLATIONS = {
         aquariumAria: '构建您的水族箱系统',
         aquariums: '水族箱 ↗',
         solarAria: '构建您的太阳能系统',
-        solar: '太阳能 ↗'
+        solar: '太阳能 ↗',
+        habitatAria: '构建您的栖息环境系统',
+        habitat: '栖息环境 ↗'
     }
 };
 

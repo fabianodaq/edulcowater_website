@@ -31,6 +31,7 @@ const MENU_TEMPLATE = `
 <a href="{AQUARIUM_HREF}" class="{AQUARIUM_ACTIVE}" {AQUARIUM_CURRENT}><span class="nav-icon" aria-hidden="true">🐠</span>{AQUARIUM_LABEL}</a>
 <a href="{HYDRO_HREF}" class="{HYDRO_ACTIVE}" {HYDRO_CURRENT}><span class="nav-icon" aria-hidden="true">🌱</span>{HYDRO_LABEL}</a>
 <a href="{SOLAR_HREF}" class="{SOLAR_ACTIVE}" {SOLAR_CURRENT}><span class="nav-icon" aria-hidden="true">☀️</span>{SOLAR_LABEL}</a>
+<a href="{HABITAT_HREF}" class="{HABITAT_ACTIVE}" {HABITAT_CURRENT}><span class="nav-icon" aria-hidden="true">🌿</span>BYHabytat</a>
 <a href="{ABOUT_HREF}" class="{ABOUT_ACTIVE}" {ABOUT_CURRENT}><span class="nav-icon" aria-hidden="true">ℹ️</span>{ABOUT_LABEL}</a>
 `;
 
@@ -66,6 +67,7 @@ const generateMenuPanel = (activePage, basePath) => {
     menuHtml = menuHtml.replace('{AQUARIUM_HREF}', href('byaquarium/index.html', '../byaquarium/index.html'));
     menuHtml = menuHtml.replace('{HYDRO_HREF}', href('byhydro/index.html', '../byhydro/index.html'));
     menuHtml = menuHtml.replace('{SOLAR_HREF}', href('bysolar/index.html', '../bysolar/index.html'));
+    menuHtml = menuHtml.replace('{HABITAT_HREF}', href('byhabitat/index.html', '../byhabitat/index.html'));
     menuHtml = menuHtml.replace('{ABOUT_HREF}', href('about/index.html', '../about/index.html'));
 
     menuHtml = menuHtml.replace('{HOME_ACTIVE}', isActive('home') ? 'active' : '');
@@ -74,6 +76,7 @@ const generateMenuPanel = (activePage, basePath) => {
     menuHtml = menuHtml.replace('{AQUARIUM_ACTIVE}', isActive('byaquarium') ? 'active' : '');
     menuHtml = menuHtml.replace('{HYDRO_ACTIVE}', isActive('byhydro') ? 'active' : '');
     menuHtml = menuHtml.replace('{SOLAR_ACTIVE}', isActive('bysolar') ? 'active' : '');
+    menuHtml = menuHtml.replace('{HABITAT_ACTIVE}', isActive('byhabitat') ? 'active' : '');
     menuHtml = menuHtml.replace('{ABOUT_ACTIVE}', isActive('about') ? 'active' : '');
 
     menuHtml = menuHtml.replace('{HOME_CURRENT}', isActive('home') ? 'aria-current="page"' : '');
@@ -82,6 +85,7 @@ const generateMenuPanel = (activePage, basePath) => {
     menuHtml = menuHtml.replace('{AQUARIUM_CURRENT}', isActive('byaquarium') ? 'aria-current="page"' : '');
     menuHtml = menuHtml.replace('{HYDRO_CURRENT}', isActive('byhydro') ? 'aria-current="page"' : '');
     menuHtml = menuHtml.replace('{SOLAR_CURRENT}', isActive('bysolar') ? 'aria-current="page"' : '');
+    menuHtml = menuHtml.replace('{HABITAT_CURRENT}', isActive('byhabitat') ? 'aria-current="page"' : '');
     menuHtml = menuHtml.replace('{ABOUT_CURRENT}', isActive('about') ? 'aria-current="page"' : '');
 
     return menuHtml;
@@ -397,7 +401,7 @@ document.querySelectorAll('object.bypool-svg').forEach((diagram) => {
 
 document.querySelectorAll('.language-option').forEach((languageOption) => {
     languageOption.addEventListener('click', () => {
-        if (['home', 'about', 'products', 'bypool', 'byaquarium', 'byhydro', 'bysolar', 'cart'].includes(document.body.dataset.page)) {
+        if (['home', 'about', 'products', 'bypool', 'byaquarium', 'byhydro', 'bysolar', 'byhabitat', 'cart'].includes(document.body.dataset.page)) {
             const selectedLanguage = languageOption.dataset.language || 'EN';
             const currentLanguage = localStorage.getItem('edulco_language') || 'EN';
             localStorage.setItem('edulco_language', selectedLanguage);

@@ -194,7 +194,7 @@ button, a { font: inherit; }
 .audio-toggle-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
 
 .build-system-title { color: #0878b9; font-size: 24px; margin: 48px 0 18px; text-align: center; }
-.solutions-grid { display: grid; gap: 18px; grid-template-columns: repeat(4, 1fr); }
+.solutions-grid { display: grid; gap: 18px; grid-template-columns: repeat(5, 1fr); }
 
 .solution-card {
   color: #12263a;
@@ -212,6 +212,7 @@ button, a { font: inherit; }
 .solution-hydroponics { background: #d4edce; }
 .solution-aquarium { background: #d9d5f1; }
 .solution-solar { background: #f8dfad; }
+.solution-habitat { background: #dce8ce; }
 .solution-number { font-size: 12px; font-weight: 700; letter-spacing: 2px; }
 .solution-icon { font-size: 42px; line-height: 1; margin: 40px 0 25px; }
 .solution-card h2 { font-size: 28px; letter-spacing: -1px; margin: 0 0 12px; }
