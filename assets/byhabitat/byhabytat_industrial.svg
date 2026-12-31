@@ -5,7 +5,7 @@
    aria-labelledby="title desc"
    version="1.1"
    id="svg51"
-   sodipodi:docname="byhydro_industrial.svg"
+   sodipodi:docname="byhabytat_industrial.svg"
    inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
    width="1200"
    height="900"
@@ -24,9 +24,9 @@
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
-     inkscape:zoom="2.0000001"
-     inkscape:cx="657.24996"
-     inkscape:cy="434.24997"
+     inkscape:zoom="0.50000003"
+     inkscape:cx="502.99997"
+     inkscape:cy="190.99999"
      inkscape:window-width="1920"
      inkscape:window-height="1129"
      inkscape:window-x="-8"
@@ -41,6 +41,8 @@
     .small{font:13px Arial,sans-serif;fill:#6c7b88}
     .tiny{font:11px Arial,sans-serif;fill:#6c7b88}
     .component{cursor:pointer}
+    g[id^=&quot;probe_&quot;]{display:none}
+    g.habitat-sensor{display:inline}
     @keyframes component-hover-pulse{0%,100%{opacity:.1}50%{opacity:1}}
     .component .hit,.component.is-available .hit{stroke:#fff !important;stroke-width:min(6px,.5vw) !important;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px #172532);animation:component-hover-pulse 1.2s ease-in-out infinite}
     .component rect.hit{rx:0;ry:0}
@@ -61,148 +63,7 @@
      height="900"
      preserveAspectRatio="xMidYMid meet"
      pointer-events="none"
-     xlink:href="byhabytat_industrial_background.webp" /><!-- BACKGROUND / TITLE --><!-- CENTRALINA --><!-- LINEE SEGNALE --><!-- DOSAGGIO pH --><!-- DOSAGGIO REDOX --><!-- TUBAZIONE PRINCIPALE --><!-- VASCA --><!-- SONDE --><g
-     id="probe_temp_digital_tb_1"
-     class="component"
-     transform="rotate(180,866.77848,313.27446)"
-     inkscape:label="probetemp2"><rect
-       class="hit"
-       x="890.67609"
-       y="335.79483"
-       width="69.294373"
-       height="77.648659"
-       id="rect46" /><rect
-       x="922.44391"
-       y="376.20917"
-       width="8.569252"
-       height="27.596905"
-       rx="3.5705221"
-       fill="#e9eef2"
-       stroke="#556b7b"
-       stroke-width="0.88785"
-       id="rect47"
-       inkscape:label="tempbody"
-       style="fill:#79767f;fill-opacity:1" /><rect
-       x="917.93793"
-       y="365.89157"
-       width="18.006653"
-       height="13.815005"
-       rx="7.5027728"
-       fill="#e9eef2"
-       stroke="#556b7b"
-       stroke-width="0.910607"
-       id="rect48"
-       inkscape:label="tempcap"
-       style="fill:#b81a10;fill-opacity:1" /><text
-       x="-1037.3978"
-       y="-309.3541"
-       text-anchor="middle"
-       class="label"
-       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:16px;line-height:normal;font-family:Arial, sans-serif;-inkscape-font-specification:'Arial, sans-serif, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-anchor:middle;fill:#243443;stroke-width:1.11803"
-       id="text49"
-       inkscape:label="phorp"
-       transform="scale(-0.89442719,-1.118034)"><tspan
-         sodipodi:role="line"
-         id="tspan49"
-         x="-1037.3978"
-         y="-309.3541">🌡️Temp</tspan></text></g><g
-     id="probe_ph_orp_1"
-     class="component"
-     transform="rotate(-90,1134.9993,783.07119)"
-     inkscape:label="probephorp"><rect
-       class="hit"
-       x="1233.3774"
-       y="145.30376"
-       width="56.250034"
-       height="105.1968"
-       id="rect31" /><g
-       id="g23"
-       inkscape:label="probeinjection"><g
-         id="g24"
-         inkscape:label="probe"><rect
-           x="1263.3575"
-           y="190.63071"
-           width="7.2990079"
-           height="42.062813"
-           rx="3.0412533"
-           fill="#e9eef2"
-           stroke="#556b7b"
-           stroke-width="1.01163"
-           id="rect32-8"
-           inkscape:label="probebody" /><rect
-           x="1259.0229"
-           y="173.2791"
-           width="16.219269"
-           height="19.691563"
-           rx="6.7580285"
-           fill="#e9eef2"
-           stroke="#556b7b"
-           stroke-width="1.0318"
-           id="rect32-8-5"
-           inkscape:label="probecup"
-           style="fill:#0039bb;fill-opacity:1" /><text
-           x="214.79991"
-           y="-1114.0988"
-           text-anchor="middle"
-           class="label"
-           style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:16px;line-height:normal;font-family:Arial, sans-serif;-inkscape-font-specification:'Arial, sans-serif, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-anchor:middle;fill:#243443;stroke-width:1.11803"
-           id="text1-6-9"
-           inkscape:label="phorp"
-           transform="matrix(0,0.89442719,-1.118034,0,0,0)"><tspan
-             sodipodi:role="line"
-             x="214.79991"
-             y="-1114.0988"
-             id="tspan19-0"
-             style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:10.6667px;font-family:Arial, sans-serif;-inkscape-font-specification:'Arial, sans-serif, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1.11803">💧pH/⚗️Orp</tspan></text></g></g></g><g
-     id="probe_ec_tb_1"
-     class="component"
-     transform="rotate(-90,1102.2273,775.44057)"
-     inkscape:label="probeec"><rect
-       class="hit"
-       x="1252.7837"
-       y="169.71008"
-       width="46.437386"
-       height="105.38414"
-       id="rect49" /><g
-       id="g54"
-       inkscape:label="probeinjection"><g
-         id="g51"
-         inkscape:label="probe"
-         transform="translate(0,28.999999)"><rect
-           x="1263.3575"
-           y="190.63071"
-           width="7.2990079"
-           height="42.062813"
-           rx="3.0412533"
-           fill="#e9eef2"
-           stroke="#556b7b"
-           stroke-width="1.01163"
-           id="rect50"
-           inkscape:label="probebody" /><rect
-           x="1259.0229"
-           y="173.2791"
-           width="16.219269"
-           height="19.691563"
-           rx="6.7580285"
-           fill="#e9eef2"
-           stroke="#556b7b"
-           stroke-width="1.0318"
-           id="rect51"
-           inkscape:label="probecup"
-           style="fill:#0039bb;fill-opacity:1" /><text
-           x="206.55095"
-           y="-1193.4927"
-           text-anchor="middle"
-           class="label"
-           style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:16px;line-height:normal;font-family:Arial, sans-serif;-inkscape-font-specification:'Arial, sans-serif, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-anchor:middle;fill:#243443;stroke-width:0.758117"
-           id="text1-6-9-9-3-3"
-           inkscape:label="Temp2"
-           transform="matrix(0,0.93083695,-1.074302,0,0,0)"><tspan
-             sodipodi:role="line"
-             id="tspan59-1"
-             x="206.55095"
-             y="-1193.4927"
-             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10.6667px;font-family:Arial, sans-serif;-inkscape-font-specification:'Arial, sans-serif, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.758117">⚡EC/💎TDS/🧂SAL</tspan></text></g></g></g><!-- POMPA --><!-- FILTRO --><!-- RISCALDATORE OPTIONAL --><!-- PUNTI DI INIEZIONE --><!-- CONNETTIVITÀ OPTIONAL: gruppo indipendente, facilmente spostabile/nascondibile in Inkscape --><g
+     xlink:href="byhabytat_industrial_background.webp" /><!-- BACKGROUND / TITLE --><!-- CENTRALINA --><!-- LINEE SEGNALE --><!-- DOSAGGIO pH --><!-- DOSAGGIO REDOX --><!-- TUBAZIONE PRINCIPALE --><!-- VASCA --><!-- SONDE --><!-- POMPA --><!-- FILTRO --><!-- RISCALDATORE OPTIONAL --><!-- PUNTI DI INIEZIONE --><!-- CONNETTIVITÀ OPTIONAL: gruppo indipendente, facilmente spostabile/nascondibile in Inkscape --><g
      id="connectivity"
      transform="matrix(1,0,0,1.0777194,-1645.0968,-527.48412)">
     
@@ -212,11 +73,11 @@
    transform="matrix(0.89580804,0,0,0.99680166,1106.591,664.77655)"
    inkscape:label="conn_sta"><rect
    class="hit"
-   x="896.7666"
-   y="60.283165"
-   width="122.19093"
-   height="69.048882"
-   rx="10.625298"
+   x="817.78265"
+   y="-14.802754"
+   width="109.65916"
+   height="62.564556"
+   rx="9.5355778"
    id="rect41"
    style="stroke-dasharray:none" />
 
@@ -228,11 +89,11 @@
    transform="matrix(0.57280111,0,0,1.0370463,1244.4764,748.57021)"
    inkscape:label="conn_sta"><rect
    class="hit"
-   x="896.7666"
-   y="60.283165"
-   width="122.19093"
-   height="69.048882"
-   rx="10.625298"
+   x="859.6084"
+   y="-20.826683"
+   width="73.060135"
+   height="57.915447"
+   rx="6.353055"
    id="rect41-8"
    style="vector-effect:non-scaling-stroke;stroke-dasharray:none" />
 
@@ -241,7 +102,7 @@
 </g><!-- router / internet --><g
    id="connectivity_router"
    class="component"
-   transform="matrix(0.72067125,0,0,0.73084326,1206.7989,715.56031)"
+   transform="matrix(0.58469612,0,0,0.73156869,1275.8706,627.51881)"
    inkscape:label="conn_router"><rect
    class="hit"
    x="893.04395"
@@ -263,11 +124,11 @@
    transform="matrix(0.71098883,0,0,0.80249081,1058.8331,614.15096)"
    inkscape:label="conn_sps"><rect
    class="hit"
-   x="970.13062"
-   y="137.54837"
-   width="134.70479"
-   height="75.86441"
-   rx="11.225399"
+   x="944.22345"
+   y="52.469238"
+   width="106.95598"
+   height="75.962532"
+   rx="8.9129982"
    id="rect43-6"
    style="stroke-dasharray:none" />
 
@@ -276,7 +137,7 @@
 </g><!-- telefono vicino --><!-- telefono remoto --><g
    id="connectivity_access_point_1"
    class="component"
-   transform="matrix(0.61140953,0,0,0.72069425,1300.5368,732.47911)"
+   transform="matrix(0.43743153,0,0,0.65400372,1405.9247,645.69666)"
    inkscape:label="conn_ap"><rect
    class="hit"
    x="1108.6404"
@@ -293,11 +154,11 @@
 </g><g
    id="connectivity_remote_1"
    class="component"
-   transform="matrix(1.0107248,0,0,0.84544265,631.43366,476.41177)"
+   transform="matrix(0.86737549,0,0,0.71064599,793.48605,492.35827)"
    inkscape:label="conn_remote"><rect
    class="hit"
-   x="1165.9442"
-   y="176.23906"
+   x="1127.9786"
+   y="118.79785"
    width="185.38205"
    height="96.428261"
    rx="24.717606"
@@ -312,7 +173,7 @@
 </g><!-- linee logiche di connettività; volutamente separate dall'impianto idraulico --></g><g
      id="control_unit_industrial_1"
      class="component"
-     transform="matrix(0.78932954,0,0,0.79892174,-200.01734,541.26106)"><rect
+     transform="matrix(0.70860518,0,0,0.82130838,-237.84975,429.54678)"><rect
    class="hit"
    x="425"
    y="62.094231"
@@ -324,6 +185,86 @@
 
 
 
+</g><g
+     id="probe_temp_analog_tb_1"
+     class="component habitat-sensor"
+     transform="rotate(90,349.06497,613.2071)">
+  <rect
+   class="hit"
+   width="50.102081"
+   height="78.852081"
+   id="rect1"
+   x="-1.3010411"
+   y="-2.8010411" />
+  <text
+   x="-36.269531"
+   y="19.769533"
+   text-anchor="middle"
+   class="label"
+   paint-order="stroke"
+   stroke="#ffffff"
+   stroke-width="2"
+   id="text1"
+   style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:16px;line-height:normal;font-family:Arial, sans-serif"
+   transform="rotate(-90)">🌡️Temp</text>
+  <rect
+   x="31"
+   y="35"
+   width="8.5699997"
+   height="27.6"
+   rx="3.5699999"
+   fill="#79767f"
+   stroke="#556b7b"
+   stroke-width="0.89"
+   id="rect3" />
+  <rect
+   x="26"
+   y="25"
+   width="18"
+   height="13.8"
+   rx="7.5"
+   fill="#b81a10"
+   stroke="#556b7b"
+   stroke-width="0.91"
+   id="rect4" />
+</g><g
+     id="probe_humidity_2"
+     class="component habitat-sensor"
+     transform="translate(821.2581,423.48023)">
+  <rect
+   class="hit"
+   width="77.789856"
+   height="61.526409"
+   id="rect5"
+   x="65.755081"
+   y="-101.82922" />
+  <text
+   x="105.71068"
+   y="-50.235802"
+   text-anchor="middle"
+   class="label"
+   paint-order="stroke"
+   stroke="#ffffff"
+   stroke-width="2"
+   id="text5"
+   style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:16px;line-height:normal;font-family:Arial, sans-serif">☁️Hum</text>
+  <rect
+   x="65.768806"
+   y="97.781738"
+   width="25"
+   height="30"
+   rx="3"
+   fill="#20252a"
+   stroke="#000000"
+   id="rect6"
+   transform="rotate(-90)" />
+  <path
+   d="m 105.63529,-70.001039 v -16 m 5,16 v -16 m 5,16 v -16 m 5,16 v -16"
+   fill="none"
+   stroke="#929da5"
+   stroke-width="1.5"
+   stroke-linecap="round"
+   id="path6" />
 </g><!-- PANNELLO INFO INTERNO --><script
      id="script51"><![CDATA[
     (function(){

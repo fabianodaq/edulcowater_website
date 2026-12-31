@@ -194,7 +194,9 @@ button, a { font: inherit; }
 .audio-toggle-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
 
 .build-system-title { color: #0878b9; font-size: 24px; margin: 48px 0 18px; text-align: center; }
-.solutions-grid { display: grid; gap: 18px; grid-template-columns: repeat(5, 1fr); }
+.solutions-grid { display: grid; gap: 18px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.solutions-grid .solution-card { grid-column: span 2; }
+.solutions-grid .solution-card:nth-child(4) { grid-column: 2 / span 2; }
 
 .solution-card {
   color: #12263a;
@@ -685,6 +687,8 @@ button, a { font: inherit; }
   .intro-video-overlay { padding: 22px; }
   .intro-video::after { right: -80px; top: 55px; }
   .solutions-grid { grid-template-columns: repeat(2, 1fr); }
+  .solutions-grid .solution-card,
+  .solutions-grid .solution-card:nth-child(4) { grid-column: auto; }
   .solution-card { min-height: 315px; padding: 20px; }
   .solution-icon { margin: 28px 0 20px; }
   .bypool-bottom-section { margin-bottom: 20px; }
