@@ -244,7 +244,7 @@ button, a { font: inherit; }
 .bypool-svg-full object {
   width: 100%;
   max-width: 1200px;
-  min-height: 600px;
+  height: auto;
   display: block;
 }
 
@@ -736,7 +736,6 @@ button, a { font: inherit; }
   .control-grid { grid-template-columns: 1fr; }
   .solutions-grid { grid-template-columns: 1fr; }
   .solution-card { min-height: 270px; }
-  .bypool-svg-full object { min-height: auto; }
   .bypool-actions { flex-direction: column; gap: 12px; }
   .product-grid { grid-template-columns: 1fr; }
   .product-grid-single { grid-template-columns: 1fr; }
