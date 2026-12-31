@@ -79,6 +79,10 @@ const formatCurrency = (value) => new Intl.NumberFormat('it-IT', {
     maximumFractionDigits: 2
 }).format(value);
 
+const normalizeCartImage = (image) => typeof image === 'string'
+    ? image.replace(/(^|\/)(assets\/products\/[^/?#]+)\.(?:png|jpe?g)(?=[?#]|$)/i, '$1$2.webp')
+    : image || '';
+
 const readCart = () => {
     try {
         const raw = localStorage.getItem(CART_STORAGE_KEY);
@@ -90,7 +94,7 @@ const readCart = () => {
             price: Number(item.price) || 0,
             qty: Math.max(0, Number(item.qty) || 0),
             selected: item.selected !== false,
-            image: item.image || ''
+            image: normalizeCartImage(item.image)
         })).filter((item) => item.qty > 0);
     } catch (error) {
         return [];
@@ -269,7 +273,7 @@ const renderCartPage = () => {
                 <input type="checkbox" data-cart-action="toggle" ${item.selected ? 'checked' : ''} ${checkoutPending ? 'disabled' : ''}>
             </label>
             <div class="cart-item-image-wrap">
-                <img class="cart-item-image" src="${item.image || '../assets/logo.jpg'}" alt="${item.name}">
+                <img class="cart-item-image" src="${item.image || '../assets/logoedulcowater.svg'}" alt="${item.name}">
             </div>
             <div class="cart-item-info">
                 <h3>${item.name}</h3>

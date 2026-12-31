@@ -118,7 +118,7 @@ const MENU_TEMPLATE = `
 <a href="{AQUARIUM_HREF}" class="{AQUARIUM_ACTIVE}" {AQUARIUM_CURRENT}><span class="nav-icon" aria-hidden="true">🐠</span>{AQUARIUM_LABEL}</a>
 <a href="{HYDRO_HREF}" class="{HYDRO_ACTIVE}" {HYDRO_CURRENT}><span class="nav-icon" aria-hidden="true">🌱</span>{HYDRO_LABEL}</a>
 <a href="{SOLAR_HREF}" class="{SOLAR_ACTIVE}" {SOLAR_CURRENT}><span class="nav-icon" aria-hidden="true">☀️</span>{SOLAR_LABEL}</a>
-<a href="{HABITAT_HREF}" class="{HABITAT_ACTIVE}" {HABITAT_CURRENT}><span class="nav-icon" aria-hidden="true">🐣</span>BYHabytat</a>
+<a href="{HABITAT_HREF}" class="{HABITAT_ACTIVE}" {HABITAT_CURRENT}><span class="nav-icon" aria-hidden="true">🐣</span>BYHabitat</a>
 <a href="{ABOUT_HREF}" class="{ABOUT_ACTIVE}" {ABOUT_CURRENT}><span class="nav-icon" aria-hidden="true">ℹ️</span>{ABOUT_LABEL}</a>
 `;
 
@@ -282,7 +282,7 @@ const initConfiguratorInfoPopup = () => {
         return `
             <article class="configurator-option" data-configurator-option="${productName}">
                 <h3>${getLocalizedConfiguratorText(product, 'title', productName)}</h3>
-                <img src="${imageSource}" alt="${productName}" class="is-zoomable" ${imageSource ? '' : 'hidden'}>
+                <img data-src="${imageSource}" alt="${productName}" class="is-zoomable" ${imageSource ? '' : 'hidden'}>
                 <dl class="configurator-popup-details">
                     <div><dt>${getConfiguratorLabel('price')}</dt><dd data-configurator-price>${price}</dd></div>
                 </dl>
@@ -403,6 +403,10 @@ const initConfiguratorInfoPopup = () => {
         }
         popup.querySelectorAll('[data-configurator-option]').forEach((option) => {
             option.hidden = !configuration.options.includes(option.dataset.configuratorOption);
+            const image = option.querySelector('img[data-src]');
+            if (!option.hidden && image?.dataset.src && !image.hasAttribute('src')) {
+                image.src = image.dataset.src;
+            }
         });
         popup.hidden = false;
         closeButton.focus();
