@@ -21,6 +21,93 @@ const initializeGoogleAnalytics = () => {
 
 initializeGoogleAnalytics();
 
+const PRICE_MESSAGES = {
+    EN: { loading: 'Loading prices...', unavailable: 'Prices are temporarily unavailable.', retry: 'Retry', changed: 'Prices have changed. Please review your cart before continuing.', price: 'Price' },
+    IT: { loading: 'Caricamento prezzi...', unavailable: 'Prezzi temporaneamente non disponibili.', retry: 'Riprova', changed: 'I prezzi sono cambiati. Controlla il carrello prima di continuare.', price: 'Prezzo' },
+    ESP: { loading: 'Cargando precios...', unavailable: 'Los precios no están disponibles temporalmente.', retry: 'Reintentar', changed: 'Los precios han cambiado. Revisa tu carrito antes de continuar.', price: 'Precio' },
+    DE: { loading: 'Preise werden geladen...', unavailable: 'Preise sind vorübergehend nicht verfügbar.', retry: 'Erneut versuchen', changed: 'Die Preise haben sich geändert. Bitte prüfe deinen Warenkorb, bevor du fortfährst.', price: 'Preis' },
+    FR: { loading: 'Chargement des prix...', unavailable: 'Les prix sont temporairement indisponibles.', retry: 'Réessayer', changed: 'Les prix ont changé. Vérifiez votre panier avant de continuer.', price: 'Prix' },
+    PT: { loading: 'A carregar preços...', unavailable: 'Os preços estão temporariamente indisponíveis.', retry: 'Tentar novamente', changed: 'Os preços foram alterados. Reveja o carrinho antes de continuar.', price: 'Preço' },
+    ZH: { loading: '正在加载价格...', unavailable: '价格暂时无法获取。', retry: '重试', changed: '价格已更改。请在继续之前检查购物车。', price: '价格' }
+};
+
+const priceMessages = () => PRICE_MESSAGES[localStorage.getItem('edulco_language') || 'EN'] || PRICE_MESSAGES.EN;
+const pricePages = ['products', 'bypool', 'byhydro', 'byaquarium', 'bysolar', 'byhabitat', 'cart'];
+const priceState = { prices: null, version: null, error: false };
+let priceRequest = null;
+const priceListeners = new Set();
+const notifyPriceListeners = () => priceListeners.forEach((listener) => listener(priceState));
+const refreshPrices = () => {
+    if (priceRequest) return priceRequest;
+    priceRequest = (async () => {
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 70000);
+        try {
+            const base = window.EDULCO_CHECKOUT_API_BASE || 'https://edulco-checkout.onrender.com';
+            const response = await fetch(`${base}/api/prices`, { cache: 'no-store', signal: controller.signal });
+            if (!response.ok) throw new Error(`Price API returned ${response.status}`);
+            const payload = await response.json();
+            if (!payload.prices || typeof payload.prices !== 'object' || Array.isArray(payload.prices)
+                || Object.keys(payload.prices).length !== 24 || typeof payload.version !== 'string'
+                || !payload.version || Object.values(payload.prices).some((price) => typeof price !== 'number'
+                    || !Number.isFinite(price) || price <= 0)) {
+                throw new Error('Invalid price API response');
+            }
+            if (window.productCatalog && Object.keys(window.productCatalog).some((name) => !Object.prototype.hasOwnProperty.call(payload.prices, name))) {
+                throw new Error('Price API is missing catalog products');
+            }
+            priceState.prices = payload.prices;
+            priceState.version = payload.version;
+            priceState.error = false;
+            notifyPriceListeners();
+            return priceState;
+        } catch (error) {
+            console.error('Unable to load prices:', error);
+            priceState.prices = null;
+            priceState.version = null;
+            priceState.error = true;
+            notifyPriceListeners();
+            throw error;
+        } finally {
+            window.clearTimeout(timeout);
+        }
+    })().finally(() => { priceRequest = null; });
+    return priceRequest;
+};
+window.EDULCO_PRICES = {
+    state: priceState,
+    messages: priceMessages,
+    refresh: refreshPrices,
+    subscribe: (listener) => priceListeners.add(listener),
+    get: (name) => priceState.prices && Object.prototype.hasOwnProperty.call(priceState.prices, name) ? priceState.prices[name] : null
+};
+
+if (pricePages.includes(document.body.dataset.page)
+    && (document.body.dataset.page !== 'cart' || document.querySelector('[data-cart-page]'))) {
+    const status = document.createElement('div');
+    status.dataset.priceStatus = '';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    const message = document.createElement('span');
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.addEventListener('click', () => { refreshPrices().catch(() => {}); });
+    status.append(message, ' ', retry);
+    document.querySelector('main').prepend(status);
+    window.EDULCO_PRICES.subscribe((state) => {
+        status.hidden = Boolean(state.prices);
+        message.textContent = state.error ? priceMessages().unavailable : priceMessages().loading;
+        retry.textContent = priceMessages().retry;
+        retry.hidden = !state.error;
+    });
+    notifyPriceListeners();
+    document.addEventListener('DOMContentLoaded', () => { refreshPrices().catch(() => {}); });
+    window.addEventListener('focus', () => { refreshPrices().catch(() => {}); });
+    window.setInterval(() => {
+        if (!document.hidden) refreshPrices().catch(() => {});
+    }, 60000);
+}
+
 // MANU HANDLING 
 // 
 // Template used to generate the navigation menu
@@ -190,23 +277,29 @@ const initConfiguratorInfoPopup = () => {
         const product = window.productCatalog?.[productName];
         if (!product) return '';
         const imageSource = product.cardImage ? `../assets/products/${product.cardImage}` : '';
-        const price = product.price === undefined
-            ? 'Price unavailable'
-            : `€ ${Number(product.price).toFixed(2).replace('.', ',')}`;
+        const productPrice = window.EDULCO_PRICES.get(productName);
+        const price = productPrice === null ? '—' : `€ ${productPrice.toFixed(2).replace('.', ',')}`;
         return `
             <article class="configurator-option" data-configurator-option="${productName}">
                 <h3>${getLocalizedConfiguratorText(product, 'title', productName)}</h3>
                 <img src="${imageSource}" alt="${productName}" class="is-zoomable" ${imageSource ? '' : 'hidden'}>
                 <dl class="configurator-popup-details">
-                    <div><dt>${getConfiguratorLabel('price')}</dt><dd>${price}</dd></div>
+                    <div><dt>${getConfiguratorLabel('price')}</dt><dd data-configurator-price>${price}</dd></div>
                 </dl>
                 <div class="configurator-popup-actions">
-                    <button class="add-to-cart configurator-popup-add" type="button" data-product="${productName}" data-price="${product.price || 0}" data-image="${product.cardImage ? `../assets/products/${product.cardImage}` : ''}">${getConfiguratorLabel('add')}</button>
+                    <button class="add-to-cart configurator-popup-add" type="button" data-product="${productName}" data-image="${product.cardImage ? `../assets/products/${product.cardImage}` : ''}" ${productPrice === null ? 'disabled' : ''}>${getConfiguratorLabel('add')}</button>
                     <button class="configurator-popup-details-link" type="button" data-configurator-details="${productName}">${getConfiguratorLabel('details')} ↗</button>
                 </div>
             </article>`;
     };
     optionsOutput.innerHTML = availableOptionNames.map(renderOption).join('');
+    window.EDULCO_PRICES.subscribe(() => {
+        optionsOutput.querySelectorAll('[data-configurator-option]').forEach((option) => {
+            const price = window.EDULCO_PRICES.get(option.dataset.configuratorOption);
+            option.querySelector('[data-configurator-price]').textContent = price === null ? '—' : `€ ${price.toFixed(2).replace('.', ',')}`;
+            option.querySelector('.add-to-cart').disabled = price === null;
+        });
+    });
     optionsOutput.addEventListener('click', (event) => {
         const zoomableImage = event.target.closest('img.is-zoomable');
         if (zoomableImage && window.openImageLightbox) window.openImageLightbox(zoomableImage.src, zoomableImage.alt);

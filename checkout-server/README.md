@@ -29,10 +29,32 @@ Server endpoint:
 - `POST /api/stripe-webhook`
 - `GET /health`
 - `GET /api/orders`
+- `GET /api/prices`
+
+## Product prices
+
+`../products/prices.json` is the sole source of current product prices, in EUR.
+To change a price, edit its numeric value in that file without changing the product
+name, then publish the change to the repository and deploy the checkout server on
+Render. Confirm that Render includes `products/prices.json` at the path above and
+that `GET /api/prices` returns all 24 products with the intended values.
+
+The frontend reads the Render API without caching; it refreshes on page load,
+focus, periodically while visible and before checkout. A cart's stored price is
+only a previous quote: it is refreshed and the customer is asked to review changes.
+The server independently reads the file and rejects checkout requests with an
+outdated catalog version before contacting Stripe. Existing Stripe sessions and
+historical orders retain their original amounts.
+
+For the first deployment of this change, coordinate the Render and GitHub Pages
+releases: old frontend code cannot submit the required catalog version, and new
+frontend code needs the new API. A brief checkout interruption may occur until both
+releases and cached pages are updated. Verify the Render repository, branch, root
+directory and deployment configuration before publishing.
 
 ## Notes
 
-- Prices are validated server-side from `../data/products_price_input.json`.
+- Prices are validated server-side from `../products/prices.json`.
 - Success URL: `/cart/success.html`
 - Cancel URL: `/cart/cancel.html`
 - Confirmed Stripe checkouts are stored in `checkout-server/data/orders.json`.

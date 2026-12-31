@@ -135,7 +135,6 @@ const updateItemQuantity = (productMeta, nextQty) => {
 
     if (existing) {
         existing.qty = nextQty;
-        existing.price = productMeta.price;
         existing.image = productMeta.image;
         existing.name = productMeta.name;
     } else {
@@ -156,11 +155,8 @@ const updateItemQuantity = (productMeta, nextQty) => {
 const getProductMetaFromButton = (addButton) => {
     const card = addButton.closest('.product-card');
     const name = addButton.dataset.product || '';
-    const priceNode = card ? card.querySelector('.product-price') : null;
     const imageNode = card ? card.querySelector('.product-visual img') : null;
-    const priceText = priceNode ? priceNode.textContent : (addButton.dataset.price || '0');
-    const normalized = priceText.replace(/[^\d.,]/g, '').replace('.', '').replace(',', '.');
-    const price = Number.parseFloat(normalized) || 0;
+    const price = window.EDULCO_PRICES.get(name);
     return {
         id: makeProductId(name),
         name,
@@ -178,6 +174,8 @@ const syncProductCardState = (addButton, qty) => {
     addButton.hidden = hasItems;
     quantityControl.classList.toggle('is-visible', hasItems);
 };
+
+let checkoutPending = false;
 
 const initSharedCartControls = () => {
     const addButtons = Array.from(document.querySelectorAll('.add-to-cart'));
@@ -210,6 +208,7 @@ const initSharedCartControls = () => {
 
         const applyChange = (delta) => {
             const currentMeta = getProductMetaFromButton(addButton);
+            if (currentMeta.price === null) return;
             const current = getCartItem(readCart(), productId);
             const currentQty = current ? current.qty : 0;
             const nextQty = Math.max(0, currentQty + delta);
@@ -246,6 +245,18 @@ const renderCartPage = () => {
 
     const items = readCart();
     const hasItems = items.length > 0;
+    const invalidCart = Boolean(window.EDULCO_PRICES.state.prices)
+        && items.some((item) => item.id !== makeProductId(item.name)
+            || window.EDULCO_PRICES.get(item.name) === null);
+    const pricesReady = Boolean(window.EDULCO_PRICES.state.prices) && !invalidCart;
+    const priceStatus = document.querySelector('[data-price-status]');
+    if (priceStatus && window.EDULCO_PRICES.state.prices) {
+        priceStatus.hidden = !invalidCart;
+        if (invalidCart) {
+            priceStatus.querySelector('span').textContent = window.EDULCO_PRICES.messages().unavailable;
+            priceStatus.querySelector('button').hidden = true;
+        }
+    }
     const selectedTotal = getSelectedTotal(items);
     const selectedUnits = getSelectedUnits(items);
     const selectedCount = items.filter((item) => item.selected).length;
@@ -255,33 +266,72 @@ const renderCartPage = () => {
     itemsWrap.innerHTML = items.map((item) => `
         <article class="cart-item" data-cart-id="${item.id}">
             <label class="cart-item-check">
-                <input type="checkbox" data-cart-action="toggle" ${item.selected ? 'checked' : ''}>
+                <input type="checkbox" data-cart-action="toggle" ${item.selected ? 'checked' : ''} ${checkoutPending ? 'disabled' : ''}>
             </label>
             <div class="cart-item-image-wrap">
                 <img class="cart-item-image" src="${item.image || '../assets/logo.jpg'}" alt="${item.name}">
             </div>
             <div class="cart-item-info">
                 <h3>${item.name}</h3>
-                <p>${formatCurrency(item.price)}</p>
+                <p>${pricesReady ? formatCurrency(item.price) : '—'}</p>
             </div>
             <div class="cart-item-controls">
-                <button type="button" data-cart-action="decrease" aria-label="${CART_PAGE_TEXT.decreaseQuantity}">-</button>
+                <button type="button" data-cart-action="decrease" aria-label="${CART_PAGE_TEXT.decreaseQuantity}" ${checkoutPending ? 'disabled' : ''}>-</button>
                 <span>${item.qty}</span>
-                <button type="button" data-cart-action="increase" aria-label="${CART_PAGE_TEXT.increaseQuantity}">+</button>
+                <button type="button" data-cart-action="increase" aria-label="${CART_PAGE_TEXT.increaseQuantity}" ${pricesReady && !checkoutPending ? '' : 'disabled'}>+</button>
             </div>
-            <button type="button" class="cart-item-remove" data-cart-action="remove">${CART_PAGE_TEXT.remove}</button>
+            <button type="button" class="cart-item-remove" data-cart-action="remove" ${checkoutPending ? 'disabled' : ''}>${CART_PAGE_TEXT.remove}</button>
         </article>
     `).join('');
 
     emptyState.hidden = hasItems;
-    if (subtotalNode) subtotalNode.textContent = formatCurrency(selectedTotal);
+    if (subtotalNode) subtotalNode.textContent = pricesReady ? formatCurrency(selectedTotal) : '—';
     if (shippingNode) shippingNode.textContent = formatCurrency(hasItems ? shippingTotal : 0);
-    totalNode.textContent = formatCurrency(selectedTotal + (hasItems ? shippingTotal : 0));
+    totalNode.textContent = pricesReady ? formatCurrency(selectedTotal + (hasItems ? shippingTotal : 0)) : '—';
     itemsNode.textContent = String(selectedUnits);
     checkoutNode.textContent = String(selectedUnits);
     allCheckbox.checked = hasItems && selectedCount === items.length;
     allCheckbox.indeterminate = selectedCount > 0 && selectedCount < items.length;
-    if (checkoutButton) checkoutButton.disabled = selectedUnits === 0;
+    allCheckbox.disabled = checkoutPending;
+    cartRoot.querySelectorAll('.cart-customer input, .cart-customer select').forEach((field) => {
+        field.disabled = checkoutPending;
+    });
+    if (checkoutButton) checkoutButton.disabled = checkoutPending || selectedUnits === 0 || !pricesReady;
+};
+
+let cartPriceChangeCount = 0;
+const updatePricesInCart = () => {
+    const state = window.EDULCO_PRICES.state;
+    document.querySelectorAll('.add-to-cart').forEach((button) => {
+        const available = window.EDULCO_PRICES.get(button.dataset.product) !== null;
+        button.disabled = !available;
+        const controls = button.nextElementSibling;
+        if (controls?.classList.contains('quantity-control')) {
+            controls.querySelectorAll('button').forEach((control) => { control.disabled = !available; });
+        }
+    });
+
+    if (document.querySelector('[data-cart-page]') && state.prices) {
+        const items = readCart();
+        let changed = false;
+        let missing = false;
+        items.forEach((item) => {
+            const price = window.EDULCO_PRICES.get(item.name);
+            if (price === null || item.id !== makeProductId(item.name)) {
+                missing = true;
+            } else if (item.price !== price) {
+                item.price = price;
+                changed = true;
+            }
+        });
+        if (missing) console.error('Cart contains a product missing from the price catalog.');
+        if (changed) {
+            writeCart(items);
+            cartPriceChangeCount += 1;
+            alert(window.EDULCO_PRICES.messages().changed);
+        }
+    }
+    renderCartPage();
 };
 
 const bindCartPageEvents = () => {
@@ -369,12 +419,7 @@ const bindCheckoutButton = () => {
     const optionalCustomerFields = ['phone'];
 
     checkoutButton.addEventListener('click', async () => {
-        const items = readCart().filter((item) => item.selected && item.qty > 0).map((item) => ({
-            id: item.id,
-            qty: item.qty
-        }));
-
-        if (items.length === 0) return;
+        if (checkoutPending || getSelectedUnits(readCart()) === 0) return;
 
         const customer = Object.fromEntries([...customerFields, ...optionalCustomerFields].map((fieldName) => {
             const field = cartRoot.querySelector(`[name="${fieldName}"]`);
@@ -386,33 +431,57 @@ const bindCheckoutButton = () => {
             return;
         }
 
+        checkoutPending = true;
         checkoutButton.disabled = true;
-        const originalText = checkoutButton.textContent;
-        checkoutButton.textContent = CART_PAGE_TEXT.initializingPayment;
+        const checkoutLabel = checkoutButton.querySelector('[data-i18n="checkout"]');
+        const originalText = checkoutLabel.textContent;
+        checkoutLabel.textContent = CART_PAGE_TEXT.initializingPayment;
+        renderCartPage();
 
         try {
             await ensureCheckoutServerReady();
-            checkoutButton.textContent = CART_PAGE_TEXT.openingCheckout;
+            const previousChanges = cartPriceChangeCount;
+            const priceState = await window.EDULCO_PRICES.refresh();
+            if (cartPriceChangeCount !== previousChanges) return;
+            const cart = readCart();
+            if (cart.some((item) => item.id !== makeProductId(item.name)
+                || window.EDULCO_PRICES.get(item.name) === null)) {
+                throw new Error('Cart contains an invalid product');
+            }
+            const items = cart.filter((item) => item.selected && item.qty > 0)
+                .map((item) => ({ id: item.id, qty: item.qty }));
+            if (items.length === 0) return;
+            checkoutLabel.textContent = CART_PAGE_TEXT.openingCheckout;
             const response = await fetch(`${CHECKOUT_API_BASE}/api/create-checkout-session`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     items,
                     shippingCountry: shippingCountryNode.value,
-                    customer
+                    customer,
+                    priceVersion: priceState.version
                 })
             });
 
             const payload = await response.json().catch(() => ({}));
+            if (response.status === 409 && payload.code === 'PRICES_CHANGED') {
+                const changesBeforeRefresh = cartPriceChangeCount;
+                await window.EDULCO_PRICES.refresh();
+                if (cartPriceChangeCount === changesBeforeRefresh) alert(window.EDULCO_PRICES.messages().changed);
+                return;
+            }
             if (!response.ok || !payload.url) {
                 throw new Error(payload.error || 'Checkout session failed');
             }
 
             window.location.href = payload.url;
         } catch (error) {
+            console.error('Unable to start checkout:', error);
             alert(CART_PAGE_TEXT.paymentDelayed);
-            checkoutButton.disabled = false;
-            checkoutButton.textContent = originalText;
+        } finally {
+            checkoutPending = false;
+            checkoutLabel.textContent = originalText;
+            renderCartPage();
         }
     });
 };
@@ -423,7 +492,8 @@ const initCart = () => {
     initSharedCartControls();
     bindCartPageEvents();
     bindCheckoutButton();
-    renderCartPage();
+    window.EDULCO_PRICES.subscribe(updatePricesInCart);
+    updatePricesInCart();
 };
 
 initCart();

@@ -5,6 +5,7 @@ import cors from 'cors';
 import Stripe from 'stripe';
 import dotenv from 'dotenv';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 dotenv.config();
 
@@ -57,30 +58,30 @@ const shippingRates = {
 };
 
 const readPriceCatalog = () => {
-    const dataFilePath = path.resolve(serverDirectory, '..', 'data', 'products_price_input.json');
+    const dataFilePath = path.resolve(serverDirectory, '..', 'products', 'prices.json');
     const raw = fs.readFileSync(dataFilePath, 'utf8');
-
-    // Supports the current file format that includes comments before the JSON object.
-    const start = raw.indexOf('{');
-    const end = raw.lastIndexOf('}');
-    if (start === -1 || end === -1 || end <= start) {
-        throw new Error('Invalid products_price_input.json format');
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || Object.keys(parsed).length !== 24) {
+        throw new Error('Price catalog must contain exactly 24 products');
     }
-
-    const jsonSlice = raw.slice(start, end + 1);
-    const parsed = JSON.parse(jsonSlice);
-
     const catalogById = {};
     Object.entries(parsed).forEach(([name, price]) => {
         const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+        const cents = price * 100;
+        if (!id || name !== name.trim() || typeof price !== 'number' || !Number.isFinite(price)
+            || price <= 0 || !Number.isSafeInteger(Math.round(cents))
+            || Math.abs(cents - Math.round(cents)) > 1e-7 || Object.prototype.hasOwnProperty.call(catalogById, id)) {
+            throw new Error(`Invalid product price or identifier: ${name}`);
+        }
         catalogById[id] = {
             id,
             name,
-            price: Number(price) || 0
+            price
         };
     });
-
-    return catalogById;
+    const canonicalPrices = Object.entries(parsed).sort(([a], [b]) => a.localeCompare(b));
+    const version = createHash('sha256').update(JSON.stringify(canonicalPrices)).digest('hex');
+    return { prices: parsed, catalogById, version };
 };
 
 const ensureOrdersStorage = () => {
@@ -247,6 +248,17 @@ app.get('/health', (_req, res) => {
     res.json({ ok: true });
 });
 
+app.get('/api/prices', (_req, res) => {
+    res.set('Cache-Control', 'no-store');
+    try {
+        const { prices, version } = readPriceCatalog();
+        return res.json({ prices, version });
+    } catch (error) {
+        console.error('Price catalog error:', error);
+        return res.status(503).json({ error: 'Price catalog unavailable' });
+    }
+});
+
 app.get('/api/orders', (_req, res) => {
     try {
         ensureOrdersStorage();
@@ -281,16 +293,19 @@ app.post('/api/create-checkout-session', async (req, res) => {
             return res.status(400).json({ error: 'Select a valid shipping country.' });
         }
 
-        const catalog = readPriceCatalog();
+        const { catalogById: catalog, version } = readPriceCatalog();
+        if (typeof req.body?.priceVersion !== 'string' || req.body.priceVersion !== version) {
+            return res.status(409).json({ error: 'Prices changed', code: 'PRICES_CHANGED' });
+        }
         const lineItems = [];
 
         bodyItems.forEach((item) => {
             const id = String(item?.id || '');
             const qty = Math.max(0, Number.parseInt(String(item?.qty || '0'), 10));
-            if (!id || qty <= 0) return;
+            if (!id || qty <= 0) throw new Error('Invalid checkout item');
 
             const product = catalog[id];
-            if (!product || product.price <= 0) return;
+            if (!product) throw new Error('Unknown checkout product');
 
             lineItems.push({
                 quantity: qty,

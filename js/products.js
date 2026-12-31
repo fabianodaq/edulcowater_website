@@ -18,7 +18,6 @@ const products = {
         description_pt: 'Controlador multifunções Wi-Fi para calha DIN, concebido para tratamento de água, hidroponia, aquários, piscinas, sistemas solares térmicos, aplicações HVAC e automação de processos.',
         description_zh: '适用于 DIN 导轨安装的多功能 Wi-Fi 控制器，可用于水处理、水培、鱼缸、泳池、太阳能热系统、HVAC 应用和过程自动化。',
         cardImage: 'industrial.jpg',
-        price: 55,
         detailImages: [ '../assets/products/industrial-detail-1.png', '../assets/products/industrial-detail-2.png'],
         manual: 'https://github.com/fabianodaq/EdulcoWaterDocs/blob/main/Manuals/EDULCOWATER_INDUSTRIAL.pdf',
         specs: {
@@ -62,7 +61,6 @@ const products = {
         description_pt: 'Controlador multifunções Wi-Fi de parede para tratamento de água, hidroponia, aquários, piscinas, sistemas solares térmicos, aplicações HVAC e automação, com duas bombas doseadoras integradas e uma saída USB-A.',
         description_zh: '壁挂式多功能 Wi-Fi 控制器，适用于水处理、水培、鱼缸、泳池、太阳能热系统、HVAC 应用和过程自动化，配备两台内置加药泵和一个 USB-A 输出。',
         cardImage: 'premium.jpg',
-        price: 80,
         detailImages: [ '../assets/products/premium-detail-1.jpg', '../assets/products/premium-detail-2.jpg'],
         manual: 'https://github.com/fabianodaq/EdulcoWaterDocs/blob/main/Manuals/EDULCOWATER_PREMIUM.pdf',
         specs: {
@@ -105,7 +103,6 @@ const products = {
         description_pt: 'Controlador central para construir um sistema flexível de acordo com as necessidades de qualidade da água e dosagem.',
         description_zh: '用于根据水质和加药需求构建灵活系统的中央控制器。',
         cardImage: 'modular-controller.jpg',
-        price: 60,
         detailImages: [ '../assets/products/modular-controller-detail-1.jpg', '../assets/products/modular-controller-detail-2.png'],
         manual: 'https://github.com/fabianodaq/EdulcoWaterDocs/blob/main/Manuals/EDULCOWATER_MODULAR.pdf',
         specs: {
@@ -148,7 +145,6 @@ const products = {
         description_pt: 'Módulo de expansão com entrada de controlo USB-A, concebido para adicionar e controlar uma tomada elétrica comutada num sistema modular.',
         description_zh: '带 USB-A 控制输入的扩展模块，可在模块化系统中增加和控制一个开关电源插座。',
         cardImage: 'modular-plug.png',
-        price: 40,
         detailImages: [ '../assets/products/modular-plug-detail-1.jpg', '../assets/products/modular-plug-detail-2.jpg'],
         manual: 'https://github.com/fabianodaq/EdulcoWaterDocs/blob/main/Manuals/EDULCOWATER_MODULAR.pdf',
         specs: {
@@ -179,7 +175,6 @@ const products = {
         description_pt: 'Módulo de expansão com entrada USB-A e bomba doseadora peristáltica integrada de 60 ml/min para um controlo preciso em sistemas modulares.',
         description_zh: '带 USB-A 控制输入和 60 ml/min 蠕动加药泵的扩展模块，可在模块化系统中实现精准控制。',
         cardImage: 'modular-pump60.png',
-        price: 45,
         detailImages: [ '../assets/products/modular-pump60-detail-1.jpg', '../assets/products/modular-pump60-detail-2.jpg'],
         manual: 'https://github.com/fabianodaq/EdulcoWaterDocs/blob/main/Manuals/EDULCOWATER_MODULAR.pdf',
         specs: {
@@ -210,7 +205,6 @@ const products = {
         description_pt: 'Módulo de expansão com entrada USB-A e bomba doseadora peristáltica integrada de 180 ml/min para uma dosagem fiável em sistemas modulares.',
         description_zh: '带 USB-A 控制输入和 180 ml/min 蠕动加药泵的扩展模块，可在模块化系统中实现可靠加药。',
         cardImage: 'modular-pump180.jpg',
-        price: 55,
         detailImages: [ '../assets/products/modular-pump180-detail-1.jpg', '../assets/products/modular-pump180-detail-2.jpg'],
         manual: 'https://github.com/fabianodaq/EdulcoWaterDocs/blob/main/Manuals/EDULCOWATER_MODULAR.pdf',
         specs: {
@@ -241,7 +235,6 @@ const products = {
         description_pt: 'Módulo de expansão com entrada USB-A e bomba doseadora peristáltica integrada de 500 ml/min para sistemas modulares de maior capacidade.',
         description_zh: '带 USB-A 控制输入和 500 ml/min 蠕动加药泵的扩展模块，适用于大容量模块化水系统。',
         cardImage: 'modular-pump500.jpg',
-        price: 75,
         detailImages: [ '../assets/products/modular-pump500-detail-1.jpg', '../assets/products/modular-pump500-detail-2.jpg'],
         manual: 'https://github.com/fabianodaq/EdulcoWaterDocs/blob/main/Manuals/EDULCOWATER_MODULAR.pdf',
         specs: {
@@ -272,7 +265,6 @@ const products = {
         description_pt: 'Uma tomada Wi-Fi independente para monitorizar pH e ORP, bem como a condutividade elétrica (EC, com valores de TDS e salinidade) e a temperatura analógica (0–150°C), dependendo das sondas ligadas. A saída de relé pode controlar uma carga ligada através de controlo ON-OFF com histerese, lógica positiva ou negativa e temporizador associado. Pode ser gerida através do servidor web integrado, ligada a um PLC ou integrada em sistemas Smart Home para monitorizar e controlar a qualidade da água.',
         description_zh: '独立式 Wi-Fi 插座，可监测 pH 和 ORP，以及电导率（EC，并显示 TDS 和盐度）和模拟温度（0–150°C），具体取决于所连接的探头。其继电器输出可通过带迟滞的开关控制、正/反逻辑和关联定时器控制连接的负载。设备可通过内置 Web 服务器管理，也可连接 PLC 或集成到智能家居系统中，用于监测和控制水质。',
         cardImage: 'smart-plug.jpg',
-        price: 57,
         detailImages: [ '../assets/products/smart-plug-detail-1.jpg', '../assets/products/smart-plug-detail-2.jpg'],
         manual: 'https://github.com/fabianodaq/EdulcoWaterDocs/blob/main/Manuals/EDULCOWATER_MODULAR.pdf',
         specs: {
@@ -307,7 +299,6 @@ const products = {
         description_pt: 'Dispositivo Wi-Fi independente para medir pH e ORP e dosear produtos de tratamento através da sua bomba peristáltica integrada de 60 ml/min.',
         description_zh: '独立式 Wi-Fi 设备，可测量 pH 和 ORP，并通过内置的 60 ml/min 蠕动泵投加处理药剂。',
         cardImage: 'smart-pump-60.jpg',
-        price: 60,
         detailImages: [ '../assets/products/smart-pump-60-detail-1.jpg', '../assets/products/smart-pump-60-detail-2.jpg'],
         manual: 'https://github.com/fabianodaq/EdulcoWaterDocs/blob/main/Manuals/EDULCOWATER_MODULAR.pdf',
         specs: {
@@ -338,7 +329,6 @@ const products = {
         description_pt: 'Dispositivo Wi-Fi independente para medir pH e ORP e dosear produtos de tratamento através da sua bomba peristáltica integrada de 180 ml/min.',
         description_zh: '独立式 Wi-Fi 设备，可测量 pH 和 ORP，并通过内置的 180 ml/min 蠕动泵投加处理药剂。',
         cardImage: 'smart-pump-180.jpg',
-        price: 65,
         detailImages: [ '../assets/products/smart-pump-180-detail-1.jpg', '../assets/products/smart-pump-180-detail-2.jpg'],
         manual: 'https://github.com/fabianodaq/EdulcoWaterDocs/blob/main/Manuals/EDULCOWATER_MODULAR.pdf',
         specs: {
@@ -369,7 +359,6 @@ const products = {
         description_pt: 'Dispositivo Wi-Fi independente para medir pH e ORP e dosear produtos de tratamento através da sua bomba peristáltica integrada de 500 ml/min.',
         description_zh: '独立式 Wi-Fi 设备，可测量 pH 和 ORP，并通过内置的 500 ml/min 蠕动泵投加处理药剂。',
         cardImage: 'smart-pump-500.jpg',
-        price: 75,
         detailImages: [ '../assets/products/smart-pump-500-detail-1.jpg', '../assets/products/smart-pump-500-detail-2.jpg'],
         manual: 'https://github.com/fabianodaq/EdulcoWaterDocs/blob/main/Manuals/EDULCOWATER_MODULAR.pdf',
         specs: {
@@ -405,7 +394,6 @@ const products = {
         description_pt: 'Módulo sensor Wi-Fi inteligente sem relés para monitorizar pH, ORP, condutividade elétrica (EC, com valores de TDS e salinidade), temperatura digital (0–80°C) e temperatura analógica (0–150°C). Oferece acesso Arduino, Wi-Fi, integração Smart Home e automação e uma saída USB-A para um acessório modular.',
         description_zh: '智能 Wi-Fi 传感器模块，不带继电器，可监测 pH、ORP、电导率（EC，含 TDS 和盐度读数）、数字温度（0–80°C）和模拟温度（0–150°C）。提供 Arduino 接口、Wi-Fi、智能家居和自动化集成，以及一个用于模块化配件的 USB-A 输出。',
         cardImage: 'smart-sens.jpg',
-        price: 40,
         detailImages: [ '../assets/products/smart-sens-detail-1.jpg', '../assets/products/smart-sens-detail-2.jpg'],
         manual: 'https://github.com/fabianodaq/EdulcoWaterDocs/blob/main/Manuals/EDULCOWATER_SMART_SENS.pdf',
         specs: {
@@ -441,7 +429,6 @@ const products = {
         description_pt: 'Elétrodo de pH com conector BNC para análise de água em laboratório, aquários e hidroponia.',
         description_zh: '带 BNC 接头的 pH 电极，适用于实验室、鱼缸和水培水质分析。',
         cardImage: 'probe-ph.png',
-        price: 15,
         detailImages: [ '../assets/products/probe-ph-detail-1.png', '../assets/products/probe-ph-detail-2.png'],
         manual: null,
         specs: {
@@ -465,7 +452,6 @@ const products = {
         description_pt: 'Elétrodo ORP com conector BNC para análise de água em laboratório, aquários e hidroponia.',
         description_zh: '带 BNC 接头的 ORP 电极，适用于实验室、鱼缸和水培水质分析。',
         cardImage: 'probe-orp.png',
-        price: 25,
         detailImages: [ '../assets/products/probe-orp-detail-1.png', '../assets/products/probe-orp-detail-2.png'],
         manual: null,
         specs: {
@@ -489,7 +475,6 @@ const products = {
         description_pt: 'Sonda de EC, TDS e salinidade com conector DC Jack.',
         description_zh: '带 DC Jack 接头的 EC、TDS 和盐度探头。',
         cardImage: 'probe-ec-DC.png',
-        price: 20,
         detailImages: [ '../assets/products/probe-ec-DC-detail-1.png', '../assets/products/probe-ec-DC-detail-2.png'],
         manual: null,
         specs: {
@@ -513,7 +498,6 @@ const products = {
         description_pt: 'Sonda de EC, TDS e salinidade com bloco de terminais.',
         description_zh: '带端子排的 EC、TDS 和盐度探头。',
         cardImage: 'probe-ec-TB.png',
-        price: 20,
         detailImages: [ '../assets/products/probe-ec-TB-detail-1.png', '../assets/products/probe-ec-TB-detail-2.png'],
         manual: null,
         specs: {
@@ -537,7 +521,6 @@ const products = {
         description_pt: 'Sonda analógica de temperatura à prova de água com conector DC Jack.',
         description_zh: '带 DC Jack 接头的防水模拟温度探头。',
         cardImage: 'probe-ntc-DC.png',
-        price: 10,
         detailImages: [ '../assets/products/probe-ntc-DC-detail-1.png', '../assets/products/probe-ntc-DC-detail-2.png'],
         manual: null,
         specs: {
@@ -561,7 +544,6 @@ const products = {
         description_pt: 'Sonda analógica de temperatura à prova de água com bloco de terminais.',
         description_zh: '带端子排的防水模拟温度探头。',
         cardImage: 'probe-ntc-TB.png',
-        price: 10,
         detailImages: [ '../assets/products/probe-ntc-TB-detail-1.png', '../assets/products/probe-ntc-TB-detail-2.png'],
         manual: null,
         specs: {
@@ -585,7 +567,6 @@ const products = {
         description_pt: 'Sonda analógica de temperatura à prova de água com bloco de terminais para uma gama de medição alargada.',
         description_zh: '带端子排的防水高温模拟温度探头，适用于更宽的测量范围。',
         cardImage: 'probe-ntc-ht-TB.png',
-        price: 10,
         detailImages: [ '../assets/products/probe-ntc-ht-TB-detail-1.png', '../assets/products/probe-ntc-ht-TB-detail-2.png'],
         manual: null,
         specs: {
@@ -609,7 +590,6 @@ const products = {
         description_pt: 'Sonda analógica de temperatura à prova de água com conector DC Jack para uma gama de medição alargada.',
         description_zh: '带 DC Jack 接头的防水高温模拟温度探头，适用于更宽的测量范围。',
         cardImage: 'probe-ntc-ht-DC.png',
-        price: 10,
         detailImages: [ '../assets/products/probe-ntc-ht-DC-detail-1.png', '../assets/products/probe-ntc-ht-DC-detail-2.png'],
         manual: null,
         specs: {
@@ -633,7 +613,6 @@ const products = {
         description_pt: 'Sonda digital de temperatura à prova de água com conector DC Jack.',
         description_zh: '带 DC Jack 接头的防水数字温度探头。',
         cardImage: 'probe-ds18-DC.png',
-        price: 10,
         detailImages: [ '../assets/products/probe-ds18-DC-detail-1.png', '../assets/products/probe-ds18-DC-detail-2.png'],
         manual: null,
         specs: {
@@ -657,7 +636,6 @@ const products = {
         description_pt: 'Sonda digital de temperatura à prova de água com bloco de terminais.',
         description_zh: '带端子排的防水数字温度探头。',
         cardImage: 'probe-ds18-TB.png',
-        price: 10,
         detailImages: [ '../assets/products/probe-ds18-TB-detail-1.png', '../assets/products/probe-ds18-TB-detail-2.png'],
         manual: null,
         specs: {
@@ -685,7 +663,6 @@ const products = {
         description_pt: 'Sonda digital de humidade com conector DC Jack',
         description_zh: '带 DC Jack 接头的数字湿度探头',
         cardImage: 'probe-hum-DC.png',
-        price: 10,
         detailImages: [ '../assets/products/probe-hum-DC-detail-1.png', '../assets/products/probe-hum-DC-detail-2.png'],
         manual: null,
         specs: {
@@ -713,7 +690,6 @@ const products = {
         description_pt: 'Sonda digital de humidade com bloco de terminais',
         description_zh: '带端子排的数字湿度探头',
         cardImage: 'probe-hum-TB.png',
-        price: 10,
         detailImages: [ '../assets/products/probe-hum-TB-detail-1.png', '../assets/products/probe-hum-TB-detail-2.png'],
         manual: null,
         specs: {
@@ -1296,9 +1272,10 @@ const loadProductCards = () => {
         const localizedShortDescription = product[`shortDescription_${language.toLowerCase()}`] || product.shortDescription;
         productCard.querySelector('.product-short-description').textContent = localizedShortDescription;
 
-        productCard.querySelector('.product-price').textContent = product.price === undefined
-            ? ''
-            : `Price: € ${Number(product.price).toFixed(2).replace('.', ',')}`;
+        const price = window.EDULCO_PRICES?.get(productName);
+        productCard.querySelector('.product-price').textContent = price == null
+            ? '—'
+            : `${window.EDULCO_PRICES.messages().price}: € ${price.toFixed(2).replace('.', ',')}`;
 
         const image = document.createElement('img');
         image.src = `../assets/products/${product.cardImage}`;
@@ -1439,3 +1416,14 @@ document.addEventListener('keydown', (event) => {
 
 // Render cards from the product data.
 loadProductCards();
+if (document.querySelector('.product-card')) {
+    window.EDULCO_PRICES.subscribe(() => {
+        document.querySelectorAll('.product-card').forEach((card) => {
+            const name = card.querySelector('.add-to-cart').dataset.product;
+            const price = window.EDULCO_PRICES.get(name);
+            card.querySelector('.product-price').textContent = price === null
+                ? '—'
+                : `${window.EDULCO_PRICES.messages().price}: € ${price.toFixed(2).replace('.', ',')}`;
+        });
+    });
+}
