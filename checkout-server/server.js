@@ -6,7 +6,7 @@ import Stripe from 'stripe';
 import dotenv from 'dotenv';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { sendAffiliateEmail } from './affiliate-email.js';
+import { sendAffiliateEmail, sendOrderEmail } from './affiliate-email.js';
 
 dotenv.config();
 
@@ -182,6 +182,7 @@ const createOrderRecordFromSession = (session, webhookEventId) => {
         webhookEventId,
         customerNotificationStatus: 'pending',
         paymentIntentId: typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id || null,
+        orderEmailStatus: 'pending',
         affiliateEmailStatus: session.metadata?.discountCode ? 'pending' : null,
         metadata: session.metadata || {}
     };
@@ -193,7 +194,9 @@ const processCheckoutCompleted = async (session, eventId) => {
 
     const discountCode = fullSession.metadata?.discountCode;
     const existing = readOrders().find((entry) => entry?.id === session.id);
-    if (existing && (!discountCode || existing.affiliateEmailStatus === 'sent')) return;
+    const needsOrderEmail = !existing || existing.orderEmailStatus !== 'sent';
+    const needsAffiliateEmail = !!discountCode && (!existing || existing.affiliateEmailStatus !== 'sent');
+    if (!needsOrderEmail && !needsAffiliateEmail) return;
 
     const lineItems = [];
     let startingAfter;
@@ -212,14 +215,29 @@ const processCheckoutCompleted = async (session, eventId) => {
     const order = createOrderRecordFromSession(fullSession, eventId);
     if (!existing) appendOrderRecord(order);
 
-    if (!discountCode) return;
     if (!order.customerEmail || !order.paymentIntentId || !order.shippingAddress) {
-        throw new Error('Paid affiliate order is missing required customer or payment details');
+        throw new Error('Paid order is missing required customer or payment details');
     }
-    const match = readPartnerDiscount(discountCode);
-    if (!match) throw new Error('Affiliate code not found in partner catalog');
-    const messageId = await sendAffiliateEmail(order, match.partner);
-    updateOrderRecord(order.id, { affiliateEmailStatus: 'sent', affiliateEmailMessageId: messageId });
+    const errors = [];
+    if (needsOrderEmail) {
+        try {
+            const messageId = await sendOrderEmail(order);
+            updateOrderRecord(order.id, { orderEmailStatus: 'sent', orderEmailMessageId: messageId });
+        } catch (error) {
+            errors.push(error);
+        }
+    }
+    if (needsAffiliateEmail) {
+        try {
+            const match = readPartnerDiscount(discountCode);
+            if (!match) throw new Error('Affiliate code not found in partner catalog');
+            const messageId = await sendAffiliateEmail(order, match.partner);
+            updateOrderRecord(order.id, { affiliateEmailStatus: 'sent', affiliateEmailMessageId: messageId });
+        } catch (error) {
+            errors.push(error);
+        }
+    }
+    if (errors.length) throw new AggregateError(errors, 'Order notification failed');
 };
 
 const handleCheckoutCompleted = (session, eventId) => {

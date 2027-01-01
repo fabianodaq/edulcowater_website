@@ -34,7 +34,7 @@ test('checkout validates discounts and sends matching unit prices and shipping t
     const sentEmails = [];
     const gmailIds = new Map();
     const paymentStatuses = new Map();
-    let rejectNextEmail = false;
+    let rejectSubject = null;
     let server;
 
     t.after(async () => {
@@ -116,11 +116,11 @@ test('checkout validates discounts and sends matching unit prices and shipping t
             return Response.json(id ? { messages: [{ id }] } : {});
         }
         if (address === 'https://gmail.googleapis.com/gmail/v1/users/me/messages/send') {
-            if (rejectNextEmail) {
-                rejectNextEmail = false;
+            const message = Buffer.from(JSON.parse(options.body).raw, 'base64url').toString('utf8');
+            if (rejectSubject && message.includes(`Subject: ${rejectSubject}`)) {
+                rejectSubject = null;
                 return new Response('', { status: 503 });
             }
-            const message = Buffer.from(JSON.parse(options.body).raw, 'base64url').toString('utf8');
             const messageId = message.match(/^Message-ID:\s*(.+)$/im)?.[1].trim();
             assert.ok(messageId);
             const id = `gmail_mock_${sentEmails.length}`;
@@ -210,36 +210,40 @@ test('checkout validates discounts and sends matching unit prices and shipping t
         if (index === 0) assert.equal(order.metadata.discountCode, 'test-partner');
         else assert.equal(Object.hasOwn(order.metadata, 'discountCode'), false);
     }
-    assert.equal(sentEmails.length, 1);
-    assert.match(sentEmails[0], /Subject: StripeAffilaiteOrder/);
+    assert.equal(sentEmails.length, 3);
+    assert.match(sentEmails[0], /Subject: StripeNewOrder/);
     assert.match(sentEmails[0], /To: edulcowater\.mailer@gmail\.com/);
     assert.match(sentEmails[0], /test@example\.test/);
     assert.match(sentEmails[0], /Industrial x 2: EUR 99\.00/);
     assert.match(sentEmails[0], /Shipping: EUR 6\.90/);
     assert.match(sentEmails[0], /Total paid: EUR 177\.90/);
     assert.match(sentEmails[0], /Applied discount code: test-partner/);
-    assert.match(sentEmails[0], /"future_field": "future-value"/);
-    assert.match(sentEmails[0], /"code": "test-partner"/);
+    assert.match(sentEmails[1], /Subject: StripeAffilaiteOrder/);
+    assert.match(sentEmails[1], /"future_field": "future-value"/);
+    assert.match(sentEmails[1], /"code": "test-partner"/);
+    assert.match(sentEmails[2], /Subject: StripeNewOrder/);
+    assert.doesNotMatch(sentEmails[2], /Applied discount code:/);
 
     response = await webhook(0);
     assert.equal(response.status, 200);
-    assert.equal(sentEmails.length, 1);
+    assert.equal(sentEmails.length, 3);
 
     paymentStatuses.set('cs_mock_2', 'unpaid');
     response = await webhook(2);
     assert.equal(response.status, 200);
-    assert.equal(sentEmails.length, 1);
+    assert.equal(sentEmails.length, 3);
     paymentStatuses.set('cs_mock_2', 'paid');
-    rejectNextEmail = true;
+    rejectSubject = 'StripeAffilaiteOrder';
     response = await webhook(2, 'checkout.session.async_payment_succeeded');
     assert.equal(response.status, 500);
-    assert.equal(sentEmails.length, 1);
+    assert.equal(sentEmails.length, 4);
     let orderAfterFailure = (await (await fetch(`${base}/api/orders`)).json())
         .find((entry) => entry.id === 'cs_mock_2');
+    assert.equal(orderAfterFailure.orderEmailStatus, 'sent');
     assert.equal(orderAfterFailure.affiliateEmailStatus, 'pending');
     response = await webhook(2, 'checkout.session.async_payment_succeeded');
     assert.equal(response.status, 200);
-    assert.equal(sentEmails.length, 2);
+    assert.equal(sentEmails.length, 5);
     orderAfterFailure = (await (await fetch(`${base}/api/orders`)).json())
         .find((entry) => entry.id === 'cs_mock_2');
     assert.equal(orderAfterFailure.affiliateEmailStatus, 'sent');
@@ -247,6 +251,26 @@ test('checkout validates discounts and sends matching unit prices and shipping t
     fs.unlinkSync(path.join(tempDirectory, 'data', 'orders.json'));
     response = await webhook(0);
     assert.equal(response.status, 200);
-    assert.equal(sentEmails.length, 2, 'Previously sent Gmail message prevents a duplicate after storage loss');
+    assert.equal(sentEmails.length, 5, 'Previously sent Gmail messages prevent duplicates after storage loss');
+
+    response = await post({ ...body, items: [{ id: 'hum-tb', qty: 1 }, { id: 'hum-dcjack', qty: 1 }] });
+    assert.equal(response.status, 200);
+    assert.deepEqual(sentSessions[3].line_items.map((item) => item.price_data.unit_amount), [180, 180, 690]);
+    rejectSubject = 'StripeNewOrder';
+    response = await webhook(3);
+    assert.equal(response.status, 500);
+    assert.equal(sentEmails.length, 6);
+    assert.match(sentEmails[5], /Subject: StripeAffilaiteOrder/);
+    orderAfterFailure = (await (await fetch(`${base}/api/orders`)).json())
+        .find((entry) => entry.id === 'cs_mock_3');
+    assert.equal(orderAfterFailure.orderEmailStatus, 'pending');
+    assert.equal(orderAfterFailure.affiliateEmailStatus, 'sent');
+    response = await webhook(3);
+    assert.equal(response.status, 200);
+    assert.equal(sentEmails.length, 7);
+    assert.match(sentEmails[6], /Subject: StripeNewOrder/);
+    response = await webhook(3);
+    assert.equal(response.status, 200);
+    assert.equal(sentEmails.length, 7);
 
 });

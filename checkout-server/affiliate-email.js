@@ -10,7 +10,7 @@ const googleRequest = async (url, options, label) => {
 
 const currency = (cents, code) => `${code.toUpperCase()} ${(cents / 100).toFixed(2)}`;
 
-export const sendAffiliateEmail = async (order, partner) => {
+const sendEmail = async (order, subject, kind, lines) => {
     const clientId = process.env.GOOGLE_OAUTH_CLIENT_ID;
     const clientSecret = process.env.GOOGLE_OAUTH_CLIENT_SECRET;
     const refreshToken = process.env.GOOGLE_OAUTH_REFRESH_TOKEN;
@@ -37,7 +37,7 @@ export const sendAffiliateEmail = async (order, partner) => {
         throw new Error('Gmail OAuth account does not match the configured mailbox');
     }
 
-    const messageId = `<affiliate.${order.id}@edulcowater.com>`;
+    const messageId = `<${kind}.${order.id}@edulcowater.com>`;
     const search = new URLSearchParams({ q: `rfc822msgid:${messageId}`, labelIds: 'SENT', maxResults: '1' });
     const existing = await googleRequest(`https://gmail.googleapis.com/gmail/v1/users/me/messages?${search}`, {
         headers
@@ -50,32 +50,10 @@ export const sendAffiliateEmail = async (order, partner) => {
         return existing.messages[0].id;
     }
 
-    const address = order.shippingAddress || {};
-    const shippingAddress = [address.line1, address.line2, address.postal_code, address.city, address.state, address.country]
-        .filter(Boolean).join(', ');
-    const lines = [
-        'NEW AFFILIATE ORDER',
-        '',
-        'Customer:',
-        `Name: ${order.shippingName || order.customerName || ''}`,
-        `Email: ${order.customerEmail}`,
-        `Shipping address: ${shippingAddress}`,
-        '',
-        'Order:',
-        ...order.items.map((item) => `${item.name} x ${item.quantity}: ${currency(item.amountTotalCents, order.currency)}`),
-        `Shipping: ${currency(order.shippingAmountCents, order.currency)}`,
-        `Total paid: ${currency(order.amountTotalCents, order.currency)}`,
-        `Stripe payment ID: ${order.paymentIntentId}`,
-        `Stripe checkout session ID: ${order.id}`,
-        `Applied discount code: ${order.metadata.discountCode}`,
-        '',
-        'Partner data:',
-        JSON.stringify(partner, null, 2)
-    ];
     const message = await new MailComposer({
         from: mailbox,
         to: mailbox,
-        subject: 'StripeAffilaiteOrder',
+        subject,
         messageId,
         text: lines.join('\n')
     }).compile().build();
@@ -88,3 +66,38 @@ export const sendAffiliateEmail = async (order, partner) => {
     if (!result.id) throw new Error('Gmail did not confirm acceptance of the email');
     return result.id;
 };
+
+const orderDetails = (order) => {
+    const address = order.shippingAddress || {};
+    const shippingAddress = [address.line1, address.line2, address.postal_code, address.city, address.state, address.country]
+        .filter(Boolean).join(', ');
+    return [
+        '',
+        'Customer:',
+        `Name: ${order.shippingName || order.customerName || ''}`,
+        `Email: ${order.customerEmail}`,
+        `Shipping address: ${shippingAddress}`,
+        '',
+        'Order:',
+        ...order.items.map((item) => `${item.name} x ${item.quantity}: ${currency(item.amountTotalCents, order.currency)}`),
+        `Shipping: ${currency(order.shippingAmountCents, order.currency)}`,
+        `Total paid: ${currency(order.amountTotalCents, order.currency)}`,
+        `Stripe payment ID: ${order.paymentIntentId}`,
+        `Stripe checkout session ID: ${order.id}`
+    ];
+};
+
+export const sendOrderEmail = (order) => sendEmail(order, 'StripeNewOrder', 'order', [
+    'NEW ORDER',
+    ...orderDetails(order),
+    ...(order.metadata.discountCode ? [`Applied discount code: ${order.metadata.discountCode}`] : [])
+]);
+
+export const sendAffiliateEmail = (order, partner) => sendEmail(order, 'StripeAffilaiteOrder', 'affiliate', [
+    'NEW AFFILIATE ORDER',
+    ...orderDetails(order),
+    `Applied discount code: ${order.metadata.discountCode}`,
+    '',
+    'Partner data:',
+    JSON.stringify(partner, null, 2)
+]);

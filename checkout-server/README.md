@@ -89,9 +89,14 @@ the displayed discount.
 - The webhook handles both `checkout.session.completed` and delayed successful payments.
 - Existing customer and order-agent notifications are unchanged.
 
-## Affiliate notification
+## Order and affiliate notifications
 
-For a confirmed paid checkout with a discount code, the webhook sends one email
+For every confirmed paid checkout, the webhook sends an email from and to
+`edulcowater.mailer@gmail.com` with subject `StripeNewOrder` and the customer,
+order, shipping and payment details. When a discount code is applied, this
+message also includes the code. No order email is sent before payment succeeds.
+
+For a confirmed paid checkout with a discount code, the webhook also sends an email
 from and to `edulcowater.mailer@gmail.com`, with subject `StripeAffilaiteOrder`,
 order details and the complete matching partner object. No affiliate email is
 sent without a code or before payment succeeds. The partner data is read from
@@ -105,9 +110,12 @@ and sending (the existing `gmail.modify` scope supports both). Never commit or
 share the credentials. A Gmail OAuth app in Testing may require renewing its
 refresh token after seven days.
 
-The webhook returns an error when sending fails so Stripe can retry. A sent
-message ID is recorded and Gmail Sent is checked using a stable message ID to
-reduce duplicate notifications on retries. This is not an exactly-once
+The two notifications are attempted independently, and the webhook returns an
+error when either required email fails so Stripe can retry. Each sent message ID
+is recorded and Gmail Sent is checked using a stable message ID to reduce
+duplicate notifications on retries. Retrying an older checkout event after this
+feature is deployed may send its previously absent `StripeNewOrder` email.
+This is not an exactly-once
 guarantee: Gmail acceptance and search can be delayed, and Render Free loses
 local order records on restart or deployment. Monitor Stripe webhook failures
 and Gmail delivery; manual review may be needed after ambiguous send failures.
