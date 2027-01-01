@@ -6,6 +6,7 @@ import Stripe from 'stripe';
 import dotenv from 'dotenv';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { sendAffiliateEmail } from './affiliate-email.js';
 
 dotenv.config();
 
@@ -16,7 +17,7 @@ const port = Number.parseInt(process.env.PORT || '4242', 10);
 const siteBaseUrl = process.env.SITE_BASE_URL || 'http://127.0.0.1:5500';
 const stripeSecret = process.env.STRIPE_SECRET_KEY || '';
 const stripeWebhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
-const activeNotificationJobs = new Set();
+const activeNotificationJobs = new Map();
 
 if (!stripeSecret) {
     console.error('Missing STRIPE_SECRET_KEY in environment.');
@@ -91,7 +92,7 @@ const readPartnerDiscount = (code) => {
 
     const discounts = catalog.partners.flatMap((partner) => {
         if (!partner || !Array.isArray(partner.discount)) throw new Error('Invalid partner discounts');
-        return partner.discount.map((discount) => ({ discount, company: partner.company }));
+        return partner.discount.map((discount) => ({ discount, partner }));
     });
     const matches = discounts.filter(({ discount }) => {
         if (!discount || typeof discount.code !== 'string' || !discount.code.trim()
@@ -103,10 +104,10 @@ const readPartnerDiscount = (code) => {
     });
     if (matches.length > 1) throw new Error('Duplicate discount code');
     if (matches.length === 0) return null;
-    if (typeof matches[0].company !== 'string' || !matches[0].company.trim()) {
+    if (typeof matches[0].partner.company !== 'string' || !matches[0].partner.company.trim()) {
         throw new Error('Missing partner company');
     }
-    return matches[0].discount;
+    return matches[0];
 };
 
 const ensureOrdersStorage = () => {
@@ -119,28 +120,23 @@ const ensureOrdersStorage = () => {
     }
 };
 
-const appendOrderRecord = (record) => {
+const readOrders = () => {
     ensureOrdersStorage();
-    const raw = fs.readFileSync(ordersFilePath, 'utf8');
-    let parsed = [];
+    const parsed = JSON.parse(fs.readFileSync(ordersFilePath, 'utf8'));
+    if (!Array.isArray(parsed)) throw new Error('Invalid order storage');
+    return parsed;
+};
 
-    try {
-        parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) {
-            parsed = [];
-        }
-    } catch {
-        parsed = [];
-    }
-
+const appendOrderRecord = (record) => {
+    const parsed = readOrders();
     parsed.push(record);
     fs.writeFileSync(ordersFilePath, JSON.stringify(parsed, null, 2), 'utf8');
 };
 
 const updateOrderRecord = (orderId, changes) => {
-    const orders = JSON.parse(fs.readFileSync(ordersFilePath, 'utf8'));
-    const order = Array.isArray(orders) ? orders.find((entry) => entry?.id === orderId) : null;
-    if (!order) return null;
+    const orders = readOrders();
+    const order = orders.find((entry) => entry?.id === orderId);
+    if (!order) throw new Error('Order not found');
 
     Object.assign(order, changes, { updatedAt: new Date().toISOString() });
     fs.writeFileSync(ordersFilePath, JSON.stringify(orders, null, 2), 'utf8');
@@ -185,43 +181,52 @@ const createOrderRecordFromSession = (session, webhookEventId) => {
         updatedAt: new Date().toISOString(),
         webhookEventId,
         customerNotificationStatus: 'pending',
+        paymentIntentId: typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id || null,
+        affiliateEmailStatus: session.metadata?.discountCode ? 'pending' : null,
         metadata: session.metadata || {}
     };
 };
 
-const handleCheckoutCompleted = async (session, eventId) => {
-    if (activeNotificationJobs.has(session.id)) {
-        return;
-    }
+const processCheckoutCompleted = async (session, eventId) => {
+    const fullSession = await stripe.checkout.sessions.retrieve(session.id);
+    if (fullSession.payment_status !== 'paid') return;
 
-    activeNotificationJobs.add(session.id);
+    const discountCode = fullSession.metadata?.discountCode;
+    const existing = readOrders().find((entry) => entry?.id === session.id);
+    if (existing && (!discountCode || existing.affiliateEmailStatus === 'sent')) return;
 
-    try {
-        const existingRaw = fs.existsSync(ordersFilePath)
-            ? fs.readFileSync(ordersFilePath, 'utf8')
-            : '[]';
-
-        let existing = [];
-        try {
-            existing = JSON.parse(existingRaw);
-            if (!Array.isArray(existing)) {
-                existing = [];
-            }
-        } catch {
-            existing = [];
-        }
-
-        const existingOrder = existing.find((order) => order?.id === session.id);
-        if (existingOrder) return;
-
-        const fullSession = await stripe.checkout.sessions.retrieve(session.id, {
-            expand: ['line_items.data.price.product']
+    const lineItems = [];
+    let startingAfter;
+    do {
+        const page = await stripe.checkout.sessions.listLineItems(session.id, {
+            limit: 100,
+            ...(startingAfter ? { starting_after: startingAfter } : {})
         });
-        const order = createOrderRecordFromSession(fullSession, eventId);
-        appendOrderRecord(order);
-    } finally {
-        activeNotificationJobs.delete(session.id);
+        lineItems.push(...page.data);
+        if (page.has_more && (!page.data.length || !page.data[page.data.length - 1].id)) {
+            throw new Error('Invalid Stripe line item pagination');
+        }
+        startingAfter = page.has_more ? page.data[page.data.length - 1].id : null;
+    } while (startingAfter);
+    fullSession.line_items = { data: lineItems };
+    const order = createOrderRecordFromSession(fullSession, eventId);
+    if (!existing) appendOrderRecord(order);
+
+    if (!discountCode) return;
+    if (!order.customerEmail || !order.paymentIntentId || !order.shippingAddress) {
+        throw new Error('Paid affiliate order is missing required customer or payment details');
     }
+    const match = readPartnerDiscount(discountCode);
+    if (!match) throw new Error('Affiliate code not found in partner catalog');
+    const messageId = await sendAffiliateEmail(order, match.partner);
+    updateOrderRecord(order.id, { affiliateEmailStatus: 'sent', affiliateEmailMessageId: messageId });
+};
+
+const handleCheckoutCompleted = (session, eventId) => {
+    if (activeNotificationJobs.has(session.id)) return activeNotificationJobs.get(session.id);
+    const job = processCheckoutCompleted(session, eventId).finally(() => activeNotificationJobs.delete(session.id));
+    activeNotificationJobs.set(session.id, job);
+    return job;
 };
 
 ensureOrdersStorage();
@@ -255,9 +260,10 @@ app.post('/api/stripe-webhook', express.raw({ type: 'application/json' }), async
     try {
         if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
             const session = event.data.object;
-            void handleCheckoutCompleted(session, event.id).catch((error) => {
-                console.error('Background webhook handling error:', error);
-            });
+            if (event.type === 'checkout.session.completed' && session.payment_status === 'unpaid') {
+                return res.json({ received: true });
+            }
+            await handleCheckoutCompleted(session, event.id);
         }
 
         return res.json({ received: true });
@@ -287,13 +293,7 @@ app.get('/api/prices', (_req, res) => {
 app.get('/api/orders', (_req, res) => {
     try {
         ensureOrdersStorage();
-        const raw = fs.readFileSync(ordersFilePath, 'utf8');
-        const orders = JSON.parse(raw);
-        if (!Array.isArray(orders)) {
-            return res.json([]);
-        }
-
-        return res.json(orders);
+        return res.json(readOrders());
     } catch (error) {
         console.error('Read orders error:', error);
         return res.status(500).json({ error: 'Failed to read orders.' });
@@ -327,17 +327,19 @@ app.post('/api/create-checkout-session-v2', async (req, res) => {
             return res.status(409).json({ error: 'Prices changed', code: 'PRICES_CHANGED' });
         }
         let discountPercent = 0;
+        let discountCode = null;
         if (req.body?.discount !== null) {
             const requestedDiscount = req.body?.discount;
             if (!requestedDiscount || typeof requestedDiscount.code !== 'string' || !requestedDiscount.code.trim()
                 || typeof requestedDiscount.percent !== 'number' || !Number.isFinite(requestedDiscount.percent)) {
                 return res.status(400).json({ error: 'Invalid discount request.' });
             }
-            const discount = readPartnerDiscount(requestedDiscount.code);
-            if (!discount || discount.discount_percent !== requestedDiscount.percent) {
+            const match = readPartnerDiscount(requestedDiscount.code);
+            if (!match || match.discount.discount_percent !== requestedDiscount.percent) {
                 return res.status(409).json({ error: 'Discount changed', code: 'DISCOUNT_CHANGED' });
             }
-            discountPercent = discount.discount_percent;
+            discountPercent = match.discount.discount_percent;
+            discountCode = match.discount.code.trim();
         }
         const lineItems = [];
 
@@ -420,7 +422,8 @@ app.post('/api/create-checkout-session-v2', async (req, res) => {
                 address: String(customer.address).trim(),
                 city: String(customer.city).trim(),
                 postalCode: String(customer.postalCode).trim(),
-                country: String(customer.country).toUpperCase()
+                country: String(customer.country).toUpperCase(),
+                ...(discountCode ? { discountCode } : {})
             },
             success_url: `${siteBaseUrl}/cart/success.html?session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${siteBaseUrl}/cart/cancel.html`

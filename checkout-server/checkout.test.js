@@ -14,10 +14,16 @@ test('checkout validates discounts and sends matching unit prices and shipping t
     const originalPrepResources = Stripe.prototype._prepResources;
     const originalPort = process.env.PORT;
     const originalSecret = process.env.STRIPE_SECRET_KEY;
+    const originalWebhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+    const originalFetch = globalThis.fetch;
+    const oauthKeys = ['GOOGLE_OAUTH_CLIENT_ID', 'GOOGLE_OAUTH_CLIENT_SECRET', 'GOOGLE_OAUTH_REFRESH_TOKEN'];
+    const originalOauth = Object.fromEntries(oauthKeys.map((key) => [key, process.env[key]]));
     const partnerPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'products', 'partners.json');
     const catalogOverride = {
         partners: [{
+            partner_id: 'P-TEST',
             company: 'Test',
+            future_field: 'future-value',
             discount: [
                 { code: 'test-partner', discount_percent: 10 },
                 { code: 'rounding-test', discount_percent: 12.5 }
@@ -25,16 +31,27 @@ test('checkout validates discounts and sends matching unit prices and shipping t
         }]
     };
     let sentSessions = [];
+    const sentEmails = [];
+    const gmailIds = new Map();
+    const paymentStatuses = new Map();
+    let rejectNextEmail = false;
     let server;
 
     t.after(async () => {
         if (server) await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
         fs.readFileSync = originalReadFileSync;
         Stripe.prototype._prepResources = originalPrepResources;
+        globalThis.fetch = originalFetch;
         if (originalPort === undefined) delete process.env.PORT;
         else process.env.PORT = originalPort;
         if (originalSecret === undefined) delete process.env.STRIPE_SECRET_KEY;
         else process.env.STRIPE_SECRET_KEY = originalSecret;
+        if (originalWebhookSecret === undefined) delete process.env.STRIPE_WEBHOOK_SECRET;
+        else process.env.STRIPE_WEBHOOK_SECRET = originalWebhookSecret;
+        for (const key of oauthKeys) {
+            if (originalOauth[key] === undefined) delete process.env[key];
+            else process.env[key] = originalOauth[key];
+        }
         process.chdir(originalDirectory);
         fs.rmSync(tempDirectory, { recursive: true, force: true });
     });
@@ -52,10 +69,72 @@ test('checkout validates discounts and sends matching unit prices and shipping t
             sentSessions.push(data);
             return { url: 'https://example.test/checkout' };
         };
+        this.checkout.sessions.retrieve = async (id) => {
+            const index = Number(id.replace('cs_mock_', ''));
+            return {
+                id,
+                payment_status: paymentStatuses.get(id) || 'paid',
+                payment_intent: `pi_mock_${index}`,
+                customer_details: { email: 'test@example.test', name: 'Test Customer' },
+                shipping_details: { name: 'Test Customer', address: { line1: 'Street 1', country: 'DE' } },
+                currency: 'eur',
+                amount_total: sentSessions[index].line_items.reduce(
+                    (sum, item) => sum + item.price_data.unit_amount * item.quantity, 0
+                ),
+                metadata: sentSessions[index].metadata,
+            };
+        };
+        this.checkout.sessions.listLineItems = async (id, options) => {
+            const index = Number(id.replace('cs_mock_', ''));
+            const items = sentSessions[index].line_items.map((item, itemIndex) => ({
+                id: `li_mock_${itemIndex}`,
+                description: item.price_data.product_data.name,
+                quantity: item.quantity,
+                amount_total: item.price_data.unit_amount * item.quantity
+            }));
+            const start = options.starting_after
+                ? items.findIndex((item) => item.id === options.starting_after) + 1
+                : 0;
+            const data = items.slice(start, start + 2);
+            return {
+                has_more: start + data.length < items.length,
+                data
+            };
+        };
+    };
+    globalThis.fetch = async (url, options = {}) => {
+        const address = String(url);
+        if (address === 'https://oauth2.googleapis.com/token') {
+            return Response.json({ access_token: 'mock_access_token' });
+        }
+        if (address === 'https://gmail.googleapis.com/gmail/v1/users/me/profile') {
+            return Response.json({ emailAddress: 'edulcowater.mailer@gmail.com' });
+        }
+        if (address.startsWith('https://gmail.googleapis.com/gmail/v1/users/me/messages?')) {
+            const query = new URL(address).searchParams.get('q');
+            const id = gmailIds.get(query);
+            return Response.json(id ? { messages: [{ id }] } : {});
+        }
+        if (address === 'https://gmail.googleapis.com/gmail/v1/users/me/messages/send') {
+            if (rejectNextEmail) {
+                rejectNextEmail = false;
+                return new Response('', { status: 503 });
+            }
+            const message = Buffer.from(JSON.parse(options.body).raw, 'base64url').toString('utf8');
+            const messageId = message.match(/^Message-ID:\s*(.+)$/im)?.[1].trim();
+            assert.ok(messageId);
+            const id = `gmail_mock_${sentEmails.length}`;
+            gmailIds.set(`rfc822msgid:${messageId}`, id);
+            sentEmails.push(message);
+            return Response.json({ id });
+        }
+        return originalFetch(url, options);
     };
     process.chdir(tempDirectory);
     process.env.PORT = '0';
     process.env.STRIPE_SECRET_KEY = 'sk_test_mock';
+    process.env.STRIPE_WEBHOOK_SECRET = 'whsec_mock';
+    for (const key of oauthKeys) process.env[key] = 'test-only';
     ({ server } = await import('./server.js'));
     if (!server.listening) await once(server, 'listening');
     const base = `http://127.0.0.1:${server.address().port}`;
@@ -79,10 +158,12 @@ test('checkout validates discounts and sends matching unit prices and shipping t
         [2, 4950], [1, 7200], [1, 690]
     ]);
     assert.deepEqual(sentSessions[0].shipping_address_collection.allowed_countries, ['DE']);
+    assert.equal(sentSessions[0].metadata.discountCode, 'test-partner');
 
     response = await post({ ...body, discount: null });
     assert.equal(response.status, 200);
     assert.deepEqual(sentSessions[1].line_items.map((item) => item.price_data.unit_amount), [5500, 8000, 690]);
+    assert.equal(Object.hasOwn(sentSessions[1].metadata, 'discountCode'), false);
 
     response = await post({ ...body, discount: { code: 'rounding-test', percent: 12.5 } });
     assert.equal(response.status, 200);
@@ -105,4 +186,67 @@ test('checkout validates discounts and sends matching unit prices and shipping t
     assert.equal(response.status, 409);
     assert.equal((await response.json()).code, 'CHECKOUT_UPDATED');
     assert.equal(sentSessions.length, 3);
+
+    const stripe = new Stripe('sk_test_mock');
+    const webhook = async (index, type = 'checkout.session.completed') => {
+        const id = `cs_mock_${index}`;
+        const event = JSON.stringify({
+            id: `evt_mock_${index}`, type,
+            data: { object: { id, payment_status: paymentStatuses.get(id) || 'paid' } }
+        });
+        const signature = stripe.webhooks.generateTestHeaderString({ payload: event, secret: 'whsec_mock' });
+        return fetch(`${base}/api/stripe-webhook`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Stripe-Signature': signature },
+            body: event
+        });
+    };
+    for (const index of [0, 1]) {
+        response = await webhook(index);
+        assert.equal(response.status, 200);
+        const orders = await (await fetch(`${base}/api/orders`)).json();
+        const order = orders.find((entry) => entry.id === `cs_mock_${index}`);
+        assert.ok(order, 'Simulated webhook should save the order');
+        if (index === 0) assert.equal(order.metadata.discountCode, 'test-partner');
+        else assert.equal(Object.hasOwn(order.metadata, 'discountCode'), false);
+    }
+    assert.equal(sentEmails.length, 1);
+    assert.match(sentEmails[0], /Subject: StripeAffilaiteOrder/);
+    assert.match(sentEmails[0], /To: edulcowater\.mailer@gmail\.com/);
+    assert.match(sentEmails[0], /test@example\.test/);
+    assert.match(sentEmails[0], /Industrial x 2: EUR 99\.00/);
+    assert.match(sentEmails[0], /Shipping: EUR 6\.90/);
+    assert.match(sentEmails[0], /Total paid: EUR 177\.90/);
+    assert.match(sentEmails[0], /Applied discount code: test-partner/);
+    assert.match(sentEmails[0], /"future_field": "future-value"/);
+    assert.match(sentEmails[0], /"code": "test-partner"/);
+
+    response = await webhook(0);
+    assert.equal(response.status, 200);
+    assert.equal(sentEmails.length, 1);
+
+    paymentStatuses.set('cs_mock_2', 'unpaid');
+    response = await webhook(2);
+    assert.equal(response.status, 200);
+    assert.equal(sentEmails.length, 1);
+    paymentStatuses.set('cs_mock_2', 'paid');
+    rejectNextEmail = true;
+    response = await webhook(2, 'checkout.session.async_payment_succeeded');
+    assert.equal(response.status, 500);
+    assert.equal(sentEmails.length, 1);
+    let orderAfterFailure = (await (await fetch(`${base}/api/orders`)).json())
+        .find((entry) => entry.id === 'cs_mock_2');
+    assert.equal(orderAfterFailure.affiliateEmailStatus, 'pending');
+    response = await webhook(2, 'checkout.session.async_payment_succeeded');
+    assert.equal(response.status, 200);
+    assert.equal(sentEmails.length, 2);
+    orderAfterFailure = (await (await fetch(`${base}/api/orders`)).json())
+        .find((entry) => entry.id === 'cs_mock_2');
+    assert.equal(orderAfterFailure.affiliateEmailStatus, 'sent');
+
+    fs.unlinkSync(path.join(tempDirectory, 'data', 'orders.json'));
+    response = await webhook(0);
+    assert.equal(response.status, 200);
+    assert.equal(sentEmails.length, 2, 'Previously sent Gmail message prevents a duplicate after storage loss');
+
 });

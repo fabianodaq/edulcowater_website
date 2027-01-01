@@ -8,6 +8,8 @@ Create a local `.env` file in `checkout-server` and set the required values:
 - `STRIPE_WEBHOOK_SECRET=whsec_...`
 - `SITE_BASE_URL=http://127.0.0.1:5500` (or your real domain)
 - `PORT=4242`
+- `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` and
+  `GOOGLE_OAUTH_REFRESH_TOKEN` for the authorised Gmail account
 
 ## 2) Install dependencies
 
@@ -66,6 +68,9 @@ The discount is rounded to cents per unit, multiplied by quantity, and does not
 apply to shipping. If the code or percentage has changed, checkout stops and the
 customer must review the cart. The shipping country is fixed to the one selected
 in the cart so the charged shipping rate remains correct.
+When a discount is applied, the server also includes the validated code as
+`discountCode` in Stripe Checkout Session metadata. Stripe does not use this
+metadata to calculate the price. With no discount, the field is omitted.
 
 Deploy the server and frontend together. The new cart uses a versioned checkout
 endpoint, and the server rejects the old endpoint: during deployment, outdated
@@ -82,11 +87,31 @@ the displayed discount.
 - Each stored order includes products, quantities, totals, shipping cost, billing address, shipping address, customer details, and Stripe metadata.
 - Customer details are collected in the frontend checkout form and passed to the backend before Stripe Checkout opens. Stripe collects the card details on its hosted payment page.
 - The webhook handles both `checkout.session.completed` and delayed successful payments.
-- Render only stores paid orders with `customerNotificationStatus` set to `pending`. Email delivery will be handled later by a protected local order agent.
+- Existing customer and order-agent notifications are unchanged.
 
-## Email notifications
+## Affiliate notification
 
-Render does not send email. A future protected local order agent will read pending orders from Render, send the confirmation through the local Gmail SMTP configuration, and mark each order as processed.
+For a confirmed paid checkout with a discount code, the webhook sends one email
+from and to `edulcowater.mailer@gmail.com`, with subject `StripeAffilaiteOrder`,
+order details and the complete matching partner object. No affiliate email is
+sent without a code or before payment succeeds. The partner data is read from
+the current catalog at notification time. If the code has since been removed,
+the webhook fails rather than silently sending incomplete data.
+
+The site uses Gmail API over HTTPS, not SMTP. Configure the OAuth variables
+above privately on the checkout service in Render; the authorised account must
+be `edulcowater.mailer@gmail.com` and the token must allow Gmail message search
+and sending (the existing `gmail.modify` scope supports both). Never commit or
+share the credentials. A Gmail OAuth app in Testing may require renewing its
+refresh token after seven days.
+
+The webhook returns an error when sending fails so Stripe can retry. A sent
+message ID is recorded and Gmail Sent is checked using a stable message ID to
+reduce duplicate notifications on retries. This is not an exactly-once
+guarantee: Gmail acceptance and search can be delayed, and Render Free loses
+local order records on restart or deployment. Monitor Stripe webhook failures
+and Gmail delivery; manual review may be needed after ambiguous send failures.
+Gmail accepting a message is not proof of final delivery.
 
 ## Webhook local testing (Stripe CLI)
 
