@@ -84,6 +84,31 @@ const readPriceCatalog = () => {
     return { prices: parsed, catalogById, version };
 };
 
+const readPartnerDiscount = (code) => {
+    const dataFilePath = path.resolve(siteRootDirectory, 'products', 'partners.json');
+    const catalog = JSON.parse(fs.readFileSync(dataFilePath, 'utf8'));
+    if (!catalog || !Array.isArray(catalog.partners)) throw new Error('Invalid partner catalog');
+
+    const discounts = catalog.partners.flatMap((partner) => {
+        if (!partner || !Array.isArray(partner.discount)) throw new Error('Invalid partner discounts');
+        return partner.discount.map((discount) => ({ discount, company: partner.company }));
+    });
+    const matches = discounts.filter(({ discount }) => {
+        if (!discount || typeof discount.code !== 'string' || !discount.code.trim()
+            || typeof discount.discount_percent !== 'number' || !Number.isFinite(discount.discount_percent)
+            || discount.discount_percent < 0 || discount.discount_percent > 100) {
+            throw new Error('Invalid discount entry');
+        }
+        return discount.code.trim().toLowerCase() === code.trim().toLowerCase();
+    });
+    if (matches.length > 1) throw new Error('Duplicate discount code');
+    if (matches.length === 0) return null;
+    if (typeof matches[0].company !== 'string' || !matches[0].company.trim()) {
+        throw new Error('Missing partner company');
+    }
+    return matches[0].discount;
+};
+
 const ensureOrdersStorage = () => {
     if (!fs.existsSync(dataDirPath)) {
         fs.mkdirSync(dataDirPath, { recursive: true });
@@ -275,7 +300,11 @@ app.get('/api/orders', (_req, res) => {
     }
 });
 
-app.post('/api/create-checkout-session', async (req, res) => {
+app.post('/api/create-checkout-session', (_req, res) => {
+    return res.status(409).json({ error: 'Please reload the cart before checkout.', code: 'CHECKOUT_UPDATED' });
+});
+
+app.post('/api/create-checkout-session-v2', async (req, res) => {
     try {
         const bodyItems = Array.isArray(req.body?.items) ? req.body.items : [];
         const shippingCountry = String(req.body?.shippingCountry || '').toUpperCase();
@@ -297,6 +326,19 @@ app.post('/api/create-checkout-session', async (req, res) => {
         if (typeof req.body?.priceVersion !== 'string' || req.body.priceVersion !== version) {
             return res.status(409).json({ error: 'Prices changed', code: 'PRICES_CHANGED' });
         }
+        let discountPercent = 0;
+        if (req.body?.discount !== null) {
+            const requestedDiscount = req.body?.discount;
+            if (!requestedDiscount || typeof requestedDiscount.code !== 'string' || !requestedDiscount.code.trim()
+                || typeof requestedDiscount.percent !== 'number' || !Number.isFinite(requestedDiscount.percent)) {
+                return res.status(400).json({ error: 'Invalid discount request.' });
+            }
+            const discount = readPartnerDiscount(requestedDiscount.code);
+            if (!discount || discount.discount_percent !== requestedDiscount.percent) {
+                return res.status(409).json({ error: 'Discount changed', code: 'DISCOUNT_CHANGED' });
+            }
+            discountPercent = discount.discount_percent;
+        }
         const lineItems = [];
 
         bodyItems.forEach((item) => {
@@ -307,6 +349,7 @@ app.post('/api/create-checkout-session', async (req, res) => {
             const product = catalog[id];
             if (!product) throw new Error('Unknown checkout product');
 
+            const priceCents = Math.round(product.price * 100);
             lineItems.push({
                 quantity: qty,
                 price_data: {
@@ -314,7 +357,7 @@ app.post('/api/create-checkout-session', async (req, res) => {
                     product_data: {
                         name: product.name
                     },
-                    unit_amount: Math.round(product.price * 100)
+                    unit_amount: priceCents - Math.round(priceCents * discountPercent / 100)
                 }
             });
         });
@@ -366,11 +409,7 @@ app.post('/api/create-checkout-session', async (req, res) => {
             },
             billing_address_collection: 'required',
             shipping_address_collection: {
-                allowed_countries: [
-                    'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES',
-                    'FI', 'FR', 'GR', 'HU', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT',
-                    'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK'
-                ]
+                allowed_countries: [shippingCountry]
             },
             metadata: {
                 shippingCountry,
@@ -394,6 +433,6 @@ app.post('/api/create-checkout-session', async (req, res) => {
     }
 });
 
-app.listen(port, () => {
+export const server = app.listen(port, () => {
     console.log(`Checkout server listening on http://localhost:${port}`);
 });

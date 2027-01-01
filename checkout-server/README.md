@@ -25,7 +25,7 @@ npm start
 
 Server endpoint:
 
-- `POST /api/create-checkout-session`
+- `POST /api/create-checkout-session-v2`
 - `POST /api/stripe-webhook`
 - `GET /health`
 - `GET /api/orders`
@@ -59,8 +59,19 @@ when the page is opened locally. Publish the file to the repository and deploy t
 checkout server before using a new or changed code. The file is publicly accessible:
 do not include bank details or other information that must remain private.
 
-The discount currently displayed in the cart is a preview only. It is not applied
-to the checkout amount.
+The cart sends the selected code and displayed percentage to the checkout server.
+The server validates them against its own partner catalog and calculates the
+discounted unit prices sent to Stripe; it never trusts browser-supplied prices.
+The discount is rounded to cents per unit, multiplied by quantity, and does not
+apply to shipping. If the code or percentage has changed, checkout stops and the
+customer must review the cart. The shipping country is fixed to the one selected
+in the cart so the charged shipping rate remains correct.
+
+Deploy the server and frontend together. The new cart uses a versioned checkout
+endpoint, and the server rejects the old endpoint: during deployment, outdated
+cart pages must be reloaded and checkout may temporarily be unavailable. Until
+both updates are deployed, the previously published checkout still does not apply
+the displayed discount.
 
 ## Notes
 

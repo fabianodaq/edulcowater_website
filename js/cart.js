@@ -116,6 +116,8 @@ const getSelectedTotal = (items) => items
     .filter((item) => item.selected)
     .reduce((sum, item) => sum + (item.price * item.qty), 0);
 
+const getUnitDiscountCents = (price, percent) => Math.round(Math.round(price * 100) * percent / 100);
+
 const getSelectedUnits = (items) => items
     .filter((item) => item.selected)
     .reduce((sum, item) => sum + item.qty, 0);
@@ -271,8 +273,16 @@ const renderCartPage = () => {
     const shippingTotal = SHIPPING_RATES[shippingCountry] || 0;
     const originalTotal = selectedTotal + (hasItems ? shippingTotal : 0);
     const discountAmount = appliedDiscount
-        ? Math.round(Math.round(selectedTotal * 100) * appliedDiscount.percent / 100) / 100
+        ? items.filter((item) => item.selected)
+            .reduce((sum, item) => sum + getUnitDiscountCents(item.price, appliedDiscount.percent) * item.qty, 0) / 100
         : 0;
+    const renderItemPrice = (price) => {
+        if (!pricesReady) return '—';
+        if (!appliedDiscount) return formatCurrency(price);
+        const priceCents = Math.round(price * 100);
+        const discountedPrice = (priceCents - getUnitDiscountCents(price, appliedDiscount.percent)) / 100;
+        return `<del class="cart-item-original-price">${formatCurrency(price)}</del><span class="cart-item-discounted-price">${formatCurrency(discountedPrice)}</span>`;
+    };
 
     itemsWrap.innerHTML = items.map((item) => `
         <article class="cart-item" data-cart-id="${item.id}">
@@ -284,7 +294,7 @@ const renderCartPage = () => {
             </div>
             <div class="cart-item-info">
                 <h3>${item.name}</h3>
-                <p>${pricesReady ? formatCurrency(item.price) : '—'}</p>
+                <p>${renderItemPrice(item.price)}</p>
             </div>
             <div class="cart-item-controls">
                 <button type="button" data-cart-action="decrease" aria-label="${CART_PAGE_TEXT.decreaseQuantity}" ${checkoutPending ? 'disabled' : ''}>-</button>
@@ -322,7 +332,8 @@ const renderCartPage = () => {
     cartRoot.querySelectorAll('.cart-customer input, .cart-customer select').forEach((field) => {
         field.disabled = checkoutPending;
     });
-    if (checkoutButton) checkoutButton.disabled = checkoutPending || selectedUnits === 0 || !pricesReady;
+    if (checkoutButton) checkoutButton.disabled = checkoutPending || discountPending || selectedUnits === 0 || !pricesReady
+        || Boolean(sessionStorage.getItem(DISCOUNT_STORAGE_KEY) && !appliedDiscount);
 };
 
 const bindDiscountControls = () => {
@@ -391,6 +402,13 @@ const bindDiscountControls = () => {
         if (event.key === 'Enter') {
             event.preventDefault();
             void applyDiscount();
+        }
+    });
+    input.addEventListener('input', () => {
+        if (!input.value.trim() && !appliedDiscount) {
+            sessionStorage.removeItem(DISCOUNT_STORAGE_KEY);
+            status.textContent = '';
+            renderCartPage();
         }
     });
     removeButton.addEventListener('click', () => {
@@ -529,7 +547,8 @@ const bindCheckoutButton = () => {
     const optionalCustomerFields = ['phone'];
 
     checkoutButton.addEventListener('click', async () => {
-        if (checkoutPending || getSelectedUnits(readCart()) === 0) return;
+        if (checkoutPending || discountPending || (sessionStorage.getItem(DISCOUNT_STORAGE_KEY) && !appliedDiscount)
+            || getSelectedUnits(readCart()) === 0) return;
 
         const customer = Object.fromEntries([...customerFields, ...optionalCustomerFields].map((fieldName) => {
             const field = cartRoot.querySelector(`[name="${fieldName}"]`);
@@ -562,14 +581,15 @@ const bindCheckoutButton = () => {
                 .map((item) => ({ id: item.id, qty: item.qty }));
             if (items.length === 0) return;
             checkoutLabel.textContent = CART_PAGE_TEXT.openingCheckout;
-            const response = await fetch(`${CHECKOUT_API_BASE}/api/create-checkout-session`, {
+            const response = await fetch(`${CHECKOUT_API_BASE}/api/create-checkout-session-v2`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     items,
                     shippingCountry: shippingCountryNode.value,
                     customer,
-                    priceVersion: priceState.version
+                    priceVersion: priceState.version,
+                    discount: appliedDiscount ? { code: appliedDiscount.code, percent: appliedDiscount.percent } : null
                 })
             });
 
@@ -578,6 +598,14 @@ const bindCheckoutButton = () => {
                 const changesBeforeRefresh = cartPriceChangeCount;
                 await window.EDULCO_PRICES.refresh();
                 if (cartPriceChangeCount === changesBeforeRefresh) alert(window.EDULCO_PRICES.messages().changed);
+                return;
+            }
+            if (response.status === 409 && payload.code === 'DISCOUNT_CHANGED') {
+                sessionStorage.removeItem(DISCOUNT_STORAGE_KEY);
+                appliedDiscount = null;
+                cartRoot.querySelector('#discount-code').value = '';
+                cartRoot.querySelector('[data-discount-status]').textContent = CART_PAGE_TEXT.discountChanged;
+                alert(CART_PAGE_TEXT.discountChanged);
                 return;
             }
             if (!response.ok || !payload.url) {

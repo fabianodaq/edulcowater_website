@@ -552,6 +552,17 @@ button, a { font: inherit; }
   margin: 0;
 }
 
+.cart-item-original-price {
+  color: #69818e;
+  font-weight: 400;
+}
+
+.cart-item-discounted-price {
+  color: #27835e;
+  display: block;
+  margin-top: 4px;
+}
+
 .cart-item-controls {
   align-items: center;
   display: inline-flex;

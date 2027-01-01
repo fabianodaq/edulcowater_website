@@ -1,4 +1,13 @@
 {
+  "_istruzioni": [
+    "Per aggiungere un partner, copia un oggetto completo nell'array partners.",
+    "Separa gli oggetti con una virgola; non mettere una virgola dopo l'ultimo.",
+    "Assegna un partner_id e un code unici e aggiorna nome, azienda e indirizzo.",
+    "Inserisci discount_percent e commission_percent come numeri, senza il simbolo %.",
+    "Per aggiungere altri codici allo stesso partner, copia un oggetto nell'array discount.",
+    "Non inserire IBAN, BIC o altri dati riservati.",
+    "Pubblica la modifica e attendi il deploy su Render."
+  ],
   "partners": 
 
   [ {
