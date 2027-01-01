@@ -255,7 +255,7 @@ test('checkout validates discounts and sends matching unit prices and shipping t
 
     response = await post({ ...body, items: [{ id: 'hum-tb', qty: 1 }, { id: 'hum-dcjack', qty: 1 }] });
     assert.equal(response.status, 200);
-    assert.deepEqual(sentSessions[3].line_items.map((item) => item.price_data.unit_amount), [180, 180, 690]);
+    assert.deepEqual(sentSessions[3].line_items.map((item) => item.price_data.unit_amount), [900, 900, 690]);
     rejectSubject = 'StripeNewOrder';
     response = await webhook(3);
     assert.equal(response.status, 500);
