@@ -52,6 +52,16 @@ frontend code needs the new API. A brief checkout interruption may occur until b
 releases and cached pages are updated. Verify the Render repository, branch, root
 directory and deployment configuration before publishing.
 
+## Partner discounts
+
+The cart reads `products/partners.json` from the checkout server on Render, including
+when the page is opened locally. Publish the file to the repository and deploy the
+checkout server before using a new or changed code. The file is publicly accessible:
+do not include bank details or other information that must remain private.
+
+The discount currently displayed in the cart is a preview only. It is not applied
+to the checkout amount.
+
 ## Notes
 
 - Prices are validated server-side from `../products/prices.json`.

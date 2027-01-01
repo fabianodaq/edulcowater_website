@@ -1,4 +1,5 @@
 const CART_STORAGE_KEY = 'edulco_cart_v1';
+const DISCOUNT_STORAGE_KEY = 'edulco_discount_preview';
 const CART_PAGE_TEXT = window.CART_PAGE_TEXT || {
     remove: 'Remove',
     decreaseQuantity: 'Decrease quantity',
@@ -180,6 +181,8 @@ const syncProductCardState = (addButton, qty) => {
 };
 
 let checkoutPending = false;
+let discountPending = false;
+let appliedDiscount = null;
 
 const initSharedCartControls = () => {
     const addButtons = Array.from(document.querySelectorAll('.add-to-cart'));
@@ -266,6 +269,10 @@ const renderCartPage = () => {
     const selectedCount = items.filter((item) => item.selected).length;
     const shippingCountry = shippingCountryNode ? shippingCountryNode.value : 'DE';
     const shippingTotal = SHIPPING_RATES[shippingCountry] || 0;
+    const originalTotal = selectedTotal + (hasItems ? shippingTotal : 0);
+    const discountAmount = appliedDiscount
+        ? Math.round(Math.round(selectedTotal * 100) * appliedDiscount.percent / 100) / 100
+        : 0;
 
     itemsWrap.innerHTML = items.map((item) => `
         <article class="cart-item" data-cart-id="${item.id}">
@@ -291,7 +298,22 @@ const renderCartPage = () => {
     emptyState.hidden = hasItems;
     if (subtotalNode) subtotalNode.textContent = pricesReady ? formatCurrency(selectedTotal) : '—';
     if (shippingNode) shippingNode.textContent = formatCurrency(hasItems ? shippingTotal : 0);
-    totalNode.textContent = pricesReady ? formatCurrency(selectedTotal + (hasItems ? shippingTotal : 0)) : '—';
+    const discountEntry = cartRoot.querySelector('[data-discount-entry]');
+    const discountApplied = cartRoot.querySelector('[data-discount-applied]');
+    const discountRow = cartRoot.querySelector('[data-discount-row]');
+    const originalTotalNode = cartRoot.querySelector('[data-cart-original-total]');
+    discountEntry.hidden = Boolean(appliedDiscount);
+    discountApplied.hidden = !appliedDiscount;
+    discountRow.hidden = !appliedDiscount;
+    originalTotalNode.hidden = !appliedDiscount;
+    cartRoot.querySelector('[data-discount-code]').textContent = appliedDiscount ? appliedDiscount.code : '';
+    cartRoot.querySelector('[data-discount-amount]').textContent = pricesReady ? `−${formatCurrency(discountAmount)}` : '—';
+    cartRoot.querySelector('[data-discount-status]').classList.toggle('is-success', Boolean(appliedDiscount));
+    originalTotalNode.textContent = pricesReady ? formatCurrency(originalTotal) : '—';
+    cartRoot.querySelectorAll('[data-discount-entry] input, [data-discount-apply], [data-discount-remove]').forEach((field) => {
+        field.disabled = checkoutPending || discountPending;
+    });
+    totalNode.textContent = pricesReady ? formatCurrency(originalTotal - discountAmount) : '—';
     itemsNode.textContent = String(selectedUnits);
     checkoutNode.textContent = String(selectedUnits);
     allCheckbox.checked = hasItems && selectedCount === items.length;
@@ -301,6 +323,90 @@ const renderCartPage = () => {
         field.disabled = checkoutPending;
     });
     if (checkoutButton) checkoutButton.disabled = checkoutPending || selectedUnits === 0 || !pricesReady;
+};
+
+const bindDiscountControls = () => {
+    const cartRoot = document.querySelector('[data-cart-page]');
+    if (!cartRoot) return;
+
+    const input = cartRoot.querySelector('#discount-code');
+    const applyButton = cartRoot.querySelector('[data-discount-apply]');
+    const removeButton = cartRoot.querySelector('[data-discount-remove]');
+    const status = cartRoot.querySelector('[data-discount-status]');
+
+    const applyDiscount = async (restore = false) => {
+        if (discountPending || checkoutPending) return;
+        const code = input.value.trim();
+        if (!code) {
+            status.textContent = CART_PAGE_TEXT.discountInvalid;
+            return;
+        }
+
+        discountPending = true;
+        status.textContent = '';
+        renderCartPage();
+        try {
+            const response = await fetch(`${CHECKOUT_API_BASE}/products/partners.json`, { cache: 'no-store' });
+            if (!response.ok) throw new Error(`Partner catalog returned ${response.status}`);
+            const catalog = await response.json();
+            if (!Array.isArray(catalog.partners)) throw new Error('Invalid partner catalog');
+
+            const discounts = catalog.partners.flatMap((partner) => {
+                if (!partner || !Array.isArray(partner.discount)) throw new Error('Invalid partner discounts');
+                return partner.discount.map((discount) => ({ discount, company: partner.company }));
+            });
+            const matches = discounts.filter(({ discount }) => {
+                if (!discount || typeof discount.code !== 'string' || !discount.code.trim()
+                    || typeof discount.discount_percent !== 'number'
+                    || !Number.isFinite(discount.discount_percent)
+                    || discount.discount_percent < 0 || discount.discount_percent > 100) {
+                    throw new Error('Invalid discount entry');
+                }
+                return discount.code.trim().toLowerCase() === code.toLowerCase();
+            });
+            if (matches.length > 1) throw new Error('Duplicate discount code');
+            if (matches.length === 0) {
+                sessionStorage.removeItem(DISCOUNT_STORAGE_KEY);
+                status.textContent = CART_PAGE_TEXT.discountInvalid;
+                return;
+            }
+
+            const { discount, company } = matches[0];
+            if (typeof company !== 'string' || !company.trim()) throw new Error('Missing partner company');
+            sessionStorage.setItem(DISCOUNT_STORAGE_KEY, discount.code);
+            appliedDiscount = { code: discount.code, percent: discount.discount_percent };
+            status.textContent = `${CART_PAGE_TEXT.discountOfferedBy} ${company.trim()}`;
+        } catch (error) {
+            console.error('Unable to verify discount code:', error);
+            status.textContent = CART_PAGE_TEXT.discountUnavailable;
+        } finally {
+            discountPending = false;
+            renderCartPage();
+            if (appliedDiscount && !restore) removeButton.focus();
+        }
+    };
+
+    applyButton.addEventListener('click', () => { void applyDiscount(); });
+    input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            void applyDiscount();
+        }
+    });
+    removeButton.addEventListener('click', () => {
+        sessionStorage.removeItem(DISCOUNT_STORAGE_KEY);
+        appliedDiscount = null;
+        input.value = '';
+        status.textContent = '';
+        renderCartPage();
+        input.focus();
+    });
+
+    const savedCode = sessionStorage.getItem(DISCOUNT_STORAGE_KEY);
+    if (savedCode) {
+        input.value = savedCode;
+        void applyDiscount(true);
+    }
 };
 
 let cartPriceChangeCount = 0;
@@ -373,7 +479,7 @@ const bindCartPageEvents = () => {
         const target = event.target;
         if (!(target instanceof HTMLElement)) return;
         const action = target.dataset.cartAction;
-        if (!action) return;
+        if (!action || action === 'toggle') return;
 
         const itemNode = target.closest('[data-cart-id]');
         if (!itemNode) return;
@@ -495,6 +601,7 @@ const initCart = () => {
     updateHeaderBadges(items);
     initSharedCartControls();
     bindCartPageEvents();
+    bindDiscountControls();
     bindCheckoutButton();
     window.EDULCO_PRICES.subscribe(updatePricesInCart);
     updatePricesInCart();

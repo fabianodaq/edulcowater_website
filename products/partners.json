@@ -1,0 +1,21 @@
+{
+  "partners": 
+
+  [ {
+      "partner_id": "P0001", 
+      "contact_name": "Fabiano DAquilio", 
+      "company": "Studios",
+      "address": { 
+        "street": "Grasserstrasse 14", 
+        "postal_code": "80339", 
+        "city": "Monaco", 
+        "country": "DE" 
+      },
+      "discount": [ { 
+        "code": "fabi78", 
+        "discount_percent": 10, 
+        "commission_percent": 10
+        } ]
+    } ]
+
+}

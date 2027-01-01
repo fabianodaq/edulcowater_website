@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edulco Water | Cart</title>
     <link rel="icon" type="image/svg+xml" href="../assets/logoedulcowater.svg">
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style.css?v=discount-preview-2">
 </head>
 <body data-base-path=".." data-page="cart">
     <header class="main-header">
@@ -52,9 +52,22 @@
 
             <aside class="cart-summary">
                 <h2 data-i18n="summary">Summary</h2>
+                <div class="cart-discount">
+                    <label for="discount-code" data-i18n="discountCode">Discount code</label>
+                    <div class="cart-discount-entry" data-discount-entry>
+                        <input id="discount-code" type="text" autocomplete="off" placeholder="Enter discount code" data-i18n-placeholder="discountPlaceholder">
+                        <button type="button" data-discount-apply data-i18n="discountApply">Apply</button>
+                    </div>
+                    <div class="cart-discount-applied" data-discount-applied hidden>
+                        <strong data-discount-code></strong>
+                        <button type="button" data-discount-remove data-i18n="discountRemove">Remove</button>
+                    </div>
+                    <p class="cart-discount-status" data-discount-status role="status" aria-live="polite"></p>
+                </div>
                 <p class="cart-summary-row"><span data-i18n="subtotal">Subtotal</span><strong data-cart-subtotal>EUR 0.00</strong></p>
+                <p class="cart-summary-row cart-discount-row" data-discount-row hidden><span data-i18n="discount">Discount</span><strong data-discount-amount></strong></p>
                 <p class="cart-summary-row"><span data-i18n="shipping">Shipping</span><strong data-cart-shipping>EUR 0.00</strong></p>
-                <p class="cart-summary-row cart-summary-total"><span data-i18n="total">Total</span><strong data-cart-total>EUR 0.00</strong></p>
+                <p class="cart-summary-row cart-summary-total"><span data-i18n="total">Total</span><span class="cart-total-amount"><del data-cart-original-total hidden></del><strong data-cart-total>EUR 0.00</strong></span></p>
                 <button type="button" class="cart-checkout-button"><span data-i18n="checkout">Checkout</span> (<span data-cart-checkout-count>0</span>)</button>
             </aside>
         </div>
@@ -62,7 +75,7 @@
 
     <script>window.EDULCO_CHECKOUT_API_BASE = window.EDULCO_CHECKOUT_API_BASE || 'https://edulco-checkout.onrender.com';</script>
     <script src="../js/common.js?v=prices-1"></script>
-    <script src="../js/cart-page.js?v=20260907"></script>
-    <script src="../js/cart.js?v=webp-2"></script>
+    <script src="../js/cart-page.js?v=discount-preview-2"></script>
+    <script src="../js/cart.js?v=discount-preview-3"></script>
 </body>
 </html>
