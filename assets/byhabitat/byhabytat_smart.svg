@@ -24,9 +24,9 @@
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
-     inkscape:zoom="0.50000001"
-     inkscape:cx="159"
-     inkscape:cy="772.99998"
+     inkscape:zoom="1.4142136"
+     inkscape:cx="491.79276"
+     inkscape:cy="470.57955"
      inkscape:window-width="1920"
      inkscape:window-height="1129"
      inkscape:window-x="-8"
@@ -65,7 +65,7 @@
      xlink:href="byhydro_smart_background.webp" /><!-- BACKGROUND / TITLE --><!-- CENTRALINA --><!-- LINEE SEGNALE --><!-- DOSAGGIO pH --><!-- DOSAGGIO REDOX --><!-- TUBAZIONE PRINCIPALE --><g
      id="g4-0"
      inkscape:label="smartsens"
-     transform="matrix(0.74800708,0,0,1.2591559,14.942726,-563.82325)"><g
+     transform="matrix(0.70361124,0,0,1.1687322,41.390271,-507.23008)"><g
        id="smart_sens_2"
        class="component"
        transform="translate(-61.315104,490.2399)"><rect
@@ -306,14 +306,14 @@
 </g><!-- linee logiche di connettività; volutamente separate dall'impianto idraulico --></g><g
      id="probe_temp_analog_jack_1"
      class="component habitat-sensor"
-     transform="translate(562.17158,282.82843)">
+     transform="translate(562.17158,265.85787)">
   <rect
    class="hit"
-   width="68.396889"
-   height="85.396889"
+   width="71.205116"
+   height="85.376686"
    id="rect1"
-   x="-8.4484453"
-   y="-5.4484453" />
+   x="-11.266771"
+   y="-5.4383445" />
   <text
    x="23.5"
    y="16.5"
@@ -349,14 +349,14 @@
 </g><g
      id="probe_humidity_jack_2"
      class="component habitat-sensor"
-     transform="translate(624,284.24264)">
+     transform="translate(624.70711,266.56497)">
   <rect
    class="hit"
-   width="73.351273"
-   height="86.35128"
+   width="78.970757"
+   height="86.313904"
    id="rect5"
-   x="3.0743644"
-   y="-6.4256353" />
+   x="3.0930514"
+   y="-6.4069486" />
   <text
    x="43"
    y="19.5"
@@ -383,4 +383,84 @@
    stroke-width="1.5"
    stroke-linecap="round"
    id="path6" />
+</g><g
+     id="probe_temp_analog_tb_1"
+     class="component habitat-sensor"
+     transform="translate(498.65477,350.00356)">
+  <rect
+   class="hit"
+   width="94.503044"
+   height="67.1269"
+   id="habitat-temp-tb-hit"
+   x="-8.412693"
+   y="7.8507624" />
+  <text
+   x="36.363964"
+   y="66.08326"
+   text-anchor="middle"
+   class="label"
+   paint-order="stroke"
+   stroke="#ffffff"
+   stroke-width="2"
+   id="habitat-temp-tb-label"
+   style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:16px;line-height:normal;font-family:Arial, sans-serif">🌡️Temp TB</text>
+  <rect
+   x="-19.857862"
+   y="-40.922741"
+   width="8.5699997"
+   height="27.6"
+   rx="3.5699999"
+   fill="#79767f"
+   stroke="#556b7b"
+   stroke-width="0.89"
+   id="habitat-temp-tb-stem"
+   transform="scale(-1)" />
+  <rect
+   x="-24.857862"
+   y="-50.922737"
+   width="18"
+   height="13.8"
+   rx="7.5"
+   fill="#b81a10"
+   stroke="#556b7b"
+   stroke-width="0.91"
+   id="habitat-temp-tb-tip"
+   transform="scale(-1)" />
+</g><g
+     id="probe_humidity_2"
+     class="component habitat-sensor"
+     transform="translate(409.17096,351.41778)">
+  <rect
+   class="hit"
+   width="89.560989"
+   height="69.255898"
+   id="habitat-hum-tb-hit"
+   x="-13.36628"
+   y="5.7256017" />
+  <text
+   x="32.121319"
+   y="64.669044"
+   text-anchor="middle"
+   class="label"
+   paint-order="stroke"
+   stroke="#ffffff"
+   stroke-width="2"
+   id="habitat-hum-tb-label"
+   style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:16px;line-height:normal;font-family:Arial, sans-serif">☁️Hum TB</text>
+  <rect
+   x="47.198486"
+   y="16.332737"
+   width="25"
+   height="30"
+   rx="3"
+   fill="#20252a"
+   stroke="#000000"
+   id="habitat-hum-tb-body" />
+  <path
+   d="m 51.698484,22.332739 h 16 m -16,5 h 16 m -16,5 h 16 m -16,5 h 16"
+   fill="none"
+   stroke="#929da5"
+   stroke-width="1.5"
+   stroke-linecap="round"
+   id="habitat-hum-tb-grill" />
 </g></svg>
