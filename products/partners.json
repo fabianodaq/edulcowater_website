@@ -24,7 +24,7 @@
       "discount": [ { 
         "code": "fabi78", 
         "discount_percent": 5, 
-        "commission_percent": 10
+        "commission_percent": 15
         } ]
     } ]
 
