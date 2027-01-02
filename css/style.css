@@ -343,8 +343,16 @@ button, a { font: inherit; }
 .product-category { color: #0878b9; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; margin: 0 0 10px; }
 .product-card h2, .product-card h3 { color: #12263a; font-size: 22px; letter-spacing: -.5px; margin: 0 0 8px; }
 .product-card-body > p:not(.product-category) { color: #526979; font-size: 13px; line-height: 1.45; margin: 0; }
-.product-price { color: #0b2d45; display: block; font-size: 15px; font-weight: 700; margin-top: 18px; }
+.product-description-preview { display: grid; gap: 4px; }
+.product-compact-row { font-size: 12.5px; }
+.product-compatible-row { font-size: 12px; }
+.product-compatible-name { color: #12263a; font-weight: 700; letter-spacing: -.5px; white-space: nowrap; }
+.product-compatible-icon { font-size: 10px; }
+.product-price { color: #0878b9; display: block; font-size: 13px; font-weight: 700; white-space: nowrap; }
 .product-actions { align-items: center; border-top: 1px solid #e8eef2; display: flex; gap: 12px; justify-content: space-between; margin-top: auto; padding-top: 16px; }
+.products-page .product-actions { align-items: center; flex-direction: row; flex-wrap: wrap; gap: 6px; }
+.products-page .product-price { margin-right: auto; }
+.products-page .discover-link { margin-left: auto; }
 .add-to-cart { background: #0878b9; border: 0; color: #ffffff; cursor: pointer; font-size: 11px; font-weight: 700; min-width: 58px; padding: 11px 12px; }
 .add-to-cart:hover { background: #0b2d45; }
 .quantity-control { align-items: center; display: none; }
@@ -834,6 +842,11 @@ button, a { font: inherit; }
 .products-page .product-card { display: flex; flex-direction: column; min-width: 0; }
 .products-page .product-visual { display: flex; height: 170px; overflow: hidden; width: 100%; }
 .products-page .product-visual img, .products-page .product-visual video { display: block; height: 100%; object-fit: contain; width: 100%; }
+@media (min-width: 801px) and (max-width: 1000px) {
+    .products-page .add-to-cart { padding-left: 8px; padding-right: 8px; }
+    .products-page .quantity-button { width: 25px; }
+    .products-page .quantity-value { min-width: 24px; }
+}
 @media (max-width: 800px) {
     .products-page .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .products-page .product-visual { height: 140px; }

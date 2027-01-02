@@ -1,6 +1,7 @@
 // Technical specifications displayed in the products popup
 const products = {
     'Industrial': {
+        title: 'Industrial 🏭',
         shortDescription: '💧 pH · ⚗️ ORP · ⚡ EC · 🌡️ 2× Temperature · 🔌 3× Relay Outputs · 📡 Wi-Fi',
         shortDescription_en: 'pH · ORP · EC · 2× Temperature · 3× Relay Outputs · Wi-Fi',
         shortDescription_it: 'pH · ORP · EC · 2× Temperature · 3× Uscite relè · Wi-Fi',
@@ -42,6 +43,7 @@ const products = {
         }
     },
     'Premium': {
+        title: 'Premium 💎',
         shortDescription: '💧 pH · ⚗️ ORP · ⚡ EC · 🌡️ 2× Temperature · 🌊 2× Dosing Pumps · 🔌 1× USB-A Output · 📡 Wi-Fi',
         shortDescription_en: 'pH · ORP · EC · 2× Temperature · 2× Dosing Pumps · 1× USB-A Output · Wi-Fi',
         shortDescription_it: 'pH · ORP · EC · 2× Temperature · 2× Pompe dosatrici · 1× Uscita USB-A · Wi-Fi',
@@ -86,6 +88,7 @@ const products = {
     },
 
     'Modular': {
+        title: 'Modular 🧩',
         shortDescription: '💧 pH · ⚗️ ORP · ⚡ EC · 🌡️ 2× Temperature · 🔌 3× USB-A Outputs · 📡 Wi-Fi',
         shortDescription_en: 'pH · ORP · EC · 2× Temperature · 3× USB-A Outputs · Wi-Fi',
         shortDescription_it: 'pH · ORP · EC · 2× Temperature · 3× Uscite USB-A · Wi-Fi',
@@ -128,6 +131,7 @@ const products = {
     },
 
     'Modular Plug': {
+        title: 'Modular Plug 🔌',
         shortDescription: '🔌 Schuko Plug Extension · 🎛️ USB-A Controlled · 🧩 Modular System Expansion',
         shortDescription_en: 'Schuko Plug Extension · USB-A Controlled · Modular System Expansion',
         shortDescription_it: 'Prolunga con presa Schuko · Controllata via USB-A · Espansione del sistema modulare',
@@ -158,6 +162,7 @@ const products = {
     },
 
     'Modular Pump 60': {
+        title: 'Modular Pump 60 🌊',
         shortDescription: '🌊 60 ml/min Dosing Pump · 🎛️ USB-A Controlled · 🧩 Modular System Expansion',
         shortDescription_en: '60 ml/min Dosing Pump · USB-A Controlled · Modular System Expansion',
         shortDescription_it: 'Pompa dosatrice 60 ml/min · Controllata via USB-A · Espansione del sistema modulare',
@@ -188,6 +193,7 @@ const products = {
     },
 
     'Modular Pump 180': {
+        title: 'Modular Pump 180 🌊',
         shortDescription: '🌊 180 ml/min Dosing Pump · 🎛️ USB-A Controlled · 🧩 Modular System Expansion',
         shortDescription_en: '180 ml/min Dosing Pump · USB-A Controlled · Modular System Expansion',
         shortDescription_it: 'Pompa dosatrice 180 ml/min · Controllata via USB-A · Espansione del sistema modulare',
@@ -218,6 +224,7 @@ const products = {
     },
 
     'Modular Pump 500': {
+        title: 'Modular Pump 500 🌊',
         shortDescription: '🌊 500 ml/min Dosing Pump · 🎛️ USB-A Controlled · 🧩 Modular System Expansion',
         shortDescription_en: '500 ml/min Dosing Pump · USB-A Controlled · Modular System Expansion',
         shortDescription_it: 'Pompa dosatrice 500 ml/min · Controllata via USB-A · Espansione del sistema modulare',
@@ -248,6 +255,7 @@ const products = {
     },
 
     'Smart Plug': {
+        title: 'Smart Plug 🔌',
         shortDescription: '💧 pH / ⚗️ ORP · EC · TDS · Salinity · Temperature · 🔌 Relay Output · 📡 Wi-Fi',
         shortDescription_en: 'pH / ORP · EC · TDS · Salinity · Temperature · Relay Output · Wi-Fi',
         shortDescription_it: 'pH / ORP · EC · TDS · Salinità · Temperatura · Uscita relè · Wi-Fi',
@@ -287,6 +295,7 @@ const products = {
     },
 
     'Smart Pump 60': {
+        title: 'Smart Pump 60 🌊',
         shortDescription: '💧 pH / ⚗️ ORP  · 🌊 60 ml/min Dosing Pump  · 📡 Wi-Fi',
         shortDescription_en: 'pH / ORP · 60 ml/min Dosing Pump · Wi-Fi',
         shortDescription_it: 'pH / ORP · Pompa dosatrice 60 ml/min · Wi-Fi',
@@ -317,6 +326,7 @@ const products = {
     },
 
     'Smart Pump 180': {
+        title: 'Smart Pump 180 🌊',
         shortDescription: '💧 pH / ⚗️ ORP  · 🌊 180 ml/min Dosing Pump  · 📡 Wi-Fi',
         shortDescription_en: 'pH / ORP · 180 ml/min Dosing Pump · Wi-Fi',
         shortDescription_it: 'pH / ORP · Pompa dosatrice 180 ml/min · Wi-Fi',
@@ -347,6 +357,7 @@ const products = {
     },
 
     'Smart Pump 500': {
+        title: 'Smart Pump 500 🌊',
         shortDescription: '💧 pH / ⚗️ ORP  · 🌊 500 ml/min Dosing Pump  · 📡 Wi-Fi',
         shortDescription_en: 'pH / ORP · 500 ml/min Dosing Pump · Wi-Fi',
         shortDescription_it: 'pH / ORP · Pompa dosatrice 500 ml/min · Wi-Fi',
@@ -377,6 +388,7 @@ const products = {
     },
 
     'Smart Sens': {
+        title: 'Smart Sens 🔬',
         shortDescription: '💧 pH / ⚗️ ORP · ⚡ EC · 💎 TDS · 🧂 Salinity · 2× 🌡️ Temperature · 🔌 USB-A · 📡 Wi-Fi',
         shortDescription_en: 'pH / ORP · EC · TDS · Salinity · 2× Temperature · USB-A · Arduino Access · Wi-Fi',
         shortDescription_it: 'pH / ORP · EC · TDS · Salinità · 2× Temperatura · USB-A · Accesso Arduino · Wi-Fi',
@@ -417,6 +429,7 @@ const products = {
     },
 
     'pH Probe': {
+        title: 'pH Probe 💧',
         shortDescription: '💧 pH probe electrode with BNC connector.',
         shortDescription_en: 'pH electrode with BNC connector.',
         shortDescription_it: 'Elettrodo pH con connettore BNC.',
@@ -439,7 +452,8 @@ const products = {
         }
     },
 
-    'ORP Probe': { 
+    'ORP Probe': {
+        title: 'ORP Probe ⚗️',
         shortDescription: '⚗️ ORP probe electrode with BNC connector.',
         shortDescription_en: 'ORP electrode with BNC connector.',
         shortDescription_it: 'Elettrodo ORP con connettore BNC.',
@@ -463,6 +477,7 @@ const products = {
     },
 
     'EC Probe DCJack': {
+        title: 'EC Probe DCJack ⚡',
         shortDescription: '⚡EC probe with DC Jack',
         shortDescription_en: 'EC probe with DC Jack',
         shortDescription_it: 'Sonda EC con DC Jack',
@@ -486,6 +501,7 @@ const products = {
     },
 
     'EC Probe TB': {
+        title: 'EC Probe TB ⚡',
         shortDescription: '⚡EC probe with Terminal Block', 
         shortDescription_en: 'EC probe with Terminal Block',
         shortDescription_it: 'Sonda EC con morsettiera',
@@ -509,6 +525,7 @@ const products = {
     },
 
     'NTC DCJack': {
+        title: 'NTC DCJack 🌡️',
         shortDescription: '🌡️ Analog Temperature probe with DC Jack connector',
         shortDescription_en: 'Analog temperature probe with DC Jack connector',
         shortDescription_it: 'Sonda analogica di temperatura con connettore DC Jack',
@@ -525,13 +542,14 @@ const products = {
         manual: null,
         specs: {
             'Connector': ['Connector 🔌', 'DC Jack 3.6 mm'],
-            'Range': ['Range 🌡️', '-55 ~ +85'],
+            'Range': ['Range 🌡️', '0°C ↔ 70°C'],
             'CableLength': ['Cable Length 📏', '1 m'],
             'Rating': ['Electrical Rating ⚡', '10K B =3950 1% precision'],
         }
     },
 
     'NTC TB': {
+        title: 'NTC TB 🌡️',
         shortDescription: '🌡️ Analog Temperature probe with Terminal Block connector',
         shortDescription_en: 'Analog temperature probe with Terminal Block connector',
         shortDescription_it: 'Sonda analogica di temperatura con morsettiera',
@@ -548,13 +566,14 @@ const products = {
         manual: null,
         specs: {
             'Connector': ['Connector 🔌', 'Terminal Block'],
-            'Range': ['Range 🌡️', '-55 ~ +85'],
+            'Range': ['Range 🌡️', '0°C ↔ 70°C'],
             'CableLength': ['Cable Length 📏', '1 m'],
             'Rating': ['Electrical Rating ⚡', '10K B =3950 1% precision'],
         }
     },
 
     'NTC HT TB': {
+        title: 'NTC HT TB 🌡️',
         shortDescription: '🌡️ Analog High Temperature probe with Terminal Block connector',
         shortDescription_en: 'Analog high-temperature probe with Terminal Block connector',
         shortDescription_it: 'Sonda analogica alta temperatura con morsettiera',
@@ -571,13 +590,14 @@ const products = {
         manual: null,
         specs: {
             'Connector': ['Connector 🔌', 'Terminal Block'],
-            'Range': ['Range 🌡️', '-55 to 180 ℃'],
+            'Range': ['Range 🌡️', '10°C ↔ 180°C'],
             'CableLength': ['Cable Length 📏', '1 m'],
             'Rating': ['Electrical Rating ⚡', '10K B =3950 1% precision'],
         }
     },
 
     'NTC HT DCJack': {
+        title: 'NTC HT DCJack 🌡️',
         shortDescription: '🌡️ Analog High Temperature probe with DC Jack connector',
         shortDescription_en: 'Analog high-temperature probe with DC Jack connector',
         shortDescription_it: 'Sonda analogica alta temperatura con connettore DC Jack',
@@ -594,13 +614,14 @@ const products = {
         manual: null,
         specs: {
             'Connector': ['Connector 🔌', 'DC Jack 3.6mm'],
-            'Range': ['Range 🌡️', '-55 to 180 ℃'],
+            'Range': ['Range 🌡️', '10°C ↔ 180°C'],
             'CableLength': ['Cable Length 📏', '1 m'],
             'Rating': ['Electrical Rating ⚡', '10K B =3950 1% precision'],
         }
     },
 
     'Temp DS18 DCJack': {
+        title: 'Temp DS18 DCJack 🌡️',
         shortDescription: '🌡️ Digital Temperature probe with DC Jack connector',
         shortDescription_en: 'Digital temperature probe with DC Jack connector',
         shortDescription_it: 'Sonda digitale di temperatura con connettore DC Jack',
@@ -617,13 +638,14 @@ const products = {
         manual: null,
         specs: {
             'Connector': ['Connector 🔌', 'DC Jack 3.6 mm'],
-            'Range': ['Range 🌡️', '-55 ~ +85'],
+            'Range': ['Range 🌡️', '-20°C ↔ 85°C'],
             'CableLength': ['Cable Length 📏', '1 m'],
             'Rating': ['Electrical Rating ⚡', 'DS18B20 1-Wire Digital Temperature Sensor'],
         }
     },
 
     'Temp DS18 TB': {
+        title: 'Temp DS18 TB 🌡️',
         shortDescription: '🌡️ Digital Temperature probe with Terminal Block connector',
         shortDescription_en: 'Digital temperature probe with Terminal Block connector',
         shortDescription_it: 'Sonda digitale di temperatura con morsettiera',
@@ -640,13 +662,14 @@ const products = {
         manual: null,
         specs: {
             'Connector': ['Connector 🔌', 'Terminal Block'],
-            'Range': ['Range 🌡️', '-55 ~ +85'],
+            'Range': ['Range 🌡️', '-20°C ↔ 85°C'],
             'CableLength': ['Cable Length 📏', '1 m'],
             'Rating': ['Electrical Rating ⚡', 'DS18B20 1-Wire Digital Temperature Sensor'],
         }
     },
 
     'Hum DCJack': {
+        title: 'Hum DCJack ☁️',
         shortDescription: '☁️ Digital Humidity probe with DC Jack connector',
         shortDescription_en: '☁️ Digital Humidity probe with DC Jack connector',
         shortDescription_it: '☁️ Sonda digitale di umidità con connettore DC Jack',
@@ -674,6 +697,7 @@ const products = {
     },
 
     'Hum TB': {
+        title: 'Hum TB ☁️',
         shortDescription: '☁️ Digital Humidity probe with Terminal Block connector',
         shortDescription_en: '☁️ Digital Humidity probe with Terminal Block connector',
         shortDescription_it: '☁️ Sonda digitale di umidità con morsettiera',
@@ -1269,14 +1293,16 @@ const loadProductCards = () => {
         if (!product) return;
 
         const language = localStorage.getItem('edulco_language') || 'EN';
-        productCard.querySelector('.product-name').textContent = product[`title_${language.toLowerCase()}`] || productName;
-        const localizedShortDescription = product[`shortDescription_${language.toLowerCase()}`] || product.shortDescription;
-        productCard.querySelector('.product-short-description').textContent = localizedShortDescription;
+        productCard.querySelector('.product-name').textContent = product[`title_${language.toLowerCase()}`] || product.title || productName;
+        const shortDescription = productCard.querySelector('.product-short-description');
+        if (!shortDescription.classList.contains('product-description-preview')) {
+            shortDescription.textContent = product[`shortDescription_${language.toLowerCase()}`] || product.shortDescription;
+        }
 
         const price = window.EDULCO_PRICES?.get(productName);
         productCard.querySelector('.product-price').textContent = price == null
             ? '—'
-            : `${window.EDULCO_PRICES.messages().price}: € ${price.toFixed(2).replace('.', ',')}`;
+            : `€ ${price.toFixed(2).replace('.', ',')}`;
 
         const image = document.createElement('img');
         image.alt = productName;
@@ -1382,7 +1408,7 @@ const openProductDetails = (productName) => {
     productModal.querySelector('.product-modal-dialog').classList.add('product-modal-dialog--detailed');
     const galleryImages = productModal.querySelectorAll('.product-modal-gallery img');
     const language = localStorage.getItem('edulco_language') || 'EN';
-    productModal.querySelector('#product-modal-title').textContent = product[`title_${language.toLowerCase()}`] || productName;
+    productModal.querySelector('#product-modal-title').textContent = product[`title_${language.toLowerCase()}`] || product.title || productName;
     const localizedDescription = product[`description_${language.toLowerCase()}`] || product.description;
     productModal.querySelector('.product-modal-description').textContent = localizedDescription || 'Product details coming soon.';
     renderProductSpecs(product);
@@ -1434,7 +1460,7 @@ if (document.querySelector('.product-card')) {
             const price = window.EDULCO_PRICES.get(name);
             card.querySelector('.product-price').textContent = price === null
                 ? '—'
-                : `${window.EDULCO_PRICES.messages().price}: € ${price.toFixed(2).replace('.', ',')}`;
+                : `€ ${price.toFixed(2).replace('.', ',')}`;
         });
     });
 }
